@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dorm Night Tales</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#164e7a,#07111f 60%);color:#eaf4ff;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 60px}h1{font-size:42px;margin:18px 0 4px;letter-spacing:-.02em}.sub{color:#a9c6e2;line-height:1.55}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;margin:14px 0;backdrop-filter:blur(8px)}
+button{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:#7dd3fc;color:#06283d}button.ghost{background:transparent;color:#bfe3ff;border:1px solid #35658c}
+.chip{background:#102a44;color:#dcefff;border:1px solid #2b557d;margin:5px 5px 0 0;font-weight:600;text-align:left}
+.chip:disabled{opacity:.38}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+.case{cursor:pointer}.case:hover{border-color:#7dd3fc}.tag{font-size:12px;color:#7dd3fc;text-transform:uppercase;letter-spacing:.12em}
+#stamp{font-size:34px;font-weight:900;min-height:48px;color:#7dd3fc;transform:rotate(-3deg)} .key{color:#fde68a;font-weight:800}
+input,select{background:#0b1e33;color:#fff;border:1px solid #2b557d;border-radius:12px;padding:11px;width:100%} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.log{color:#b9d2ea;line-height:1.7;font-size:14px}.hidden{display:none}
+</style></head><body><div class="wrap">
+<div class="tag">🌙 One phone · 2–4 friends · Yes / No / Irrelevant</div>
+<h1>Dorm Night Tales</h1><p class="sub">Lights out. One strange campus story. Ask only yes-or-no questions, find the key clues, and crack what really happened — together.</p>
+
+<section id="home">
+<div class="card"><div class="row"><label>Mode <select id="mode" style="width:auto"><option value="party">Party (pass &amp; play)</option><option value="solo">Solo</option></select></label>
+<label>Players <select id="players" style="width:auto"><option>2</option><option>3</option><option>4</option></select></label></div>
+<p class="sub">How to play: tap a question chip or type your own. <b>Yes / No / Irrelevant</b> is all you get. Golden answers are key clues. Reveal the truth whenever your team is ready.</p></div>
+<div class="grid" id="cases"></div></section>
+
+<section id="game" class="hidden"><button class="ghost" onclick="back()">← All cases</button>
+<div class="card"><div class="tag" id="meta"></div><h2 id="title"></h2><p id="setup" style="line-height:1.65"></p>
+<p id="turn" class="key"></p><div id="stamp"></div><p id="toast" class="key"></p>
+<div id="chips"></div>
+<div class="row" style="margin-top:14px"><input id="free" placeholder="Ask your own yes/no question…" style="flex:1;min-width:220px"><button onclick="askFree()">Ask</button></div>
+<div class="row" style="margin-top:14px"><button class="ghost" onclick="hint()">Hint (+2 questions)</button><button onclick="reveal()">Reveal the truth</button></div>
+<p id="solution" class="hidden" style="line-height:1.7"></p><div id="board"></div></div>
+<div class="card"><b>Question log</b><div class="log" id="log"></div></div></section>
+<p class="sub" style="font-size:13px">MVP built for Cosmo Hacks 2026 · Tech for Student &amp; Community Life · College/University</p></div>
+<script>
+const C=[
+{t:"The Dry Roommate",p:"Dorm",d:"Easy",s:"It poured all evening. Mia came back to the dorm completely dry — but the umbrella by her bed was dripping wet, and she was smiling.",sol:"Mia never went out in the rain. Her roommate borrowed Mia's umbrella, got caught in the downpour, and returned it wet. Mia had stayed in, dry and amused, watching her roommate drip through the door.",q:[["Did Mia go outside in the rain?","No",1],["Was the umbrella used by someone else?","Yes",1],["Did Mia stay in the dorm?","Yes",1],["Is Mia hiding a secret?","Irrelevant",0],["Was the umbrella broken?","No",0],["Did it stop raining before she returned?","No",0]]},
+{t:"The Silent Library Seat",p:"Library",d:"Easy",s:"Every morning at 7:00, the same library seat was 'taken' by a single notebook. Its owner never arrived before noon — yet nobody ever moved it.",sol:"The notebook belonged to the morning librarian's daughter, who left it before her 7:30 class. Staff recognised it and quietly protected the seat; students copied the staff and left it alone.",q:[["Did the owner arrive early?","No",1],["Did staff know whose notebook it was?","Yes",1],["Was the seat reserved officially?","No",0],["Did other students respect it because staff did?","Yes",1],["Was there a ghost?","Irrelevant",0],["Did the owner come at noon?","Yes",0]]},
+{t:"Two Trays, One Student",p:"Cafeteria",d:"Medium",s:"Leo always bought two full lunch trays, ate from only one, and left smiling. The second tray was always empty when he returned it.",sol:"Leo was buying lunch for the elderly cleaner who was too proud to accept charity. He left the second tray at her table; she ate while he ate, and he cleared both trays so nobody would notice.",q:[["Did Leo eat both trays?","No",1],["Was the second tray for another person?","Yes",1],["Was that person a student?","No",1],["Did Leo want attention?","No",0],["Was the food thrown away?","No",0],["Did he do this every day?","Yes",0]]},
+{t:"The Lab Coat Pocket",p:"Lab",d:"Medium",s:"A lab coat pocket buzzed every hour, all night, in an empty locked lab. In the morning, nothing was in the pocket.",sol:"A student's phone had slipped into the coat's torn pocket lining during the day. It vibrated against the metal locker through the lining, then slid out onto the floor behind the locker before morning.",q:[["Was a phone involved?","Yes",1],["Was someone hiding in the lab?","No",0],["Did the pocket have a hole?","Yes",1],["Was the phone in the pocket in the morning?","No",1],["Was it an alarm clock?","No",0],["Did the sound come from vibration?","Yes",0]]},
+{t:"The Fastest Slow Runner",p:"Track",d:"Medium",s:"Ana finished last in every race, yet her coach called her the fastest runner on the team — and meant it.",sol:"Ana was the team's pacer in training and the fastest over 100 metres, but in races she deliberately ran beside a nervous first-year teammate to keep her from quitting, finishing last together.",q:[["Was Ana actually slow?","No",1],["Did she finish last on purpose?","Yes",1],["Was she helping a teammate?","Yes",1],["Did the coach lie?","No",0],["Was she injured?","No",0],["Could she win if she tried?","Yes",0]]},
+{t:"The Club Room Piano",p:"Club Room",d:"Hard",s:"Music came from the locked club room at midnight for a week. The piano lid was dusty and untouched every morning.",sol:"The 'piano' was a phone left inside the piano's body during repairs, playing a scheduled practice recording through the soundboard. The lid was never opened, so the dust stayed perfect.",q:[["Did anyone play the piano?","No",1],["Was a device inside the piano?","Yes",1],["Was the lid opened?","No",1],["Was the music recorded?","Yes",1],["Was the room really locked?","Yes",0],["Was it a prank?","Irrelevant",0]]},
+{t:"Rooftop Footprints",p:"Rooftop",d:"Hard",s:"After the first snow, footprints crossed the locked dorm rooftop — one set, going in a perfect circle, with no way in or out.",sol:"A maintenance worker had walked the circle checking the roof drains before the snow fully settled, then left by the hatch. Fresh snow filled his entry path, leaving only the deeper circular prints visible.",q:[["Did someone walk there?","Yes",1],["Did they enter through a hatch?","Yes",1],["Were they checking something?","Yes",1],["Did snow hide part of the trail?","Yes",1],["Was it a student?","No",0],["Did they jump from another roof?","No",0]]},
+{t:"The Parcel With No Name",p:"Mail Room",d:"Easy",s:"A parcel with no name arrived every Friday. The mail room staff never opened it, never returned it — and it was always gone by Monday.",sol:"It was the weekend snack box a mother sent to the mail-room supervisor herself. She collected it on Saturday; the missing name was a family joke, because everyone in the mail room knew exactly whose it was.",q:[["Was the parcel for staff?","Yes",1],["Was it collected on the weekend?","Yes",1],["Did staff know the owner?","Yes",1],["Was anything illegal inside?","No",0],["Was it food?","Yes",0],["Was the missing name a mistake?","No",0]]}];
+let cur=null,turn=0,scores=[],asked=0,found=0,used=new Set();
+const $=id=>document.getElementById(id);
+$("cases").innerHTML=C.map((c,i)=>`<div class="card case" onclick="start(${i})"><div class="tag">${c.p} · ${c.d}</div><h3>${c.t}</h3><p class="sub">${c.s}</p></div>`).join("");
+function start(i){cur=C[i];turn=0;asked=0;found=0;used=new Set();const n=$("mode").value==="party"?+$("players").value:1;scores=Array(n).fill(0);
+$("home").classList.add("hidden");$("game").classList.remove("hidden");$("meta").textContent=cur.p+" · "+cur.d;$("title").textContent=cur.t;$("setup").textContent=cur.s;
+$("solution").classList.add("hidden");$("board").innerHTML="";$("log").innerHTML="";$("stamp").textContent="";$("toast").textContent="";
+$("chips").innerHTML=cur.q.map((x,j)=>`<button class="chip" id="chip${j}" onclick="askChip(${j})">${x[0]}</button>`).join("");updateTurn()}
+function updateTurn(){$("turn").textContent=scores.length>1?`Player ${turn+1}'s turn · Questions: ${asked} · Key clues: ${found}/${cur.q.filter(x=>x[2]).length}`:`Questions: ${asked} · Key clues: ${found}/${cur.q.filter(x=>x[2]).length}`}
+function answer(q,a,key){asked++;$("stamp").textContent=a.toUpperCase();if(key){found++;scores[turn]++;$("toast").textContent="✦ Key clue found!"}else $("toast").textContent="";
+$("log").innerHTML+=`${scores.length>1?"P"+(turn+1)+" · ":""}${q} → <b>${a}</b>${key?' <span class="key">✦</span>':""}<br>`;turn=(turn+1)%scores.length;updateTurn()}
+function askChip(j){if(used.has(j))return;used.add(j);$("chip"+j).disabled=true;const x=cur.q[j];answer(x[0],x[1],x[2])}
+function askFree(){const v=$("free").value.trim();if(!v)return;$("free").value="";const low=v.toLowerCase();
+let best=null,bs=0;cur.q.forEach((x,j)=>{if(used.has(j))return;let s=x[0].toLowerCase().split(/\W+/).filter(w=>w.length>3&&low.includes(w)).length;if(s>bs){bs=s;best=j}});
+if(best!==null&&bs>=2){used.add(best);$("chip"+best).disabled=true;answer(v,cur.q[best][1],cur.q[best][2])}else answer(v,"Irrelevant",0)}
+function hint(){const j=cur.q.findIndex((x,i)=>x[2]&&!used.has(i));if(j<0){$("toast").textContent="No key clues left — you have them all.";return}asked+=2;$("toast").textContent="Hint: think about — "+cur.q[j][0];updateTurn()}
+function reveal(){$("solution").textContent="The truth: "+cur.sol;$("solution").classList.remove("hidden");
+const stars=asked<=8?"★★★":asked<=13?"★★☆":"★☆☆";
+$("board").innerHTML=`<p><b>${stars}</b> · ${asked} questions · ${found}/${cur.q.filter(x=>x[2]).length} key clues</p>`+(scores.length>1?"<p>"+scores.map((s,i)=>`Player ${i+1}: ${s} key clue${s===1?"":"s"}`).join(" · ")+"</p>":"")+`<button onclick="back()">Play another case</button>`}
+function back(){$("game").classList.add("hidden");$("home").classList.remove("hidden")}
+</script></body></html>
