@@ -11,7 +11,9 @@ Built for **Cosmo Hacks 2026** (College/University, solo) — theme: Tech for St
 3. You only get **Yes / No / Irrelevant**. Golden answers are key clues.
 4. Find all key clues, then reveal the truth and check the scoreboard.
 
-8 English campus cases: dorm, library, cafeteria, lab, track, club room, rooftop, mail room.
+12 main English campus cases plus 1 hidden case, a Daily Case with streaks, 10 achievements, host mode, English/Chinese toggle, and a share poster.
+
+Play it: https://dormnighttales.xyz (mirror: https://dorm-night-tales.pages.dev/)
 
 ## Run it
 
@@ -19,7 +21,7 @@ Open `index.html` in any browser. No build step, no dependencies, works offline 
 
 ## Tech
 
-Single-file HTML/CSS/JavaScript. Keyword-matched free-text judging, local progress, Canvas-free lightweight UI designed for one shared phone.
+Single-file HTML/CSS/JavaScript. Keyword-matched free-text judging, local progress, Canvas share poster, lightweight UI designed for one shared phone.
 
 ## Disclosure
 
