@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><title>Dorm Night Tales</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#07111f"><meta name="color-scheme" content="dark"><title>Dorm Night Tales</title>
 <meta name="description" content="Lights out. One strange campus mystery. A bite-sized pass-and-play yes/no deduction game for 2–4 friends.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dormnighttales.xyz/">
@@ -393,6 +393,202 @@ body.spookyTheme .orb.o2{background:#831843;opacity:.28}
 @keyframes fxRise{0%{transform:translate3d(0,150px,0);opacity:0}20%{opacity:.9}100%{transform:translate3d(14px,-30px,0) rotate(24deg);opacity:0}}
 .scene.fxOff .fxLayer i,body.fxPaused .fxLayer i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.scene .fxLayer{display:none}}
+
+/* --- AI host + visual upgrade 2026-12-21 (ui-ux-pro-max / design-taste / animate) --- */
+body{background:
+ radial-gradient(900px 520px at 85% -8%,rgba(253,230,138,.16),transparent 60%),
+ radial-gradient(1100px 700px at 10% 0%,#17517f 0%,transparent 55%),
+ radial-gradient(800px 600px at 50% 110%,rgba(45,212,191,.10),transparent 60%),
+ linear-gradient(180deg,#08182c,#050e1a 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background-image:radial-gradient(1.2px 1.2px at 8% 18%,#fff8,transparent),radial-gradient(1px 1px at 24% 42%,#fffc,transparent),radial-gradient(1.4px 1.4px at 42% 12%,#fff7,transparent),radial-gradient(1px 1px at 63% 30%,#fff9,transparent),radial-gradient(1.2px 1.2px at 81% 16%,#fffc,transparent),radial-gradient(1px 1px at 92% 48%,#fff7,transparent),radial-gradient(1px 1px at 15% 72%,#fff6,transparent),radial-gradient(1.3px 1.3px at 72% 78%,#fff8,transparent)}
+.wrap{position:relative;z-index:1}
+.hero{border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.hero h1{background:linear-gradient(92deg,#fff7d6,#fde68a 38%,#7dd3fc 78%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.card{border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.03));box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.09)}
+.case{overflow:hidden}
+.case .scene{transition:transform .5s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.case:hover{box-shadow:0 20px 46px rgba(0,0,0,.42),0 0 0 1px rgba(125,211,252,.35)}.case:hover .scene{transform:scale(1.025)}}
+button{background:linear-gradient(135deg,#fde68a,#7dd3fc);box-shadow:0 8px 22px rgba(125,211,252,.22)}
+button.ghost{background:rgba(11,30,51,.55);box-shadow:none;backdrop-filter:blur(6px)}
+.chip{background:linear-gradient(160deg,rgba(24,58,92,.92),rgba(13,34,56,.92));border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.chip:not(:disabled):active{transform:scale(.98)}
+.askBar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;align-items:center;
+ background:rgba(6,18,33,.82);backdrop-filter:blur(14px);border:1px solid rgba(253,230,138,.28);
+ border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.askBar input{font-size:16px}
+.askBar input:focus{outline:none;box-shadow:0 0 0 2px rgba(253,230,138,.55)}
+.aiBadge{flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.04em;color:#06283d;
+ background:linear-gradient(135deg,#fde68a,#7dd3fc);border-radius:999px;padding:6px 10px}
+#askBtn:disabled{opacity:.75;filter:saturate(.7)}
+#stamp{text-shadow:0 0 26px rgba(125,211,252,.45)}
+.log li{padding:7px 10px;margin:6px 0;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:12px;list-style:none}
+::selection{background:rgba(253,230,138,.35)}
+@media(max-width:560px){.wrap{padding-left:13px;padding-right:13px}.card{padding:15px}.hero{padding:22px 16px 16px}}
+@media(prefers-reduced-motion:reduce){.case .scene{transition:none}}
+
+/* --- polish 2026-12-21: AI thinking state + mobile detail fixes
+   (mobile-native / animate / accessibility-engineering) --- */
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{overflow-x:clip}
+img,canvas{max-width:100%}#posterCanvas{height:auto}
+.log .li span,#solution,#setup,.chip,.debItem,.ach span,#toast,#hostSol,.obsBox p{min-width:0;overflow-wrap:anywhere}
+.log{max-height:min(180px,34dvh);scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
+.fPill,.miniSound,.topbar .ghost,.obLangBtn{min-height:44px}
+.storyPeek summary{min-height:44px;display:flex;align-items:center;padding-top:10px;padding-bottom:10px}
+.hostkeys label{min-height:44px;padding-top:10px;padding-bottom:10px}
+.case:focus-visible,.fPill:focus-visible,.storyPeek summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.askBar{-webkit-backdrop-filter:blur(14px);flex-wrap:wrap}
+.askBar input{flex:1 1 auto;min-width:0!important}
+#askBtn{flex:0 0 auto;white-space:nowrap;padding-left:16px;padding-right:16px}
+#askBtn:disabled{opacity:.88;filter:none;cursor:wait}
+@media(max-width:380px){.aiBadge{padding:5px 8px}#askBtn{padding-left:13px;padding-right:13px}.askBar{gap:8px;padding:8px}}
+/* thinking: status row inside the sticky bar, transform/opacity only */
+.askStatus{flex:1 1 100%;display:flex;align-items:center;gap:9px;padding:2px 4px 0;
+ font-size:13.5px;font-weight:700;color:#fde68a;min-height:22px}
+.askStatus.hidden{display:none!important}
+.thinkOrb{flex:0 0 auto;width:11px;height:11px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff7d6,#fde68a 55%,#f59e0b);
+ box-shadow:0 0 12px rgba(253,230,138,.85);animation:thinkPulse 1.1s ease-in-out infinite}
+@keyframes thinkPulse{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.18);opacity:1}}
+#askStatusText{overflow-wrap:anywhere}
+.thinkDots{display:inline-flex;gap:3px;flex:0 0 auto}
+.thinkDots i{width:5px;height:5px;border-radius:50%;background:#7dd3fc;opacity:.35;
+ animation:thinkDot 1.05s ease-in-out infinite}
+.thinkDots i:nth-child(2){animation-delay:.16s}.thinkDots i:nth-child(3){animation-delay:.32s}
+@keyframes thinkDot{0%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:1}}
+.askBar.thinking{border-color:rgba(253,230,138,.65);
+ box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(253,230,138,.25),0 0 26px rgba(253,230,138,.14)}
+.aiBadge{transition:transform .18s var(--ease-out)}
+.askBar.thinking .aiBadge{animation:thinkBadge 1.1s ease-in-out infinite}
+@keyframes thinkBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#game.aiBusy .chip{pointer-events:none}
+#game.aiBusy .chip:not(:disabled){opacity:.55}
+@media(hover:none){
+ .case:hover,.startBtn:hover{transform:none}
+ .case:hover .scene,.case:hover .scenePhoto{transform:none}
+ .case:hover .glare,.gameScene:hover .glare{opacity:0}
+ button:hover{filter:none}.log .li:hover{background:transparent}
+}
+@media(prefers-reduced-motion:reduce){
+ .thinkOrb,.thinkDots i,.askBar.thinking .aiBadge{animation:none}
+ .thinkDots i{opacity:.8}
+}
+
+/* --- motion-library inspired, pure CSS re-implementations (no React, no copied code):
+   React Bits "Shiny Text"/"Spotlight Card", Aceternity "Border Beam",
+   Motion Primitives "Text Shimmer", Cult UI subtle button sheen --- */
+.hero h1{background-size:220% 100%;animation:heroShine 7s ease-in-out infinite}
+@keyframes heroShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+.askBar.thinking{position:sticky}
+.askBar.thinking::before{content:"";position:absolute;inset:-1px;border-radius:19px;padding:1px;
+ background:conic-gradient(from var(--beam),transparent 0 68%,rgba(253,230,138,.95) 82%,rgba(125,211,252,.9) 90%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+ animation:beamSpin 2.4s linear infinite}
+@keyframes beamSpin{to{--beam:360deg}}
+#askStatusText{background:linear-gradient(90deg,#fde68a 20%,#fffbe6 40%,#7dd3fc 60%,#fde68a 80%);
+ background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:textShimmer 1.8s linear infinite}
+@keyframes textShimmer{to{background-position:-200% 0}}
+#askBtn{position:relative;overflow:hidden}
+#askBtn::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+ transform:translateX(-120%);transition:transform .55s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){#askBtn:not(:disabled):hover::after{transform:translateX(120%)}}
+.daily{position:relative}
+.daily::after{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;pointer-events:none;
+ background:conic-gradient(from var(--beam),transparent 0 78%,rgba(253,230,138,.8) 90%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;animation:beamSpin 6s linear infinite}
+@media(prefers-reduced-motion:reduce){
+ .hero h1,#askStatusText{animation:none}
+ .askBar.thinking::before,.daily::after{animation:none;display:none}
+ #askBtn::after{display:none}
+ #askStatusText{color:#fde68a;background:none;-webkit-background-clip:initial;background-clip:initial}
+}
+
+/* --- ask dock 2026-12-21: dedicated bottom area in layout flow, never overlays content.
+   Game view is an app shell: content scrolls in .gameScroll, ask bar owns its own row. --- */
+:root{--kb:0px}
+body.inGame{height:100dvh;overflow:hidden}
+body.inGame .wrap{height:calc(100dvh - var(--kb,0px));display:flex;flex-direction:column;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+body.inGame #footerText{display:none}
+#game:not(.hidden){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+.gameScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-gutter:stable}
+.askDock{flex:0 0 auto;padding-top:10px}
+.askBar,.askBar.thinking{position:relative;left:auto;transform:none;bottom:auto;
+ width:100%;margin-top:0;flex-wrap:wrap}
+.askBar input{flex:1 1 0;width:auto;min-width:0!important}
+
+/* --- final polish 2026-12-21: scene fade-in + settlement star pop (animate: rare delight, transform/opacity only) --- */
+#gameScenePhoto.sceneFade{animation:sceneFade .55s var(--ease-out) both}
+@keyframes sceneFade{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+.settleStars{display:inline-flex;gap:2px;vertical-align:-3px}
+.settleStar{display:inline-block;font-size:21px;line-height:1;color:rgba(169,198,226,.45)}
+.settleStar.on{color:var(--gold);text-shadow:0 0 12px rgba(253,230,138,.65);animation:starPop .5s var(--ease-out) both}
+.settleStar.off{animation:starDim .4s var(--ease-out) both}
+@keyframes starPop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}60%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes starDim{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#gameScenePhoto.sceneFade,.settleStar.on,.settleStar.off{animation:none}}
+
+/* --- playtest patch: custom modal, live star hint, intro toggle --- */
+.starLive{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:rgba(253,230,138,.88);background:rgba(253,230,138,.08);border:1px solid rgba(253,230,138,.22);border-radius:10px;padding:6px 10px;text-align:center}
+.starLive.capped{color:rgba(226,232,240,.85);background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28)}
+.starLive.ready{color:#fde68a;background:rgba(253,230,138,.14);border-color:rgba(253,230,138,.45)}
+.resetWrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.dntModal{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,10,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dntModal.hidden{display:none}
+.dntModalCard{width:min(380px,100%);background:rgba(17,24,39,.96);border:1px solid rgba(253,230,138,.28);border-radius:18px;padding:20px 18px 16px;box-shadow:0 18px 48px rgba(0,0,0,.55);color:#f8fafc;text-align:center}
+.dntModalTitle{margin:0 0 8px;font-size:17px;font-weight:700;color:#fde68a}
+.dntModalBody{margin:0 0 14px;font-size:14px;line-height:1.55;color:#cbd5e1}
+.dntModalInput{width:100%;box-sizing:border-box;margin:0 0 14px;padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.9);color:#f1f5f9;font-size:13px}
+.dntModalBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dntModalBtns button{min-width:108px}
+.chip.hintGlow{outline:2px solid rgba(253,230,138,.75);outline-offset:1px}
+
+/* --- v2 visual, UI & playability pass --- */
+.uiSvg{width:15px;height:15px;vertical-align:-2.5px;flex-shrink:0;display:inline-block}
+.obsIcon .uiSvg{width:18px;height:18px;color:#fde68a}
+.miniSound .uiSvg{width:17px;height:17px;vertical-align:middle}
+#title,#introTitle,.hero h1{font-family:Georgia,"Songti SC","Noto Serif SC","STSong",serif;letter-spacing:.01em}
+.caseNo,.caseFileTag,#stamp{font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace}
+.turnSticky{position:sticky;top:0;z-index:12;margin:10px -6px 0;padding:8px 8px 6px;border-radius:14px;background:rgba(12,18,34,.92);border:1px solid rgba(148,163,184,.16);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.turnSticky .turnBar{margin-top:0}
+.turnSticky .starLive{margin-top:6px;padding:4px 9px;font-size:12px}
+#game.isSpooky .gameCard{border-color:rgba(56,189,248,.34);box-shadow:0 18px 46px rgba(0,0,0,.55),inset 0 0 60px rgba(8,145,178,.11)}
+@keyframes spookyPulse{0%,100%{box-shadow:0 18px 46px rgba(0,0,0,.55),inset 0 0 50px rgba(8,145,178,.09)}50%{box-shadow:0 18px 52px rgba(0,0,0,.62),inset 0 0 88px rgba(56,189,248,.16)}}
+@media (prefers-reduced-motion:no-preference){#game.isSpooky .gameCard{animation:spookyPulse 5.2s ease-in-out infinite}}
+.logHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.logFilters{display:flex;gap:5px;flex-wrap:wrap}
+.lfPill{padding:3px 9px;font-size:11.5px;border-radius:999px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.55);color:#cbd5e1;cursor:pointer;line-height:1.3}
+.lfPill[aria-pressed="true"]{background:rgba(253,230,138,.18);border-color:rgba(253,230,138,.55);color:#fde68a}
+.debQ{font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(253,230,138,.16);color:#fde68a;margin-left:auto;white-space:nowrap}
+.debItem{display:flex;align-items:center;gap:8px}
+.debEmpty{font-size:12.5px;color:#94a3b8;padding:8px 2px;text-align:center}
+@media (max-width:640px){.case,.fPill,.tag,.solvedBadge{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* --- v3 key clue discovery VFX --- */
+@keyframes clueRingExpand{0%{transform:translate(-50%,-50%) scale(.25);opacity:.95}100%{transform:translate(-50%,-50%) scale(2.8);opacity:0}}
+@keyframes clueSparkFly{0%{transform:translate(-50%,-50%) scale(.4) rotate(0deg);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.15) rotate(120deg);opacity:0}}
+@keyframes clueDotPop{0%{transform:scale(1)}40%{transform:scale(1.65);box-shadow:0 0 14px rgba(253,230,138,.95)}100%{transform:scale(1)}}
+@keyframes stickyGold{0%{border-color:rgba(148,163,184,.16);box-shadow:0 6px 18px rgba(0,0,0,.22)}35%{border-color:rgba(253,230,138,.82);box-shadow:0 0 28px rgba(253,230,138,.36),0 6px 18px rgba(0,0,0,.22)}100%{border-color:rgba(148,163,184,.16);box-shadow:0 6px 18px rgba(0,0,0,.22)}}
+@keyframes chipGoldSweep{0%{transform:scale(1);box-shadow:0 0 0 rgba(253,230,138,0)}30%{transform:scale(1.035);box-shadow:0 0 22px rgba(253,230,138,.55)}100%{transform:scale(1);box-shadow:0 0 0 rgba(253,230,138,0)}}
+@keyframes chipSheen{0%{left:-65%;opacity:.9}100%{left:125%;opacity:0}}
+@keyframes toastKeyPop{0%{transform:translateY(8px) scale(.94);opacity:0}55%{transform:translateY(-2px) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes stampHalo{0%{box-shadow:0 0 0 0 rgba(253,230,138,.65)}100%{box-shadow:0 0 0 24px rgba(253,230,138,0)}}
+.clueFxRing{position:fixed;width:64px;height:64px;border-radius:50%;border:2.5px solid rgba(253,230,138,.92);box-shadow:0 0 18px rgba(253,230,138,.55),inset 0 0 12px rgba(253,230,138,.35);pointer-events:none;z-index:45;animation:clueRingExpand .62s cubic-bezier(.16,.84,.44,1) forwards}
+.clueFxSpark{position:fixed;font-size:15px;font-weight:700;line-height:1;pointer-events:none;z-index:46;text-shadow:0 0 10px rgba(253,230,138,.85);animation:clueSparkFly var(--sd,.68s) cubic-bezier(.16,.84,.44,1) forwards}
+.chip.ans-key-hit{position:relative;overflow:hidden;animation:chipGoldSweep .68s cubic-bezier(.22,1,.36,1)}
+.chip.ans-key-hit::after{content:"";position:absolute;top:0;bottom:0;left:-65%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,250,210,.55),transparent);pointer-events:none;animation:chipSheen .62s ease-out forwards}
+.clueDot.ignite{animation:clueDotPop .62s cubic-bezier(.22,1,.36,1)}
+.turnSticky.goldFlash{animation:stickyGold .82s ease-out}
+#toast.keyHit{animation:toastKeyPop .45s cubic-bezier(.22,1,.36,1);text-shadow:0 0 14px rgba(253,230,138,.5)}
+#stamp.key.pop{animation:stampHalo .75s ease-out}
+@media(prefers-reduced-motion:reduce){.clueFxRing,.clueFxSpark{display:none}.chip.ans-key-hit,.clueDot.ignite,.turnSticky.goldFlash,#toast.keyHit,#stamp.key.pop{animation:none}.chip.ans-key-hit::after{display:none}}
 </style></head><body><div class="ambientOrbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div><div id="caseIntro" aria-hidden="true" onclick="closeIntro(true)"><div class="introCard"><div class="introImgWrap"><img id="introImg" alt=""><div class="introSheen"></div></div><div class="introBody"><div class="introNo" id="introNo"></div><h2 class="introTitle" id="introTitle"></h2><p class="introMeta" id="introMeta"></p><div class="introSkip" id="introSkip"></div></div></div></div><div class="wrap">
 <div class="topbar enter"><div class="tag" id="tagline"></div><div class="row">
 <button class="ghost" id="langBtn" onclick="toggleLang()" aria-label="Switch language"></button>
@@ -420,14 +616,13 @@ body.spookyTheme .orb.o2{background:#831843;opacity:.28}
 <div class="card daily enter" id="dailyCard"></div>
 <div class="filterBar" id="filterBar" role="group" aria-label="Filter cases"></div>
 <div class="grid" id="cases"></div>
-<div class="card"><div class="tag" id="achTag"></div><h2 style="margin:6px 0 4px" id="achTitle"></h2><p class="sub" id="achSummary"></p><div class="ach-grid" id="achievements"></div><div class="resetWrap"><button type="button" class="resetBtn" id="resetBtn" onclick="resetProgress()"></button></div></div></section>
+<div class="card"><div class="tag" id="achTag"></div><h2 style="margin:6px 0 4px" id="achTitle"></h2><p class="sub" id="achSummary"></p><div class="ach-grid" id="achievements"></div><div class="resetWrap"><button type="button" class="resetBtn" id="introToggleBtn" onclick="toggleIntro()"></button><button type="button" class="resetBtn" id="resetBtn" onclick="resetProgress()"></button></div></div></section>
 
-<section id="game" class="hidden"><div class="gameTop"><button class="ghost" onclick="back()" id="backBtn"></button><div class="gameTopRight"><span class="caseNo" id="caseNoTop">CASE 01</span><button type="button" class="miniSound" id="miniSoundBtn" onclick="toggleSound()" aria-label="Toggle sound">🔇</button></div></div>
+<section id="game" class="hidden"><div class="gameScroll" id="gameScroll"><div class="gameTop"><button class="ghost" onclick="back()" id="backBtn"></button><div class="gameTopRight"><span class="caseNo" id="caseNoTop">CASE 01</span><button type="button" class="miniSound" id="miniSoundBtn" onclick="toggleSound()" aria-label="Toggle sound">🔇</button></div></div>
 <div class="card gameCard"><div class="scene gameScene" id="gameScene"><img class="scenePhoto" id="gameScenePhoto" alt=""><span class="sceneIcon" id="gameSceneIcon"></span><span class="glare" aria-hidden="true"></span><div class="sceneCap"><span class="sceneTime" id="sceneTime"></span><span class="caseFileTag" id="sceneFileNo"></span></div></div><div class="tag" id="meta"></div><h2 id="title"></h2><p id="setup"></p>
-<div class="obsBox" id="obsBox"><span class="obsIcon" aria-hidden="true">🔍</span><div><span class="obsLabel" id="obsLabel"></span><p id="obsText"></p></div></div>
-<div id="turn" class="turnBar" aria-live="polite"></div><div id="stamp" aria-live="polite"></div><p id="toast" class="key" aria-live="polite"></p>
+<div class="obsBox" id="obsBox"><span class="obsIcon" aria-hidden="true"><svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><span class="obsLabel" id="obsLabel"></span><p id="obsText"></p></div></div>
+<div class="turnSticky" id="turnSticky"><div id="turn" class="turnBar" aria-live="polite"></div><p id="starLive" class="starLive hidden" aria-live="polite"></p></div><div id="stamp" aria-live="polite"></div><p id="toast" class="key" aria-live="polite"></p>
 <div id="playArea"><details class="storyPeek" id="storyPeek"><summary id="peekSum"></summary><p id="peekText"></p></details><div id="chips"></div>
-<div class="askBar"><input id="free" style="flex:1;min-width:200px"><button onclick="askFree()" id="askBtn"></button></div>
 <div class="row" style="margin-top:14px"><button class="ghost" onclick="hint()" id="hintBtn"></button><button onclick="reveal()" id="revealBtn"></button></div></div>
 <div id="hostArea" class="hidden">
 <p class="sub" id="hostIntro"></p>
@@ -435,7 +630,7 @@ body.spookyTheme .orb.o2{background:#831843;opacity:.28}
 <p id="hostSol" class="hidden" style="line-height:1.7"></p>
 <div class="tag" style="margin-top:14px" id="hostKeysTag"></div><div class="hostkeys" id="hostKeys"></div>
 <div class="tag" style="margin-top:14px" id="hostJudgeTag"></div>
-<div class="row" style="margin-top:8px"><input id="hostQ" style="flex:1;min-width:220px"></div>
+<div class="row" style="margin-top:8px"><input id="hostQ" style="flex:1;min-width:min(220px,100%)" maxlength="200" enterkeyhint="done" autocomplete="off"></div>
 <p class="sub" id="hostKbd" style="font-size:12px;margin:6px 0 0"></p>
 <div class="row judge" style="margin-top:8px"><button id="hostYesBtn" onclick="hostJudge('Yes')">YES</button><button id="hostNoBtn" onclick="hostJudge('No')">NO</button><button class="ghost" onclick="hostJudge('Irrelevant')" id="hostIrrBtn"></button></div>
 <div class="row" style="margin-top:14px"><button onclick="reveal()" id="hostRevealBtn"></button></div></div>
@@ -444,7 +639,7 @@ body.spookyTheme .orb.o2{background:#831843;opacity:.28}
 <div class="row"><button onclick="makePoster()" id="posterBtn"></button><a id="posterDl" class="dlBtn" download="dorm-night-tales-poster.png"></a><button class="ghost hidden" id="shareBtn" onclick="sharePoster()"></button></div>
 <p class="sub" id="iosHint" style="font-size:12px;margin:8px 0 0"></p></div>
 </div>
-<div class="card logCard"><b id="logTitle"></b><div class="log" id="log"></div></div></section>
+<div class="card logCard"><div class="logHead"><b id="logTitle"></b><div class="logFilters" id="logFilters" role="group" aria-label="Filter log"></div></div><div class="log" id="log"></div></div></div><div class="askDock" id="askDock"><div class="askBar" id="askBar"><span class="aiBadge" aria-hidden="true">🤖 AI</span><input id="free" maxlength="200" enterkeyhint="send" autocomplete="off" autocapitalize="off"><button onclick="askFree()" id="askBtn"></button><div id="askStatus" class="askStatus hidden" role="status" aria-live="polite"><span class="thinkOrb" aria-hidden="true"></span><span id="askStatusText"></span><span class="thinkDots" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div></section>
 <div id="onboard" class="hidden" role="dialog" aria-modal="true" aria-labelledby="obTitle"><div class="sheet">
 <div class="obHead"><h2 id="obTitle"></h2><button type="button" class="obLangBtn" id="obLangBtn" onclick="toggleLang()" aria-label="Switch language">中文</button></div><p class="sub" id="obSub" style="margin:0"></p>
 <div class="step"><div class="n">1</div><div><b id="ob1t"></b><span id="ob1"></span></div></div>
@@ -453,6 +648,17 @@ body.spookyTheme .orb.o2{background:#831843;opacity:.28}
 <button class="startBtn" id="obStart" onclick="closeOnboard()"></button>
 <button class="ghost" id="obSkip" onclick="closeOnboard()" style="width:100%;margin-top:10px"></button>
 </div></div>
+<div id="dntModal" class="dntModal hidden" role="dialog" aria-modal="true" aria-labelledby="dntModalTitle">
+  <div class="dntModalCard">
+    <h3 id="dntModalTitle" class="dntModalTitle"></h3>
+    <p id="dntModalBody" class="dntModalBody"></p>
+    <input id="dntModalInput" class="dntModalInput hidden" type="text" readonly>
+    <div class="dntModalBtns">
+      <button type="button" class="ghost" id="dntModalCancel"></button>
+      <button type="button" id="dntModalOk"></button>
+    </div>
+  </div>
+</div>
 <div id="achToast" role="status" aria-live="polite"></div>
 <div id="confettiLayer" aria-hidden="true"></div>
 <p class="sub" id="footerText" style="font-size:13px">Built for Cosmo Hacks 2026 · Tech for Student &amp; Community Life · College/University</p></div>
@@ -533,11 +739,11 @@ const d1=ac.createOscillator(),d2=ac.createOscillator(),df=ac.createBiquadFilter
 d1.type="sine";d1.frequency.value=73.42;d2.type="triangle";d2.frequency.value=109.4;
 df.type="lowpass";df.frequency.value=190;dg.gain.value=0;dg.gain.linearRampToValueAtTime(.032,ac.currentTime+2.2);
 d1.connect(df);d2.connect(df);df.connect(dg);dg.connect(ac.destination);d1.start();d2.start();stops.push(d1,d2);
-bellTimer=setInterval(()=>{if(store.sound&&ambMode==="spooky"&&Math.random()<.65)softTick()},2200);
+let tickN=0;bellTimer=setInterval(()=>{if(store.sound&&ambMode==="spooky"){tickN++;if(Math.random()<.65)softTick();if(tickN%3===0)chime(185,.014)}},2400);
 ambNodes={g:master,dg,stops};
 }else{
-const notes=[523.25,587.33,659.25,783.99,880.00,1046.50];
-bellTimer=setInterval(()=>{if(store.sound&&ambMode==="warm"&&Math.random()<.7)chime(notes[Math.floor(Math.random()*notes.length)],.02)},4800);
+const notes=[523.25,587.33,659.25,783.99,880.00,1046.50],seq=[0,2,4,3,5,4,2,1];let step=0;
+bellTimer=setInterval(()=>{if(store.sound&&ambMode==="warm"){chime(notes[seq[step%seq.length]],.02);if(step%4===0)chime(261.63,.011);step++}},3600);
 ambNodes={g:master,dg:null,stops};
 }}
 function stopAmbience(){if(ambNodes){try{const now=AC.currentTime;ambNodes.g.gain.cancelScheduledValues(now);ambNodes.g.gain.linearRampToValueAtTime(0,now+.4);if(ambNodes.dg){ambNodes.dg.gain.cancelScheduledValues(now);ambNodes.dg.gain.linearRampToValueAtTime(0,now+.4)}const n=ambNodes;setTimeout(()=>{n.stops.forEach(s=>{try{s.stop()}catch(e){}})},520)}catch(e){}ambNodes=null}clearInterval(bellTimer)}
@@ -546,9 +752,12 @@ function blip(freq,dur,vol,type){if(!store.sound)return;const ac=ensureAudio();i
 const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=freq;
 g.gain.setValueAtTime(vol||.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(dur||.18));
 o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||.18))}
-function judgeSound(a,key){if(key){blip(880,.22,.07);setTimeout(()=>blip(1318,.3,.06),90)}else if(a==="Yes")blip(660,.16,.05);else if(a==="No")blip(220,.18,.05,"triangle");else blip(440,.14,.035)}
-function toggleSound(){store.sound=!store.sound;save();renderChrome();if(store.sound)startAmbience();else stopAmbience()}
-function toggleLang(){store.lang=store.lang==="zh"?"en":"zh";save();renderChrome();renderHome();if(cur&&!$("game").classList.contains("hidden")){renderGameText();if(revealed){renderBoard();makePoster()}}}
+function judgeSound(a,key){if(key){blip(587.33,.20,.055,"triangle");setTimeout(()=>blip(880,.24,.065,"sine"),75);setTimeout(()=>blip(1174.66,.36,.06,"sine"),155)}else if(a==="Yes")blip(660,.16,.05);else if(a==="No")blip(220,.18,.05,"triangle");else blip(440,.14,.035)}
+function askSound(){blip(523.25,.14,.035);setTimeout(()=>blip(783.99,.18,.03),80)}
+function revealSound(){[523.25,659.25,783.99,1046.50].forEach((f,i)=>setTimeout(()=>chime(f,.035),i*140))}
+function achSound(){[880,1174.66,1567.98].forEach((f,i)=>setTimeout(()=>blip(f,.22,.045),i*90))}
+function toggleSound(){store.sound=!store.sound;save();renderChrome();if(store.sound){startAmbience();chime(880,.03)}else stopAmbience()}
+function toggleLang(){store.lang=store.lang==="zh"?"en":"zh";save();renderChrome();renderHome();if(cur&&!$("game").classList.contains("hidden")){renderGameText();renderLog();if(revealed){renderBoard();makePoster()}}}
 
 /* ---- scene atmosphere per place (CSS gradient + icon, no image weight) ---- */
 const SCENE={Dorm:["🛏️","linear-gradient(135deg,#1e3a5f,#3b2f63)"],Library:["📚","linear-gradient(135deg,#14342b,#1e3a5f)"],"Cafeteria":["🍱","linear-gradient(135deg,#5f341e,#633b2f)"],Lab:["🧪","linear-gradient(135deg,#123f3a,#164e7a)"],Track:["🏃","linear-gradient(135deg,#3a2a5f,#164e7a)"],"Club Room":["🎹","linear-gradient(135deg,#2f1e4d,#5f1e3a)"],Rooftop:["❄️","linear-gradient(135deg,#274b73,#7dd3fc55)"],"Mail Room":["📦","linear-gradient(135deg,#4d3a1e,#1e3a5f)"],Gym:["🏀","linear-gradient(135deg,#5f2a1e,#3b2f63)"],"Bus Stop":["🚌","linear-gradient(135deg,#1e4d3a,#164e7a)"],"Lecture Hall":["✏️","linear-gradient(135deg,#23304d,#4d2f3a)"],Greenhouse:["🌿","linear-gradient(135deg,#14532d,#164e7a)"],Washroom:["🪞","linear-gradient(135deg,#132a3e,#312e59)"],Corridor:["🚪","linear-gradient(135deg,#1f1629,#451a2b)"],"Empty Bunk":["🛏️","linear-gradient(135deg,#14162b,#2e1f47)"],Observatory:["🔭","linear-gradient(135deg,#0b1030,#3b2f63)"]};
@@ -587,7 +796,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("onboard").class
 let toastTimer=null;
 function unlock(id){if(store.ach[id])return;store.ach[id]=Date.now();save();renderAch();
 const a=ACH.find(x=>x.id===id),el=$("achToast");el.textContent=t().achUnlock+a.icon+" "+(store.lang==="zh"?a.namez:a.name);
-el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3400)}
+el.classList.add("show");achSound();clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3400)}
 function renderAch(){const n=ACH.filter(a=>store.ach[a.id]).length;
 $("achSummary").textContent=n+" / "+ACH.length+" "+t().unlocked;
 $("achievements").innerHTML=ACH.map(a=>`<div class="ach ${store.ach[a.id]?"":"locked"}"><div class="icon">${store.ach[a.id]?a.icon:"🔒"}</div><div><b>${store.lang==="zh"?a.namez:a.name}</b><span>${store.lang==="zh"?a.descz:a.desc}</span></div></div>`).join("")}
@@ -607,11 +816,11 @@ if(store.daily.streak>=3)unlock("streak_3")}
 /* ---- rendering ---- */
 function renderChrome(){const x=t();document.documentElement.lang=store.lang==="zh"?"zh-CN":"en";
 $("tagline").textContent=(DEMO?"🧪 DEMO · fresh state · ":"")+x.tag;$("subtitle").textContent=x.sub;if($("heroKicker"))$("heroKicker").textContent=store.lang==="zh"?"✦ 16 宗深夜校园档案 · 含 3 宗怪谈 ✦":"✦ 16 Campus Night Files · 3 Spooky ✦";$("langBtn").textContent=x.langBtn;if($("obLangBtn"))$("obLangBtn").textContent=x.langBtn;
-$("soundBtn").textContent=store.sound?x.soundOn:x.soundOff;if($("miniSoundBtn"))$("miniSoundBtn").textContent=store.sound?"🔊":"🔇";
+$("soundBtn").textContent=store.sound?x.soundOn:x.soundOff;if($("miniSoundBtn"))$("miniSoundBtn").innerHTML=store.sound?SVG_IC.soundOn:SVG_IC.soundOff;
 $("modeLabel").textContent=x.mode;$("playersLabel").textContent=x.players;
 const m=$("mode");m.options[0].textContent=x.party;m.options[1].textContent=x.solo;m.options[2].textContent=x.host;
-if($("howto"))$("howto").innerHTML=x.how;$("achTag").textContent=x.achTag;$("achTitle").textContent=x.achTitle;if($("resetBtn"))$("resetBtn").textContent=store.lang==="zh"?"↺ 重置本地进度":"↺ Reset progress";
-$("backBtn").textContent=x.back;$("askBtn").textContent=x.ask;$("free").placeholder=x.freePh;
+$("achTag").textContent=x.achTag;$("achTitle").textContent=x.achTitle;if($("introToggleBtn"))$("introToggleBtn").innerHTML=SVG_IC.film+" "+(store.lang==="zh"?(store.introOff?"开启开场动画":"开场动画：开"):(store.introOff?"Intro: Off":"Intro: On"));if($("resetBtn"))$("resetBtn").innerHTML=SVG_IC.reset+" "+(store.lang==="zh"?"重置本地进度":"Reset progress");
+$("backBtn").textContent=x.back;$("askBtn").textContent=x.ask;$("free").placeholder=x.freePh;$("free").setAttribute("aria-label",x.freePh);
 $("hintBtn").textContent=x.hint;$("revealBtn").textContent=x.reveal;$("hostRevealBtn").textContent=x.reveal;
 $("logTitle").textContent=x.log;$("hostIntro").textContent=x.hostIntro;$("hostKeysTag").textContent=x.hostKeys;
 $("hostJudgeTag").textContent=x.hostJudge;$("hostYesBtn").textContent=ansLabel("Yes").toUpperCase();$("hostNoBtn").textContent=ansLabel("No").toUpperCase();$("hostIrrBtn").textContent=x.irr.toUpperCase();$("footerText").textContent=x.footer;
@@ -632,12 +841,13 @@ $("obStart").textContent=x.obStart;$("obSkip").textContent=x.obSkip;syncSeg()}
 function setFilter(f){caseFilter=f;renderFilterBar();renderCases();watchFx();bind3DTilt()}
 function matchFilter(c,i){if(caseFilter==="all")return true;if(c.hidden)return false;
 if(caseFilter==="todo")return DEMO||!store.completed[i];
+if(caseFilter==="un3")return DEMO||!store.best[i]||store.best[i].stars<3;
 if(caseFilter==="spooky")return !!c.spooky;
 return c.d===caseFilter}
 function renderFilterBar(){const main=C.slice(0,MAIN);
-const cnt={all:main.length,todo:main.filter((_,i)=>DEMO||!store.completed[i]).length,spooky:main.filter(c=>c.spooky).length,Easy:main.filter(c=>c.d==="Easy").length,Medium:main.filter(c=>c.d==="Medium").length,Hard:main.filter(c=>c.d==="Hard").length};
+const cnt={all:main.length,todo:main.filter((_,i)=>DEMO||!store.completed[i]).length,un3:main.filter((_,i)=>DEMO||!store.best[i]||store.best[i].stars<3).length,spooky:main.filter(c=>c.spooky).length,Easy:main.filter(c=>c.d==="Easy").length,Medium:main.filter(c=>c.d==="Medium").length,Hard:main.filter(c=>c.d==="Hard").length};
 const zh=store.lang==="zh";
-const defs=[["all",zh?"全部":"All"],["todo",zh?"未完成":"Unsolved"],["spooky",zh?"怪谈":"Spooky"],["Easy",zh?"简单":"Easy"],["Medium",zh?"中等":"Medium"],["Hard",zh?"困难":"Hard"]];
+const defs=[["all",zh?"全部":"All"],["todo",zh?"未完成":"Unsolved"],["un3",zh?"未满3★":"Not 3★"],["spooky",zh?"怪谈":"Spooky"],["Easy",zh?"简单":"Easy"],["Medium",zh?"中等":"Medium"],["Hard",zh?"困难":"Hard"]];
 const rLbl=zh?"🎲 随机一题":"🎲 Random";$("filterBar").innerHTML=`<button type="button" class="fPill randPill" onclick="randomCase()">${rLbl}</button>`+defs.map(([k,lbl])=>`<button type="button" class="fPill${k==="spooky"?" spookyPill":""}" aria-pressed="${caseFilter===k?"true":"false"}" onclick="setFilter('${k}')">${lbl} ${cnt[k]}</button>`).join("")}
 function randomCase(){let pool=C.map((c,i)=>[c,i]).filter(([c,i])=>!(c.hidden&&!hiddenUnlocked())&&matchFilter(c,i));const todo=pool.filter(([,i])=>DEMO||!store.completed[i]);if(todo.length)pool=todo;if(!pool.length)pool=C.slice(0,MAIN).map((c,i)=>[c,i]);const pick=pool[Math.floor(Math.random()*pool.length)];if(pick)start(pick[1])}
 function renderCases(){const cards=C.map((c,i)=>{
@@ -649,8 +859,15 @@ $("cases").innerHTML=cards.length?cards.join(""):`<div class="filterEmpty">${sto
 function renderProgress(){const n=DEMO?0:mainDone();$("progFill").style.width=(n/MAIN*100)+"%";
 $("progText").textContent=(store.lang==="zh"?"主线进度 ":"Main cases ")+n+" / "+MAIN}
 
-let introTimer=null;
-function closeIntro(manual){clearTimeout(introTimer);if(manual&&!DEMO){store.introOff=true;save()}const el=$("caseIntro");if(el)el.classList.remove("active");
+const SVG_IC={
+soundOn:'<svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>',
+soundOff:'<svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>',
+film:'<svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20"/></svg>',
+reset:'<svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+};
+let introTimer=null,hinted=new Set(),hinted2=new Set(),logEntries=[],logFilter="all",clueHitAt={};
+function toggleIntro(){store.introOff=!store.introOff;if(!DEMO)save();renderChrome();const zh=store.lang==="zh",el=$("achToast");if(el){el.textContent=zh?(store.introOff?"🎬 已关闭开场动画":"🎬 已开启开场动画"):(store.introOff?"🎬 Case intro disabled":"🎬 Case intro enabled");el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}}
+function closeIntro(manual){clearTimeout(introTimer);if(manual&&!DEMO){store.introOff=true;save();renderChrome()}const el=$("caseIntro");if(el)el.classList.remove("active");
 const gc=document.querySelector(".gameCard");if(gc){gc.classList.remove("enter3d");void gc.offsetWidth;gc.classList.add("enter3d")}}
 function playCaseIntro(c,idx){const el=$("caseIntro");if(store.introOff||!store.onboarded){const gc=document.querySelector(".gameCard");if(gc){gc.classList.remove("enter3d");void gc.offsetWidth;gc.classList.add("enter3d")}return}
 if(!el||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
@@ -688,7 +905,7 @@ $("sceneTime").textContent=zh?(cm[1]||""):(cm[0]||"");
 $("obsLabel").textContent=zh?"现场观察笔记":"FIELD NOTE";
 $("obsText").textContent=zh?(cm[3]||""):(cm[2]||"");if($("peekSum"))$("peekSum").textContent=zh?"▸ 回看题面细节":"▸ Quick recap";if($("peekText"))$("peekText").textContent=caseSetup(cur);if($("storyPeek"))$("storyPeek").open=false;
 $("meta").innerHTML=(isDaily?t().daily+" · ":"")+(hostMode?t().host+" · ":"")+casePlace(cur)+" "+diffBadge(cur.d,cur.spooky);
-const gsc=sceneOf(cur);$("gameScene").dataset.place=cur.p;fillFx($("gameScene"),cur.p);$("gameScene").style.background=gsc[1];$("gameSceneIcon").textContent=gsc[0];const _gp=$("gameScenePhoto"),_src=SCENE_IMG[cur.p]||"";$("gameScene").classList.toggle("hasPhoto",!!_src);if(_gp){_gp.src=_src;_gp.alt=casePlace(cur);_gp.style.display=_src?"block":"none";}$("title").textContent=caseTitle(cur);$("setup").textContent=caseSetup(cur);
+const gsc=sceneOf(cur);$("gameScene").dataset.place=cur.p;fillFx($("gameScene"),cur.p);$("gameScene").style.background=gsc[1];$("gameSceneIcon").textContent=gsc[0];const _gp=$("gameScenePhoto"),_src=SCENE_IMG[cur.p]||"";$("gameScene").classList.toggle("hasPhoto",!!_src);if(_gp){_gp.src=_src;_gp.alt=casePlace(cur);_gp.style.display=_src?"block":"none";_gp.classList.remove("sceneFade");void _gp.offsetWidth;if(_src)_gp.classList.add("sceneFade");}$("title").textContent=caseTitle(cur);$("setup").textContent=caseSetup(cur);
 $("chips").innerHTML=groupedChips();
 $("hostSol").textContent=t().truth+caseSol(cur);
 $("hostSolBtn").textContent=$("hostSol").classList.contains("hidden")?t().hostSolShow:t().hostSolHide;
@@ -697,33 +914,79 @@ if(revealed)renderSolutionBox()}
 function renderHostKeys(){const keys=cur.q.map((x,j)=>[x,j]).filter(([x])=>x[2]);
 $("hostKeys").innerHTML=keys.map(([x,j])=>`<label><input type="checkbox" ${hostFound.has(j)?"checked":""} onchange="hostMarkKey(${j},this.checked)"><span>${chipText(x)}</span></label>`).join("")}
 function start(i,daily){if(C[i].hidden&&!hiddenUnlocked())return;
-cur=C[i];curIdx=i;isDaily=!!daily;hostMode=$("mode").value==="host";hintUsed=false;revealed=false;turn=0;asked=0;found=0;used=new Set();chipAns={};hostFound=new Set();chipOrder=Array.from({length:cur.q.length},(_,idx)=>idx);for(let k=chipOrder.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[chipOrder[k],chipOrder[r]]=[chipOrder[r],chipOrder[k]]}
+cur=C[i];curIdx=i;isDaily=!!daily;hostMode=$("mode").value==="host";hintUsed=false;revealed=false;turn=0;asked=0;found=0;used=new Set();hinted=new Set();hinted2=new Set();logEntries=[];logFilter="all";clueHitAt={};chipAns={};hostFound=new Set();chipOrder=Array.from({length:cur.q.length},(_,idx)=>idx);for(let k=chipOrder.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[chipOrder[k],chipOrder[r]]=[chipOrder[r],chipOrder[k]]}
 const n=$("mode").value==="party"?+$("players").value:1;scores=Array(n).fill(0);
 document.querySelector(".hero").classList.add("hidden");$("home").classList.add("hidden");$("game").classList.remove("hidden");
-$("playArea").classList.toggle("hidden",hostMode);$("hostArea").classList.toggle("hidden",!hostMode);
-$("hostSol").classList.add("hidden");$("solution").classList.add("hidden");$("board").innerHTML="";$("log").innerHTML="";
+$("playArea").classList.toggle("hidden",hostMode);$("hostArea").classList.toggle("hidden",!hostMode);$("askDock").classList.toggle("hidden",hostMode);document.body.classList.add("inGame");$("gameScroll").scrollTop=0;
+$("hostSol").classList.add("hidden");$("solution").classList.add("hidden");$("board").innerHTML="";renderLog();
 $("stamp").textContent="";$("stamp").className="";$("toast").textContent="";$("posterArea").classList.add("hidden");
 document.body.classList.toggle("spookyTheme",!!cur.spooky);setAmbMode(cur.spooky?"spooky":"warm");renderGameText();bind3DTilt();playCaseIntro(cur,curIdx);window.scrollTo({top:0})}
 function updateTurn(){if(!cur)return;const total=cur.q.filter(x=>x[2]).length;
 const dots=Array.from({length:total},(_,i)=>`<span class="clueDot${i<found?" lit":""}" aria-hidden="true">${i<found?"✦":""}</span>`).join("");
 const left=scores.length>1?`<span class="turnBadge">${t().turn.replace("{n}",turn+1)} · ${t().questions}: ${asked}</span>`:`<span class="turnBadge">${t().questions}: ${asked}</span>`;
-$("turn").innerHTML=`${left}<span class="clueSlots">${t().keyClues} ${dots} <b>${found}/${total}</b></span>`}
+$("turn").innerHTML=`${left}<span class="clueSlots">${t().keyClues} ${dots} <b>${found}/${total}</b></span>`;
+const sl=$("starLive");if(sl){if(revealed||hostMode){sl.classList.add("hidden")}else{sl.classList.remove("hidden","capped","ready");sl.textContent=starHintText();if(found>=total&&asked<=8)sl.classList.add("ready");else if(asked>8)sl.classList.add("capped")}}}
 function stamp(a,key){const el=$("stamp");el.textContent=ansLabel(a).toUpperCase();
 el.className=a==="Yes"?"yes":(a==="No"?"no":"irr");if(key)el.classList.add("key");
 void el.offsetWidth;el.classList.add("pop");
 if(key){const card=$("game").querySelector(".card");if(card){card.classList.remove("keyflash");void card.offsetWidth;card.classList.add("keyflash")}}}
+function spawnClueBurst(el,isAll){
+const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced)return;
+const target=el||$("stamp");if(!target)return;
+const r=target.getBoundingClientRect();
+const cx=r.left+r.width/2,cy=r.top+r.height/2;
+const layer=$("confettiLayer")||document.body;
+const ring=document.createElement("span");ring.className="clueFxRing";
+ring.style.left=cx+"px";ring.style.top=cy+"px";layer.appendChild(ring);
+setTimeout(()=>ring.remove(),680);
+const glyphs=isAll?["✦","✧","★","◆"]:["✦","✧","·","★"];
+const cols=isAll?["#fde68a","#fef08a","#7dd3fc","#fbbf24"]:["#fde68a","#fef08a","#fbbf24","#f8fafc"];
+const count=isAll?18:13;
+for(let i=0;i<count;i++){
+const ang=(Math.PI*2*i/count)+(Math.random()*0.45-0.22);
+const dist=(isAll?72:48)+Math.random()*(isAll?68:44);
+const sp=document.createElement("span");sp.className="clueFxSpark";
+sp.textContent=glyphs[i%glyphs.length];
+sp.style.left=cx+"px";sp.style.top=cy+"px";
+sp.style.color=cols[i%cols.length];
+sp.style.fontSize=(11+Math.random()*9).toFixed(1)+"px";
+sp.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(1)+"px");
+sp.style.setProperty("--ty",(Math.sin(ang)*dist).toFixed(1)+"px");
+sp.style.setProperty("--sd",(0.54+Math.random()*0.28).toFixed(2)+"s");
+layer.appendChild(sp);setTimeout(()=>sp.remove(),900);}}
+function pulseKeyFeedback(el,isAll){
+spawnClueBurst(el,isAll);
+const ts=$("turnSticky");if(ts){ts.classList.remove("goldFlash");void ts.offsetWidth;ts.classList.add("goldFlash")}
+const toast=$("toast");if(toast){toast.classList.remove("keyHit");void toast.offsetWidth;toast.classList.add("keyHit")}
+const dots=document.querySelectorAll("#turn .clueDot.lit");
+if(dots.length){const last=dots[dots.length-1];last.classList.remove("ignite");void last.offsetWidth;last.classList.add("ignite")}
+if(isAll)burstSparkles();}
 function checkKeyAch(){const total=cur.q.filter(x=>x[2]).length;
 if(found>=total){unlock("key_hunter");if(!hintUsed&&!hostMode)unlock("no_hints");$("toast").textContent=t().allKeys}}
-function addLog(prefix,a,key){const li=document.createElement("div");li.className="li "+(key?"log-key":a==="Yes"?"log-yes":a==="No"?"log-no":"log-irr");
-const txt=document.createElement("span");txt.style.flex="1";txt.textContent=prefix;li.appendChild(txt);const b=document.createElement("b");b.textContent=ansLabel(a);li.appendChild(b);
-if(key){const sp=document.createElement("span");sp.className="key";sp.textContent=" ✦";li.appendChild(sp)}
-$("log").appendChild(li);$("log").scrollTop=$("log").scrollHeight}
-function answer(q,a,key,free){asked++;if(key&&free)unlock("free_thinker");stamp(a,key);judgeSound(a,key);
-if(key){found++;scores[turn]++;$("toast").textContent=t().keyFound;checkKeyAch()}else $("toast").textContent="";
-addLog(`${scores.length>1?"P"+(turn+1)+" · ":""}${q} → `,a,key);
-turn=(turn+1)%scores.length;updateTurn()}
-function askChip(j){if(used.has(j))return;used.add(j);const x=cur.q[j];chipAns[j]=x[1];markChipUI(j,x[1],x[2]);answer(chipText(x),x[1],x[2])}
-function markChipUI(j,a,key){const b=$("chip"+j);if(!b)return;b.disabled=true;b.classList.add(a==="Yes"?"ans-yes":a==="No"?"ans-no":"ans-irr");if(key)b.classList.add("ans-key");const sym=a==="Yes"?"✓ ":a==="No"?"✗ ":"– ";if(!b.textContent.startsWith(sym))b.textContent=sym+b.textContent}
+function setLogFilter(f){logFilter=f;renderLog()}
+function renderLogFilters(){const box=$("logFilters");if(!box)return;const zh=store.lang==="zh";
+const defs=[["all",zh?"全部":"All"],["Yes",zh?"是":"Yes"],["No",zh?"否":"No"],["key",zh?"关键":"Key"]];
+box.innerHTML=defs.map(([k,lbl])=>{const n=k==="all"?logEntries.length:k==="key"?logEntries.filter(e=>e.key).length:logEntries.filter(e=>e.a===k).length;
+return `<button type="button" class="lfPill" aria-pressed="${logFilter===k?"true":"false"}" onclick="setLogFilter('${k}')">${lbl} ${n}</button>`}).join("")}
+function renderLog(){renderLogFilters();const box=$("log");if(!box)return;box.innerHTML="";
+const shown=logEntries.filter(e=>logFilter==="all"||(logFilter==="key"?e.key:e.a===logFilter));
+if(!shown.length){const emp=document.createElement("div");emp.className="debEmpty";emp.textContent=logEntries.length?(store.lang==="zh"?"当前筛选下暂无记录。":"No questions match this filter."):(store.lang==="zh"?"还没有提问记录。":"No questions asked yet.");box.appendChild(emp);return}
+shown.forEach(e=>{const li=document.createElement("div");li.className="li "+(e.key?"log-key":e.a==="Yes"?"log-yes":e.a==="No"?"log-no":"log-irr");
+const num=e.qNum?`#${e.qNum} `:"";
+const qText=(e.chipIdx!==null&&cur&&cur.q[e.chipIdx])?chipText(cur.q[e.chipIdx]):e.rawQ;
+const pfx=e.player?`P${e.player} · `:"";
+const txt=document.createElement("span");txt.style.flex="1";txt.textContent=`${num}${pfx}${qText} → `;li.appendChild(txt);
+const b=document.createElement("b");b.textContent=ansLabel(e.a);li.appendChild(b);
+if(e.key){const sp=document.createElement("span");sp.className="key";sp.textContent=" ✦";li.appendChild(sp)}
+box.appendChild(li)});box.scrollTop=box.scrollHeight}
+function addLog(prefix,a,key,meta){meta=meta||{};logEntries.push({rawQ:prefix.replace(/ → $/,""),a,key:!!key,qNum:meta.qNum||asked,player:meta.player||null,chipIdx:typeof meta.chipIdx==="number"?meta.chipIdx:null});renderLog()}
+function answer(q,a,key,free,chipIdx){asked++;if(key&&free)unlock("free_thinker");stamp(a,key);judgeSound(a,key);
+if(key){found++;scores[turn]++;if(typeof chipIdx==="number"&&!clueHitAt[chipIdx])clueHitAt[chipIdx]=asked;$("toast").textContent=t().keyFound;checkKeyAch()}else $("toast").textContent="";
+addLog(q,a,key,{qNum:asked,player:scores.length>1?(turn+1):null,chipIdx});
+turn=(turn+1)%scores.length;updateTurn();if(key){const totalK=cur.q.filter(x=>x[2]).length;const el=typeof chipIdx==="number"?$("chip"+chipIdx):$("stamp");pulseKeyFeedback(el,found>=totalK)}}
+function askChip(j){if(aiBusy||used.has(j))return;used.add(j);const x=cur.q[j];chipAns[j]=x[1];markChipUI(j,x[1],x[2]);answer(chipText(x),x[1],x[2],false,j)}
+function markChipUI(j,a,key){const b=$("chip"+j);if(!b)return;b.disabled=true;b.classList.add(a==="Yes"?"ans-yes":a==="No"?"ans-no":"ans-irr");if(key){b.classList.add("ans-key");b.classList.remove("ans-key-hit");void b.offsetWidth;b.classList.add("ans-key-hit");}const sym=a==="Yes"?"✓ ":a==="No"?"✗ ":"– ";if(!b.textContent.startsWith(sym))b.textContent=sym+b.textContent}
 
 /* synonym expansion for free-text judging */
 const SYN={phone:["mobile","cellphone","cell","smartphone"],umbrella:["parasol"],roommate:["flatmate","dormmate"],librarian:["library staff"],staff:["worker","employee","attendant"],cleaner:["janitor","custodian"],coach:["trainer"],piano:["keyboard"],recording:["recorded","audio","tape"],snow:["snowfall","frost"],parcel:["package","box","delivery"],food:["snack","snacks","meal","lunch"],whistle:["whistling"],heating:["heater","radiator","warm air"],driver:["bus driver"],daughter:["child","kid"],family:["relative","related"],projector:["projection","slide","slides"],timer:["scheduled","automatic","automatically"],chalk:["blackboard","board"],condensation:["condense","dew","moisture","drips","dripping"],sprinkler:["sprinklers","watering system"],gardener:["gardener","caretaker"],star:["planet","light in the sky"],balloon:["weather balloon"],torch:["flashlight"],hatch:["trapdoor","roof door"],maintenance:["repair","repairman","worker"],ghost:["spirit","haunted","supernatural"],secret:["hiding","hidden"],broken:["damaged","torn","hole"],hole:["torn","tear","rip"],pocket:["lining"],vibration:["vibrate","vibrating","buzz","buzzing","buzzed"],teammate:["friend","partner"],injured:["injury","hurt"],prank:["joke","trick"],night:["midnight","evening","dark"],morning:["dawn","early"],rain:["raining","downpour","wet"],dry:["dried"],outside:["outdoors","out"],inside:["indoors","in the dorm"],helping:["help","support","protect"],purpose:["deliberately","intentionally","on purpose"],lie:["lying","lied","dishonest"],scare:["scared","frighten","spooky"],illegal:["contraband","drugs"],mistake:["accident","error"],vent:["window","air vent"],air:["wind","breeze","draft"],passenger:["rider"],clinic:["hospital","nurse"],nurse:["clinic","hospital"],wave:["waving","waved"],signal:["signalling","signaling","flash","flashed","blink","blinking"],communicate:["communication","talk","message"],aeroplane:["airplane","plane","aircraft"],manmade:["man-made","artificial","human-made"]};
@@ -731,7 +994,9 @@ const ZH_SYN={"伞":"umbrella","别人":"someone else another person","室友":"
 function expandWords(text){const low=text.toLowerCase();let out=low;for(const k in SYN){if(low.includes(k))out+=" "+SYN[k].join(" ");for(const v of SYN[k])if(low.includes(v))out+=" "+k}for(const k in ZH_SYN){if(low.includes(k))out+=" "+ZH_SYN[k];for(const w of ZH_SYN[k].split(" "))if(new RegExp("\\b"+w+"\\b").test(low))out+=" "+k}return out}
 /* Qwen1 guards: negation / direction / agent mismatch must not inherit a chip answer.
    Conservative failure = Irrelevant (sea-turtle-soup convention), never a wrong Yes/No. */
-const NEG=/\b(not|never|no|isn't|wasn't|weren't|didn't|doesn't|don't|aren't|can't|cannot|without)\b|不是|不会|不能|没法|没有|不曾|从未|并非|(?<![\u4e00-\u9fff])没/;
+const NEG_CORE=/\b(not|never|no|isn't|wasn't|weren't|didn't|doesn't|don't|aren't|can't|cannot|without)\b|不是|不会|不能|没法|没有|不曾|从未|并非/;
+const NEG_MEI=/(?:^|[^\u4e00-\u9fff])没/;
+function hasNeg(s){const low=(s||"").toLowerCase();return NEG_CORE.test(low)||NEG_MEI.test(low)}
 const DIR=[["inside","outside"],["indoors","outdoors"],["before","after"],["early","late"],["open","closed"],["locked","unlocked"],["wet","dry"],["awake","asleep"],["alive","dead"],["里面","外面"],["室内","室外"],["之前","之后"],["开门","关门"],["上锁","未锁"],["湿的","干的"]];
 function dirConflict(a,b){a=" "+a.toLowerCase()+" ";b=" "+b.toLowerCase()+" ";
 for(const[p,q]of DIR){const has=(t,w)=>/[a-z]/.test(w[0])?new RegExp("\\b"+w+"\\b").test(t):t.includes(w);
@@ -740,28 +1005,68 @@ function agentClash(v,chipEn){const names=(v.match(/\b[A-Z][a-z]{2,}\b/g)||[]).f
 if(!names.length)return false;
 if(/someone else|another person|somebody else/i.test(chipEn))return names.some(n=>!chipEn.includes(n));
 return false}
-function askFree(){const v=$("free").value.trim();if(!v)return;$("free").value="";const low=expandWords(v);
+let aiBusy=false;
+function keywordJudge(v){const low=expandWords(v);
 let best=null,bs=0;cur.q.forEach((x,j)=>{if(used.has(j))return;
 let s=x[0].toLowerCase().split(/\W+/).filter(w=>w.length>3&&low.includes(w)).length;
 const zhWords=x[4].replace(/[？?，。]/g,"").match(/[\u4e00-\u9fff]{2,}/g)||[];
 zhWords.forEach(w=>{for(let k=0;k+2<=w.length;k++)if(low.includes(w.slice(k,k+2)))s++});
 if(s>bs){bs=s;best=j}});
 const chip=best!==null?cur.q[best]:null;
-const blocked=chip&&(NEG.test(v.toLowerCase())!==NEG.test(chip[0].toLowerCase())&&NEG.test(v.toLowerCase())
+const blocked=chip&&(hasNeg(v)!==hasNeg(chip[0])
 ||dirConflict(v,chip[0])||dirConflict(v,chip[4])||agentClash(v,chip[0]));
-if(chip&&bs>=2&&!blocked){used.add(best);chipAns[best]=chip[1];markChipUI(best,chip[1],chip[2]);answer(v,chip[1],chip[2],true)}else{answer(v,"Irrelevant",0);
-$("toast").textContent=store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle"}}
-function hint(){const j=cur.q.findIndex((x,i)=>x[2]&&!used.has(i));
-if(j<0){$("toast").textContent=t().noHint;return}asked+=2;hintUsed=true;
-const zh=store.lang==="zh",g=cur.q[j][3];
+return{chip,best,bs,blocked}}
+function settleFree(v,a,aiKeyIdx){const{chip,best,bs,blocked}=keywordJudge(v);
+if(typeof aiKeyIdx==="number"&&cur.q[aiKeyIdx]&&cur.q[aiKeyIdx][2]&&!used.has(aiKeyIdx)&&cur.q[aiKeyIdx][1]===a){used.add(aiKeyIdx);chipAns[aiKeyIdx]=cur.q[aiKeyIdx][1];markChipUI(aiKeyIdx,cur.q[aiKeyIdx][1],1);answer(v,a,1,true,aiKeyIdx)}
+else if(chip&&bs>=2&&!blocked&&chip[1]===a){used.add(best);chipAns[best]=chip[1];markChipUI(best,chip[1],chip[2]);answer(v,a,chip[2],true,best)}
+else{answer(v,a,0,true);
+if(a==="Irrelevant")$("toast").textContent=store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle"}}
+async function askFree(){const v=$("free").value.trim();if(!v||aiBusy)return;$("free").value="";
+const btn=$("askBtn"),askCase=curIdx;aiBusy=true;btn.disabled=true;askSound();
+btn.setAttribute("aria-busy","true");
+const zh=store.lang==="zh";
+const phrases=zh?["主持人翻着档案…","对照汤底核对中…","只回是、否或无关…","马上就好，别偷看汤底…"]
+:["The host checks the case file…","Matching against the truth…","Only Yes, No, or Irrelevant…","Almost there — no peeking…"];
+const bar=$("askBar"),status=$("askStatus"),statusText=$("askStatusText");
+let pi=0;statusText.textContent=phrases[0];
+bar.classList.add("thinking");status.classList.remove("hidden");
+$("game").classList.add("aiBusy");
+const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rot=reduced?null:setInterval(()=>{pi=(pi+1)%phrases.length;statusText.textContent=phrases[pi]},1500);
+let a=null,aiKeyIdx=null;const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);
+try{const res=await fetch("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({case:askCase,question:v}),signal:ctrl.signal});
+if(res.ok){const d=await res.json();if(["Yes","No","Irrelevant"].includes(d.answer)){a=d.answer;if(typeof d.keyIndex==="number")aiKeyIdx=d.keyIndex}}}catch(e){}
+finally{clearTimeout(timer);if(rot)clearInterval(rot)}
+aiBusy=false;btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=t().ask;
+bar.classList.remove("thinking");status.classList.add("hidden");$("game").classList.remove("aiBusy");
+if(curIdx!==askCase||$("game").classList.contains("hidden"))return;
+if(a){settleFree(v,a,aiKeyIdx);return}
+/* AI unavailable -> original keyword judging, game never breaks */
+const{chip,best,bs,blocked}=keywordJudge(v);
+if(chip&&bs>=2&&!blocked){used.add(best);chipAns[best]=chip[1];markChipUI(best,chip[1],chip[2]);answer(v,chip[1],chip[2],true,best)}
+else{answer(v,"Irrelevant",0,true);
+const warm=chip&&chip[2]&&(bs>=1||blocked);
+$("toast").textContent=warm?(store.lang==="zh"?"方向很接近了，换个更具体的问法试试！":"Getting warm — try rephrasing more specifically!"):(store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle")}}
+function hint(){if(aiBusy)return;
+const unusedKeys=cur.q.map((x,i)=>x[2]&&!used.has(i)?i:-1).filter(i=>i>=0);
+if(!unusedKeys.length){$("toast").textContent=t().noHint;return}
+const zh=store.lang==="zh";
 const dir={People:zh?"想想人物关系——谁在场、谁不在场":"Think about the people — who was (or wasn't) there",Objects:zh?"想想某个关键物品的来历":"Think about where a key object came from",Time:zh?"想想时间顺序——先发生了什么":"Think about timing — what happened first",Motive:zh?"想想动机——谁想让别人这样以为":"Think about motive — who wanted it to look this way"};
-$("toast").textContent=(zh?"提示：":"Hint: ")+(dir[g]||dir.People);updateTurn()}
+const t1=unusedKeys.find(i=>!hinted.has(i));
+if(t1!==undefined){hinted.add(t1);asked+=2;hintUsed=true;const g=cur.q[t1][3];
+$("toast").textContent=(zh?"提示（方向）：":"Hint (direction): ")+(dir[g]||dir.People);updateTurn();return}
+const t2=unusedKeys.find(i=>!hinted2.has(i));
+if(t2!==undefined){hinted2.add(t2);asked+=2;hintUsed=true;const btn=$("chip"+t2);if(btn){btn.classList.add("hintGlow");try{btn.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}}
+const txt=chipText(cur.q[t2]);
+$("toast").textContent=(zh?"进阶提示：关注问题「":"Stronger hint: check \"")+txt+(zh?"」":"\"");updateTurn();return}
+$("toast").textContent=zh?"剩余关键线索已全部提示过，不再重复扣问。":"All remaining key clues are already hinted — no extra questions charged."}
 /* ---- host mode ---- */
 function toggleHostSol(){$("hostSol").classList.toggle("hidden");renderGameText()}
 function hostJudge(a){asked++;stamp(a);judgeSound(a,false);
 const q=($("hostQ").value||"").trim();$("hostQ").value="";
 addLog(`${q||t().hostJudge} → `,a,false);updateTurn()}
-function hostMarkKey(j,on){if(on&&!hostFound.has(j)){hostFound.add(j);found=hostFound.size;judgeSound("Yes",true);$("toast").textContent=t().keyFound;checkKeyAch()}
+function hostMarkKey(j,on){if(on&&!hostFound.has(j)){hostFound.add(j);found=hostFound.size;judgeSound("Yes",true);$("toast").textContent=t().keyFound;checkKeyAch();const totalK=cur.q.filter(x=>x[2]).length;setTimeout(()=>pulseKeyFeedback($("hostKeys"),found>=totalK),20)}
 else if(!on){hostFound.delete(j);found=hostFound.size;$("toast").textContent=""}updateTurn()}
 function starCount(){const total=cur.q.filter(x=>x[2]).length,all=found>=total;
 return all?(asked<=8?3:asked<=13?2:1):(found>0?1:0)}
@@ -773,20 +1078,34 @@ if(all)return zh?`线索已找齐（${found}/${total}），但用了 ${asked} �
 if(asked>8)return zh?`还差 ${total-found} 条关键线索，且已用 ${asked} 问——本局最高 ★★，先找齐线索吧。`:`${total-found} key clue(s) still missing and ${asked} questions used — ★★ is the ceiling now; find the rest.`;
 return zh?`还差 ${total-found} 条关键线索；找齐并在 8 问以内揭晓可得 ★★★（已用 ${asked} 问）。`:`${total-found} key clue(s) to go; find them all and reveal within 8 questions for ★★★ (${asked} used).`}
 function caseUrl(idx){const base=(location.protocol==="http:"||location.protocol==="https:")?(location.origin+location.pathname):QR_URL;return base+"?case="+(idx+1)}
+function openModal({title,body,okText,cancelText,inputVal,onOk}){
+const m=$("dntModal"),inp=$("dntModalInput"),ok=$("dntModalOk"),ca=$("dntModalCancel");
+$("dntModalTitle").textContent=title;$("dntModalBody").textContent=body;
+if(inputVal!==undefined){inp.value=inputVal;inp.classList.remove("hidden");setTimeout(()=>{try{inp.focus();inp.select()}catch(e){}},30)}
+else{inp.classList.add("hidden")}
+ok.textContent=okText;ca.textContent=cancelText;m.classList.remove("hidden");
+const close=()=>{m.classList.add("hidden");ok.onclick=null;ca.onclick=null;m.onclick=null};
+ca.onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ok.onclick=()=>{close();if(onOk)onOk()}}
 function copyCaseLink(){const url=caseUrl(curIdx),zh=store.lang==="zh";
 const done=()=>{const el=$("achToast");el.textContent=zh?"🔗 已复制本题挑战链接！":"🔗 Challenge link copied!";el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800)};
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>{prompt(zh?"复制挑战链接":"Copy challenge link",url)});
-else prompt(zh?"复制挑战链接":"Copy challenge link",url)}
-function reveal(){if(!revealed){revealed=true;store.completed[curIdx]=true;
+const fallback=()=>openModal({title:zh?"复制挑战链接":"Copy challenge link",body:zh?"长按或选中下方链接即可复制。":"Select and copy the challenge link below.",okText:zh?"关闭":"Close",cancelText:zh?"取消":"Cancel",inputVal:url});
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(fallback);
+else fallback()}
+function doReveal(){revealed=true;revealSound();store.completed[curIdx]=true;
 const sc=starCount(),prev=store.best[curIdx];
 if(!prev||sc>prev.stars||(sc===prev.stars&&asked<prev.bestQ)){store.best[curIdx]={stars:sc,bestQ:asked,noHint:!hintUsed&&!hostMode}}
 save();unlock("first_truth");
 const totalK=cur.q.filter(x=>x[2]).length;
 if(found>=totalK&&asked<=8)unlock("sharp_mind");if(scores.length>1&&!hostMode)unlock("party_starter");
 if(mainDone()>=4)unlock("case_collector");
-if(C.filter((c,i)=>c.spooky&&store.completed[i]).length>=3)unlock("spooky_trio");if(mainDone()>=MAIN)unlock("completionist");if(isDaily)completeDaily()}
-$("playArea").classList.add("hidden");$("hostArea").classList.add("hidden");renderSolutionBox();$("solution").classList.remove("hidden");setTimeout(()=>{try{$("solution").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},60);
-renderBoard();if(found>=cur.q.filter(x=>x[2]).length)burstSparkles();$("posterArea").classList.remove("hidden");makePoster()}
+if(C.filter((c,i)=>c.spooky&&store.completed[i]).length>=3)unlock("spooky_trio");if(mainDone()>=MAIN)unlock("completionist");if(isDaily)completeDaily();
+$("playArea").classList.add("hidden");$("hostArea").classList.add("hidden");$("askDock").classList.add("hidden");renderSolutionBox();$("solution").classList.remove("hidden");const sl=$("starLive");if(sl)sl.classList.add("hidden");setTimeout(()=>{try{$("solution").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},60);
+renderBoard();if(found>=totalK)burstSparkles();$("posterArea").classList.remove("hidden");makePoster()}
+function reveal(){if(aiBusy)return;if(revealed){doReveal();return}
+const totalK=cur.q.filter(x=>x[2]).length;
+if(!hostMode&&found<totalK){const zh=store.lang==="zh";openModal({title:zh?"确认提前揭晓真相？":"Reveal the truth early?",body:zh?`还有 ${totalK-found} 条关键线索没找到。现在揭晓将影响本局星级（最多 ★）。`:`${totalK-found} key clue(s) still missing. Revealing now limits this run to ★.`,okText:zh?"直接揭晓":"Reveal anyway",cancelText:zh?"继续推理":"Keep playing",onOk:doReveal});return}
+doReveal()}
 function nextUnsolved(){for(let i=0;i<MAIN;i++)if(i!==curIdx&&(DEMO||!store.completed[i]))return i;if(hiddenUnlocked()&&curIdx!==C.length-1)return C.length-1;return -1}
 function playNext(){const idx=nextUnsolved();if(idx>=0)start(idx);else back()}
 function burstSparkles(){const box=$("confettiLayer");if(!box)return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -797,15 +1116,14 @@ s.style.animationDuration=(1.8+Math.random()*1.4)+"s";s.style.animationDelay=(Ma
 function renderSolutionBox(){if(!cur)return;const zh=store.lang==="zh";
 const keys=cur.q.map((x,j)=>[x,j]).filter(([x])=>x[2]);
 const hitSet=hostMode?hostFound:used;
-const items=keys.map(([x,j])=>{const ok=hitSet.has(j);return `<div class="debItem ${ok?"hit":"miss"}"><span>${ok?"✦":"○"}</span><span>${chipText(x)}</span></div>`}).join("");
+const items=keys.map(([x,j])=>{const ok=hitSet.has(j),qAt=clueHitAt[j];const qTag=ok&&qAt?`<span class="debQ">#${qAt}</span>`:"";return `<div class="debItem ${ok?"hit":"miss"}"><span>${ok?"✦":"○"}</span><span style="flex:1">${chipText(x)}</span>${qTag}</div>`}).join("");
 const decoys=cur.q.map((x,j)=>[x,j]).filter(([x,j])=>!x[2]&&used.has(j)).length;
 const totalDecoys=cur.q.filter(x=>!x[2]).length;
 const statLine=hostMode?"":`<p class="debStat">${zh?`误导项踩中：${decoys} / ${totalDecoys}`:`Red herrings triggered: ${decoys} / ${totalDecoys}`}</p>`;
 $("solution").innerHTML=`<span class="solHead">✦ ${zh?"真相档案已解封":"CASE FILE UNSEALED"} ✦</span><div>${caseSol(cur)}</div><div class="debrief"><div class="debriefTitle">${zh?"关键线索复盘":"KEY CLUE DEBRIEF"}</div><div class="debriefList">${items}</div>${statLine}</div>`}
-function resetProgress(){const zh=store.lang==="zh";if(!confirm(zh?"确定清空所有通关记录、星级与成就吗？":"Clear all solved cases, best stars, and achievements?"))return;
-try{localStorage.removeItem("dormNightTales.v1")}catch(e){}
-store={ach:{},completed:{},best:{},daily:{last:"",streak:0,done:{}},lang:store.lang,sound:store.sound,onboarded:true};
-save();renderHome();const el=$("achToast");el.textContent=zh?"↺ 本地进度已重置":"↺ Progress reset";el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+function resetProgress(){const zh=store.lang==="zh";openModal({title:zh?"重置本地进度":"Reset local progress",body:zh?"确定清空所有通关记录、最佳星级与成就吗？此操作无法撤销。":"Clear all solved cases, best stars, and achievements? This cannot be undone.",okText:zh?"确定重置":"Reset",cancelText:zh?"取消":"Cancel",onOk:()=>{try{localStorage.removeItem("dormNightTales.v1")}catch(e){}
+store={ach:{},completed:{},best:{},daily:{last:"",streak:0,done:{}},lang:store.lang,sound:store.sound,onboarded:true,introOff:false};
+save();renderHome();const el=$("achToast");el.textContent=zh?"↺ 本地进度已重置":"↺ Progress reset";el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}})}
 function renderBoard(){if(!cur)return;const zh=store.lang==="zh",stars=starStr(),total=cur.q.filter(x=>x[2]).length,nxt=nextUnsolved();
 const nxtLbl=zh?"下一道未玩 →":"Next unsolved →",allLbl=zh?"返回全部题目":"All cases",lnkLbl=zh?"🔗 复制挑战链接":"🔗 Copy link";
 let mvpHtml="";
@@ -813,12 +1131,12 @@ if(scores.length>1){const mx=Math.max(...scores);if(mx>0){const winners=scores.m
 mvpHtml=`<div class="mvpBanner">${winners.length>1?(zh?`🤝 并列侦探王：${winners.join("、")}（各 ${mx} 条线索）`:`🤝 Tie for Top Detective: ${winners.join(" & ")} (${mx} clues)`):(zh?`👑 本局侦探王：${winners[0]}（${mx} 条关键线索）`:`👑 Top Detective: ${winners[0]} (${mx} key clues)`)}</div>`}}
 const bRec=!DEMO&&store.best[curIdx];
 const bestLine=bRec?`<p class="bestRec">${zh?`历史最佳：${starsOf(bRec.stars)} · 最少 ${bRec.bestQ} 问`:`Best record: ${starsOf(bRec.stars)} · ${bRec.bestQ} questions`}</p>`:"";
-$("board").innerHTML=`<p><b>${stars}</b> · ${asked} ${t().questions} · ${found}/${total} ${t().keyClues}</p>`+
+$("board").innerHTML=`<p><b class="settleStars" role="img" aria-label="${stars}">${[0,1,2].map(i=>`<span class="settleStar ${i<starCount()?"on":"off"}" style="animation-delay:${.15+i*.18}s">${i<starCount()?"★":"☆"}</span>`).join("")}</b> · ${asked} ${t().questions} · ${found}/${total} ${t().keyClues}</p>`+
 bestLine+mvpHtml+
 (scores.length>1?"<p>"+scores.map((s,i)=>`${t().player} ${i+1}: ${s} ${s===1?t().kc:t().kcs}`).join(" · ")+"</p>":"")+
 `<p class="sub" style="font-size:13px">${starHintText()}</p>`+
 `<div class="boardActs">${nxt>=0?`<button onclick="playNext()">${nxtLbl}</button><button class="ghost" onclick="copyCaseLink()">${lnkLbl}</button><button class="ghost" onclick="back()">${allLbl}</button>`:`<button onclick="copyCaseLink()">${lnkLbl}</button><button class="ghost" onclick="back()">${t().another}</button>`}</div>`}
-function back(){document.body.classList.remove("spookyTheme");setAmbMode("warm");document.querySelector(".hero").classList.remove("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");renderHome();window.scrollTo({top:0,behavior:"smooth"})}
+function back(){document.body.classList.remove("spookyTheme","inGame");setAmbMode("warm");document.querySelector(".hero").classList.remove("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");renderHome();window.scrollTo({top:0,behavior:"smooth"})}
 /* ---- share poster: Canvas + embedded QR matrix for the play URL ---- */
 const QR_URL="https://dormnighttales.xyz";
 const QR=["1111111011001010101111111","1000001011101000001000001","1011101001110100001011101","1011101011000111101011101","1011101001001011101011101","1000001001111100101000001","1111111010101010101111111","0000000011100000000000000","1011011101001011101001011","1110110000101100100100010","1000101111100000101010000","1110010010010101011001100","1000011000101111011010111","0010010001010011101110001","0101101000100110000010110","1010110010111011000110001","0001001110001101111111111","0000000010011110100010101","1111111010100100101010111","1000001010010001100010011","1011101001011000111111001","1011101010110101111011111","1011101010010101111010110","1000001000000100011010100","1111111010010110011111111"];
@@ -866,7 +1184,7 @@ try{$("posterDl").href=cv.toDataURL("image/png")}catch(e){}
 if(cv.toBlob)cv.toBlob(b=>{if(!b)return;window._posterBlob=b;
 try{if(navigator.canShare&&navigator.canShare({files:[new File([b],"dorm-night-tales.png",{type:"image/png"})]}))$("shareBtn").classList.remove("hidden")}catch(e){}},"image/png")}
 function makePoster(){if(!cur)return;const cv=$("posterCanvas"),ctx=cv.getContext&&cv.getContext("2d");if(!ctx)return;
-const src=SCENE_IMG[cur.p];if(src){const im=new Image();im.onload=()=>drawPosterCore(cv,ctx,im);im.src=src;if(im.complete)drawPosterCore(cv,ctx,im);else drawPosterCore(cv,ctx,null)}else{drawPosterCore(cv,ctx,null)}}
+const src=SCENE_IMG[cur.p];if(src){const im=new Image();let drawn=false;const go=img=>{if(drawn)return;drawn=true;drawPosterCore(cv,ctx,img)};im.onload=()=>go(im);im.onerror=()=>go(null);im.src=src;if(im.complete)go(im.naturalWidth?im:null)}else{drawPosterCore(cv,ctx,null)}}
 async function sharePoster(){if(!window._posterBlob)return;
 try{await navigator.share({files:[new File([window._posterBlob],"dorm-night-tales.png",{type:"image/png"})],title:"Dorm Night Tales",text:caseTitle(cur)+" — "+caseUrl(curIdx)})}catch(e){}}
 document.addEventListener("keydown",e=>{
@@ -882,4 +1200,12 @@ const _cp=new URLSearchParams(location.search).get("case");
 const _ci=_cp?parseInt(_cp,10)-1:-1;
 if(_ci>=0&&_ci<C.length&&!(C[_ci].hidden&&!hiddenUnlocked())){start(_ci,false)}else{showOnboard(false)}
 if(store.sound){const kick=()=>{startAmbience();document.removeEventListener("pointerdown",kick)};document.addEventListener("pointerdown",kick)}
+
+/* keyboard: shrink app shell (iOS visualViewport --kb; Android uses resizes-content) */
+(()=>{const vv=window.visualViewport,input=$("free");if(!vv||!input)return;
+const upd=()=>{const kb=document.activeElement===input?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+document.documentElement.style.setProperty("--kb",kb+"px")};
+vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);
+input.addEventListener("focus",()=>setTimeout(upd,60));
+input.addEventListener("blur",()=>document.documentElement.style.setProperty("--kb","0px"));})();
 </script></body></html>

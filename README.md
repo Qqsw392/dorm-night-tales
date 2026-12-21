@@ -33,3 +33,6 @@ Single-file HTML/CSS/JavaScript. Keyword-matched free-text judging with synonym 
 ## Disclosure
 
 This project is a new English party-game build created during Cosmo Hacks 2026 (from 2026-12-20). It is inspired by the author's earlier Chinese campus lateral-thinking game 《宿舍夜话：校园海龟汤》; the English cases, party turn-taking, scoring, and code in this repository were newly written for this hackathon. AI tools were used to help draft cases, code, and scene artwork, as allowed by the event rules.
+
+## AI host (added 2026-12-21)
+Free-text questions are judged by an AI host (`functions/api/judge.js`, Cloudflare Pages Function) that answers only Yes / No / Irrelevant against the hidden solution kept server-side. If the AI is unavailable, the game automatically falls back to the built-in keyword judging. Requires the `ANTDIGITAL_API_KEY` environment variable in Cloudflare Pages (optional `ANTDIGITAL_MODEL`, default `deepseek-v4.1-flash-1214` via AntDigital MaaS).
