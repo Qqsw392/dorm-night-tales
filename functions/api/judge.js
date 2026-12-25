@@ -4,9 +4,9 @@
 // and may reply with exactly one token: YES / NO / IRRELEVANT.
 // Strict allowlist parsing: anything else -> 502, and the frontend falls
 // back to its built-in keyword judging, so the game never breaks.
-// Env: ANTDIGITAL_API_KEY (required secret), ANTDIGITAL_MODEL (optional).
-const DEFAULT_MODEL = "deepseek-v4.1-flash-1214";
-const ENDPOINT = "https://maas-api.antdigital.com/v1/chat/completions";
+// Env: DASHSCOPE_API_KEY (required secret), DASHSCOPE_MODEL (optional).
+const DEFAULT_MODEL = "qwen-turbo";
+const ENDPOINT = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
 const UPSTREAM_TIMEOUT_MS = 10000;
 const RATE_LIMIT = 20;            // per IP per minute (best effort, per isolate)
 const RATE_WINDOW_MS = 60_000;
@@ -27,7 +27,7 @@ function rateLimited(request) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.ANTDIGITAL_API_KEY) return Response.json({ error: "not configured" }, { status: 503 });
+  if (!env.DASHSCOPE_API_KEY) return Response.json({ error: "not configured" }, { status: 503 });
   if (rateLimited(request)) return Response.json({ error: "rate limited" }, { status: 429 });
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
   const question = clean(body.question, 200);
   if (!question) return Response.json({ error: "empty question" }, { status: 400 });
   const c = CASES[idx];
-  const model = clean(env.ANTDIGITAL_MODEL, 80) || DEFAULT_MODEL;
+  const model = clean(env.DASHSCOPE_MODEL, 80) || DEFAULT_MODEL;
 
   const system = [
     "You are the host of a lateral-thinking puzzle game (sea-turtle soup).",
@@ -57,11 +57,11 @@ export async function onRequestPost({ request, env }) {
   try {
     const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.ANTDIGITAL_API_KEY}` },
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.DASHSCOPE_API_KEY}` },
       body: JSON.stringify({
         model,
         messages: [{ role: "system", content: system }, { role: "user", content: user }],
-        temperature: 0, max_tokens: 200, enable_thinking: false
+        temperature: 0, max_tokens: 200
       }),
       signal: ctrl.signal
     });
