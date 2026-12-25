@@ -1,0 +1,22 @@
+{
+  "name": "Dorm Night Tales",
+  "short_name": "Dorm Night",
+  "description": "One phone, 2–4 friends, yes/no/irrelevant campus mysteries. Ask questions, find key clues, reveal the truth.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
