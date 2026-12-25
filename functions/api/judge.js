@@ -5,7 +5,7 @@
 // Strict allowlist parsing: anything else -> 502, and the frontend falls
 // back to its built-in keyword judging, so the game never breaks.
 // Env: DASHSCOPE_API_KEY (required secret), DASHSCOPE_MODEL (optional).
-const DEFAULT_MODEL = "qwen-turbo";
+const DEFAULT_MODEL = "deepseek-v3";
 const ENDPOINT = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
 const UPSTREAM_TIMEOUT_MS = 10000;
 const RATE_LIMIT = 20;            // per IP per minute (best effort, per isolate)
