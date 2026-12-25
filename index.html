@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#07111f"><meta name="color-scheme" content="dark"><title>Dorm Night Tales</title>
+<meta name="theme-color" content="#061324"><meta name="color-scheme" content="dark"><title>Dorm Night Tales</title>
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -838,13 +838,244 @@ body.spookyTheme .orb.o2{background:#9d174d}
   .scene.hasPhoto .scenePhoto{translate:none!important}
 }
 </style>
+<style id="v13-start-polish">
+/* ===== v13: start-screen hierarchy — larger title, 20-file badge, calmer navy ===== */
+body{
+  background:
+    radial-gradient(920px 540px at 82% -14%,#123f67 0%,rgba(18,63,103,.62) 34%,transparent 68%),
+    linear-gradient(180deg,#07182b 0%,#050e1b 44%,#030914 100%)}
+.ambientOrbs .orb.o1{background:#1a5a8e;opacity:.22}
+.ambientOrbs .orb.o2{background:#1b4a77;opacity:.2}
+.ambientOrbs .orb.o3{background:#2b3d82;opacity:.14}
+
+/* hero: one calm navy surface; gold stays a sparse accent */
+.hero{
+  background:
+    radial-gradient(125% 95% at 86% 0%,rgba(112,192,245,.16),transparent 46%),
+    linear-gradient(154deg,rgba(14,45,76,.94),rgba(7,21,39,.96) 58%,rgba(4,12,24,.98));
+  border-color:rgba(188,223,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -42px 72px rgba(2,8,18,.44),0 28px 66px rgba(0,0,0,.5),0 0 72px rgba(42,128,197,.08)}
+.hero::before{background:radial-gradient(360px circle at var(--mx,78%) var(--my,20%),rgba(183,223,255,.18),rgba(112,192,245,.1) 28%,transparent 62%)}
+.hero::after{background:conic-gradient(from 205deg at 78% 0%,transparent 0 30%,rgba(125,211,252,.1) 37%,transparent 45%,rgba(248,223,162,.08) 51%,transparent 58%);opacity:.75}
+
+/* tagline row: allow a calm wrap instead of an ellipsis */
+.heroHead{min-height:0;padding-right:72px;margin-bottom:11px}
+.heroTag{font-size:10px;line-height:1.45;letter-spacing:.12em;white-space:normal;overflow:visible;text-overflow:clip;color:rgba(186,220,255,.7)}
+
+/* the 20-case badge: a real object, not a tiny kicker */
+.hero .heroKicker{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  padding:8px 13px 8px 11px;margin-bottom:15px;border-radius:16px;
+  font-size:inherit;letter-spacing:normal;text-transform:none;color:#f6fbff;
+  background:linear-gradient(135deg,rgba(5,17,33,.94),rgba(12,37,62,.8));
+  border:1px solid rgba(248,223,162,.27);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 11px 26px rgba(0,0,0,.32)}
+.heroBadgeNum{
+  font-family:"Night Display",ui-serif,Georgia,serif;font-size:28px;font-weight:600;
+  line-height:.9;color:#f8dfa2;letter-spacing:-.03em;
+  text-shadow:0 0 20px rgba(248,223,162,.34),0 2px 0 rgba(0,0,0,.45)}
+.heroBadgeDiv{width:1px;height:28px;background:linear-gradient(transparent,rgba(186,220,255,.38),transparent)}
+.heroBadgeCopy{display:flex;flex-direction:column;gap:2px;line-height:1.05;text-align:left}
+.heroBadgeCopy b{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#f1f9ff}
+.heroBadgeCopy small{font-size:9.5px;font-weight:700;letter-spacing:.13em;color:#8fc4ea}
+
+/* display title: huge on mobile, balanced across two lines, still extruded */
+.hero h1.title3d{
+  font-size:clamp(40px,13vw,64px);line-height:.96;letter-spacing:-.018em;
+  max-width:100%;text-wrap:balance}
+.title3d .titleFace{display:block;white-space:normal;transform:translateZ(12px);
+  background:linear-gradient(94deg,#fffdf5 0%,#e8f5ff 34%,#a8dcff 70%,#f7dfa4 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.title3d .titleExtrude{display:block;inset:0;width:100%;white-space:normal;
+  text-shadow:
+    .018em .02em 0 #071a2b,.038em .043em 0 #0a2338,.058em .069em 0 #0e2b44,
+    .082em .1em .32em rgba(0,0,0,.65)}
+.hero .sub{margin-top:14px;color:#b8d3ec;line-height:1.62}
+
+/* card depth: the cover floats inside its dossier during the pointer tilt */
+@media(hover:hover) and (pointer:fine){
+  #cases .case{will-change:transform}
+  #cases .case .scene{transition:transform .34s var(--ease-out),border-color .34s var(--ease-out),box-shadow .34s var(--ease-out)}
+  #cases .case:hover .scene{transform:translateZ(14px) scale(1.015)}
+}
+@media(hover:none){
+  .case.pressing .scene{transform:translateZ(10px) scale(1.012)}
+}
+/* text-bearing chrome always sits above a cover, with its own dark scrim */
+.scene.hasPhoto::after{
+  background:
+    radial-gradient(100% 80% at 86% 0%,rgba(248,223,162,.1),transparent 48%),
+    linear-gradient(180deg,rgba(4,12,24,.1) 0%,rgba(4,12,24,.2) 46%,rgba(4,12,24,.86) 100%)!important}
+
+@media(max-width:600px){
+  .hero{padding:22px 20px 20px}
+  .heroHead{padding-right:68px;margin-bottom:9px}
+  .hero .moon{top:10px;right:12px}
+  .hero .heroKicker{margin-bottom:13px}
+  .hero h1.title3d{font-size:clamp(40px,13vw,54px)}
+}
+@media(max-width:340px){
+  .hero{padding:20px 17px 18px}
+  .hero h1.title3d{font-size:37px}
+  .hero .sub{font-size:14px}
+  .heroBtns{gap:8px}
+  .heroBtns .startBtn{font-size:16.5px;padding:14px 9px;min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  #cases .case .scene{transition:none}
+}
+</style>
+<style id="v14-loading-polish">
+/* ===== v14: tactile press, loading skeletons, cover-safe captions, one navy system ===== */
+body{
+  background:
+    radial-gradient(980px 560px at 84% -12%,#113c64 0%,rgba(17,60,100,.58) 32%,transparent 66%),
+    linear-gradient(180deg,#061324 0%,#040c18 54%,#020711 100%)}
+.ambientOrbs .orb.o1{background:#175887;opacity:.2}
+.ambientOrbs .orb.o2{background:#18446d;opacity:.18}
+.ambientOrbs .orb.o3{background:#283a79;opacity:.13}
+.card{
+  background:linear-gradient(165deg,rgba(13,38,65,.88),rgba(4,14,29,.94));
+  border-color:rgba(168,214,250,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 38px rgba(2,8,18,.36)}
+button.ghost,.topbar .ghost,.miniSound,.obLangBtn{
+  background:linear-gradient(150deg,rgba(16,43,72,.8),rgba(5,18,34,.86));
+  border-color:rgba(148,205,245,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 14px rgba(0,0,0,.2)}
+.askBar,.askBar.thinking{
+  background:linear-gradient(145deg,rgba(9,27,48,.94),rgba(3,12,25,.95));
+  border-color:rgba(140,201,243,.3)}
+.askBar.thinking{border-color:rgba(248,223,162,.58)}
+.fPill[aria-pressed="true"]{
+  background:linear-gradient(135deg,#e8f6ff,#8bd8ff);
+  color:#042136;border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 20px rgba(83,177,235,.22)}
+.fPill.spookyPill[aria-pressed="true"]{
+  background:linear-gradient(135deg,#e5d4ff,#c4b5fd);color:#1e1033}
+.startBtn{
+  background:linear-gradient(135deg,#f5e3b2 0%,#b6e6ff 50%,#80d2f9 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 30px rgba(95,184,239,.27)}
+#cases .case{
+  background:
+    radial-gradient(120% 80% at 0% 0%,rgba(111,183,235,.1),transparent 52%),
+    linear-gradient(155deg,rgba(14,41,70,.94),rgba(4,13,27,.96));
+  border-color:rgba(168,214,250,.16)}
+
+/* --- button feedback: instant press, real release, keyboard focus left intact --- */
+button,.fPill{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .12s var(--ease-out),filter .12s var(--ease-out),background-color .14s var(--ease-out),border-color .14s var(--ease-out),color .14s var(--ease-out),box-shadow .14s var(--ease-out),opacity .14s var(--ease-out)}
+button::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04));
+  opacity:0;transition:opacity .1s var(--ease-out)}
+button:not(:disabled):active,button:not(:disabled)[data-pressed="true"]{
+  transform:translateY(1px) scale(.972);filter:brightness(1.09)}
+button:not(:disabled):active::before,button:not(:disabled)[data-pressed="true"]::before{opacity:1}
+button:not(:disabled):active{transition-duration:.04s}
+button.ghost:not(:disabled):active,button.ghost:not(:disabled)[data-pressed="true"],
+.topbar .ghost:not(:disabled):active,.topbar .ghost:not(:disabled)[data-pressed="true"],
+.miniSound:not(:disabled):active,.miniSound:not(:disabled)[data-pressed="true"],
+.obLangBtn:not(:disabled):active,.obLangBtn:not(:disabled)[data-pressed="true"]{
+  background:linear-gradient(150deg,rgba(34,79,116,.95),rgba(11,35,58,.95));
+  border-color:rgba(125,211,252,.65);color:#fff;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.36),0 0 0 1px rgba(125,211,252,.18)}
+.startBtn:not(:disabled):active,.startBtn:not(:disabled)[data-pressed="true"]{
+  transform:translateY(2px) scale(.985);
+  box-shadow:inset 0 2px 7px rgba(11,60,91,.3),0 5px 14px rgba(95,184,239,.22),0 0 0 1px rgba(255,255,255,.14)}
+.chip:not(:disabled):active,.chip:not(:disabled)[data-pressed="true"]{
+  transform:translateY(1px) scale(.974);
+  background:linear-gradient(160deg,rgba(29,68,104,.98),rgba(14,38,62,.98));
+  border-color:rgba(125,211,252,.58);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.28)}
+.fPill:not(:disabled):active,.fPill:not(:disabled)[data-pressed="true"]{
+  transform:translateY(1px) scale(.98);filter:brightness(1.04);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.24)}
+.seg button:not(:disabled):active,.seg button:not(:disabled)[data-pressed="true"]{
+  transform:translateY(1px) scale(.975);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.28)}
+.dailyBtn:not(:disabled):active,.dailyBtn:not(:disabled)[data-pressed="true"],
+.resetBtn:not(:disabled):active,.resetBtn:not(:disabled)[data-pressed="true"]{
+  transform:translateY(1px) scale(.97);filter:brightness(1.08)}
+button:focus-visible{outline:2px solid #f8dfa2;outline-offset:3px}
+
+/* --- cover captions move below the artwork so no cover can cover text --- */
+.case .scene{margin-bottom:9px}
+.scene.hasPhoto::after{
+  background:
+    radial-gradient(100% 80% at 86% 0%,rgba(248,223,162,.08),transparent 48%),
+    linear-gradient(180deg,rgba(4,12,24,.02) 0%,rgba(4,12,24,.08) 50%,rgba(4,12,24,.55) 100%)!important}
+.caseRail{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 8px;
+  margin:-1px 2px 9px;min-height:24px}
+.caseRail .cardCaseTag{
+  position:static;left:auto;bottom:auto;display:inline-block;min-width:0;max-width:100%;
+  padding:4px 9px;border-radius:999px;font-size:10px;line-height:1.25;letter-spacing:.06em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8ebfc;
+  background:rgba(4,16,30,.72);border:1px solid rgba(170,216,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.caseRail .solvedBadge{
+  position:static;top:auto;right:auto;display:inline-flex;align-items:center;gap:4px;
+  margin-left:auto;padding:4px 9px;font-size:10.5px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.2)}
+
+/* game cover captions now live in their own rail too */
+.gameScene{margin-bottom:0}
+.sceneCap{
+  position:static;left:auto;right:auto;bottom:auto;top:auto;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin:10px 2px 12px;padding:0;pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.34))}
+
+/* --- image loading skeletons: cover art fades in only once decoded --- */
+.sceneSkel{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(135deg,rgba(15,42,70,.96),rgba(6,19,35,.98));
+  border-radius:inherit}
+.sceneSkel::after{
+  content:"";position:absolute;inset:-45% -65%;
+  background:linear-gradient(100deg,transparent 34%,rgba(166,218,255,.15) 48%,transparent 64%);
+  transform:translateX(-55%) rotate(5deg);
+  animation:sklSweep 1.55s ease-in-out infinite}
+@keyframes sklSweep{to{transform:translateX(55%) rotate(5deg)}}
+.scenePhoto{
+  opacity:0;
+  transition:opacity .36s var(--ease-out),transform .45s var(--ease-out),filter .3s var(--ease-out)}
+.scenePhoto.is-loaded{opacity:1}
+.scene.imgLoaded .sceneSkel,.scene.imgFailed .sceneSkel,.scene:not(.hasPhoto) .sceneSkel{display:none}
+.scene.imgFailed .scenePhoto{display:none}
+.scene.imgFailed .sceneIcon{display:block!important;visibility:visible}
+
+/* --- first-load skeleton for the case grid; painted before card art is decoded --- */
+.srOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sklCard{min-height:314px;pointer-events:none;user-select:none}
+.sklCard .sklCover{position:relative;height:132px;margin:-4px -4px 12px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(160,210,250,.12);
+  background:linear-gradient(100deg,rgba(107,164,214,.08) 18%,rgba(160,212,250,.17) 38%,rgba(107,164,214,.08) 58%);
+  background-size:220% 100%;animation:sklShimmer 1.55s ease-in-out infinite}
+.sklCard .sklLine{position:relative;height:10px;margin-top:10px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(100deg,rgba(107,164,214,.08) 18%,rgba(160,212,250,.15) 38%,rgba(107,164,214,.08) 58%);
+  background-size:220% 100%;animation:sklShimmer 1.55s ease-in-out infinite}
+.sklCard .sklRail{height:24px;width:56%;margin-bottom:9px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(100deg,rgba(107,164,214,.08) 18%,rgba(160,212,250,.15) 38%,rgba(107,164,214,.08) 58%);
+  background-size:220% 100%;animation:sklShimmer 1.55s ease-in-out infinite}
+.sklCard .sklLine.sklTall{height:16px;margin-top:12px}
+.sklCard .sklW30{width:30%}.sklCard .sklW58{width:58%}.sklCard .sklW90{width:90%}.sklCard .sklW76{width:76%}
+@keyframes sklShimmer{from{background-position:180% 0}to{background-position:-40% 0}}
+@media(max-width:560px){.sklCard{min-height:324px}.sklCard .sklCover{height:148px}}
+@media(prefers-reduced-motion:reduce){
+  .sceneSkel::after,.sklCard .sklCover,.sklCard .sklLine,.sklCard .sklRail{animation:none}
+  .sklCard .sklCover,.sklCard .sklLine,.sklCard .sklRail{background:linear-gradient(100deg,rgba(107,164,214,.12),rgba(160,212,250,.12))}
+  .scenePhoto,button,.fPill,button::before{transition:none}
+}
+</style>
 </head><body><div class="ambientOrbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div><div id="caseIntro" aria-hidden="true" onclick="closeIntro(true)"><div class="introCard"><div class="introImgWrap"><img id="introImg" alt=""><div class="introSheen"></div></div><div class="introBody"><div class="introNo" id="introNo"></div><h2 class="introTitle" id="introTitle"></h2><p class="introMeta" id="introMeta"></p><div class="introSkip" id="introSkip"></div></div></div></div><div class="wrap">
 <div class="topbar enter"><div class="row">
 <button class="ghost" id="langBtn" onclick="toggleLang()" aria-label="Switch language"></button>
 <button class="ghost" id="soundBtn" onclick="toggleSound()" aria-label="Toggle sound"></button></div></div>
 <div class="hero enter"><div class="stars"></div><div class="moon" aria-hidden="true">🌙</div>
 <div class="heroHead"><div class="tag heroTag" id="tagline"></div></div>
-<div class="heroKicker" id="heroKicker">✦ 20 Campus Night Files · 3 Spooky ✦</div>
+<div class="heroKicker" id="heroKicker" aria-label="20 case files, 3 spooky"><span class="heroBadgeNum">20</span><span class="heroBadgeDiv" aria-hidden="true"></span><span class="heroBadgeCopy"><b>CASE FILES</b><small>3 SPOOKY</small></span></div>
 <h1 class="title3d"><span class="titleExtrude" aria-hidden="true">Dorm Night Tales</span><span class="titleFace">Dorm Night Tales</span></h1><p class="sub" id="subtitle"></p>
 <div class="ctlLabel" id="modeLabel"></div>
 <div class="seg" role="group" aria-label="Mode" id="modeSeg">
@@ -865,11 +1096,11 @@ body.spookyTheme .orb.o2{background:#9d174d}
 <section id="home"><div id="progWrap" aria-hidden="true"><div id="progBar"><div id="progFill" style="width:0%"></div></div><p id="progText"></p></div>
 <div class="card daily enter" id="dailyCard"></div>
 <div class="filterBar" id="filterBar" role="group" aria-label="Filter cases"></div>
-<div class="grid" id="cases"></div>
+<div class="grid" id="cases" aria-busy="true"><span class="srOnly" role="status">Loading case files…</span><div class="card sklCard" aria-hidden="true"><div class="sklCover"></div><div class="sklRail"></div><div class="sklLine sklW30"></div><div class="sklLine sklTall sklW58"></div><div class="sklLine sklW90"></div><div class="sklLine sklW76"></div></div><div class="card sklCard" aria-hidden="true"><div class="sklCover"></div><div class="sklRail"></div><div class="sklLine sklW30"></div><div class="sklLine sklTall sklW58"></div><div class="sklLine sklW90"></div><div class="sklLine sklW76"></div></div><div class="card sklCard" aria-hidden="true"><div class="sklCover"></div><div class="sklRail"></div><div class="sklLine sklW30"></div><div class="sklLine sklTall sklW58"></div><div class="sklLine sklW90"></div><div class="sklLine sklW76"></div></div><div class="card sklCard" aria-hidden="true"><div class="sklCover"></div><div class="sklRail"></div><div class="sklLine sklW30"></div><div class="sklLine sklTall sklW58"></div><div class="sklLine sklW90"></div><div class="sklLine sklW76"></div></div></div>
 <div class="card"><div class="tag" id="achTag"></div><h2 style="margin:6px 0 4px" id="achTitle"></h2><p class="sub" id="achSummary"></p><details class="achFold" id="achFold"><summary id="achFoldSum"></summary><div class="ach-grid" id="achievements"></div></details><div class="resetWrap"><button type="button" class="resetBtn" id="introToggleBtn" onclick="toggleIntro()"></button><button type="button" class="resetBtn" id="resetBtn" onclick="resetProgress()"></button></div></div></section>
 
 <section id="game" class="hidden"><div class="gameTop"><button class="ghost" onclick="back()" id="backBtn"></button><div class="gameTopRight"><span class="caseNo" id="caseNoTop">CASE 01</span><button type="button" class="miniSound" id="gameLangBtn" onclick="toggleLang()" title="切换为中文">中</button><button type="button" class="miniSound" id="miniSoundBtn" onclick="toggleSound()" aria-label="Toggle sound">🔇</button></div></div><div class="gameScroll" id="gameScroll">
-<div class="card gameCard"><div class="scene gameScene" id="gameScene"><img class="scenePhoto" id="gameScenePhoto" alt=""><span class="sceneIcon" id="gameSceneIcon"></span><span class="glare" aria-hidden="true"></span><div class="sceneCap"><span class="sceneTime" id="sceneTime"></span><span class="caseFileTag" id="sceneFileNo"></span></div></div><div class="tag" id="meta"></div><h2 id="title"></h2><p id="setup"></p>
+<div class="card gameCard"><div class="scene gameScene" id="gameScene"><span class="sceneSkel" aria-hidden="true"></span><img class="scenePhoto" id="gameScenePhoto" alt=""><span class="sceneIcon" id="gameSceneIcon"></span><span class="glare" aria-hidden="true"></span></div><div class="sceneCap"><span class="sceneTime" id="sceneTime"></span><span class="caseFileTag" id="sceneFileNo"></span></div><div class="tag" id="meta"></div><h2 id="title"></h2><p id="setup"></p>
 <div class="obsBox" id="obsBox"><span class="obsIcon" aria-hidden="true"><svg class="uiSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><span class="obsLabel" id="obsLabel"></span><p id="obsText"></p></div></div>
 <div class="turnSticky" id="turnSticky"><div id="turn" class="turnBar" aria-live="polite"></div><p id="starLive" class="starLive hidden" aria-live="polite"></p></div><div id="stamp" aria-live="polite"></div>
 <div id="playArea"><details class="storyPeek" id="storyPeek"><summary id="peekSum"></summary><p id="peekText"></p></details><div id="chips"></div>
@@ -917,8 +1148,8 @@ const MAIN=19;
 const DEMO=new URLSearchParams(location.search).has("demo"); /* Ling9: ?demo=1 fresh-state demo, never writes store */
 const C=[{"t":"The Dry Roommate","tz":"没淋湿的室友","p":"Dorm","pz":"宿舍","d":"Easy","s":"Rain hammered down all evening. When the dorm door clicked open, Mia stood by her bed bone dry — yet the umbrella beside her was dripping wet, and she was smiling.","sz":"整晚下着大雨。宿舍门咔哒打开时，米娅站在床边全身干爽——可她床边的伞却在滴水，她还笑着。","sol":"Mia never went out in the rain. Her roommate borrowed Mia's umbrella, got caught in the downpour, and returned it wet. Mia had stayed in, dry and amused, watching her roommate drip through the door.","solz":"米娅根本没出门淋雨。室友借了她的伞，被大雨浇透后把湿伞还回来。米娅一直待在宿舍里，干干爽爽地看着室友滴着水进门。","q":[["Did Mia go outside in the rain?","No",1,"People","米娅出门淋雨了吗？"],["Was the umbrella used by someone else?","Yes",1,"Objects","伞是别人用过的吗？"],["Did Mia stay in the dorm?","Yes",1,"People","米娅一直待在宿舍吗？"],["Is Mia hiding a secret?","Irrelevant",0,"Motive","米娅藏着秘密吗？"],["Was the umbrella broken?","No",0,"Objects","伞坏了吗？"],["Did it stop raining before she returned?","No",1,"Time","她回来前雨停了吗？"],["Did Mia take a taxi right to the dorm door?","No",0,"Objects","米娅是打车直接停在宿舍楼下的吗？"],["Did she change clothes before walking in?","No",0,"People","她是进门前刚换了一身干衣服吗？"],["Was the umbrella dripping from a leaking pipe?","No",0,"Objects","伞上的水是天花板漏水管滴下来的吗？"],["Was Mia angry about the wet floor?","No",0,"Motive","米娅是因为地板湿了在生气地笑吗？"]]},{"t":"The Silent Library Seat","tz":"图书馆的沉默座位","p":"Library","pz":"图书馆","d":"Easy","s":"Every morning at 7:00, the same library seat was 'taken' by a lone notebook. Its owner never showed up before noon — yet nobody ever dared to move it.","sz":"每天早上7点，图书馆同一个座位总被一本笔记本「占」着。主人中午前从不出现——却没人动过它。","sol":"The notebook belonged to the morning librarian's daughter, who left it before her 7:30 class. Staff recognized it and quietly protected the seat; students copied the staff and left it alone.","solz":"笔记本是早上值班图书管理员女儿的，她7点半上课前把本子留在这里。工作人员认得它，默默护着这个座位；学生们学着工作人员的样子，也不动它。","q":[["Did the owner stay seated all morning?","No",1,"People","主人整个上午都坐在那吗？"],["Did staff know whose notebook it was?","Yes",1,"People","工作人员知道本子是谁的吗？"],["Was the seat reserved officially?","No",0,"Objects","座位是正式预留的吗？"],["Did students copy the staff?","Yes",1,"Motive","学生是学工作人员的样子吗？"],["Was there a ghost?","Irrelevant",0,"Motive","有幽灵吗？"],["Did the owner come at noon?","Yes",1,"Time","主人中午会来吗？"],["Was the notebook left by a professor?","No",0,"People","这本笔记本是某位教授留下的吗？"],["Did someone forget it yesterday evening?","No",0,"Time","是昨天晚上有人不小心忘在那的吗？"],["Were students afraid of a campus rumor about that chair?","No",0,"Motive","是学生们害怕那个座位的校园传说吗？"],["Was there a sticky note warning others away?","No",0,"Objects","本子上贴着不让别人碰的纸条吗？"]]},{"t":"Two Trays, One Student","tz":"两份餐盘，一个学生","p":"Cafeteria","pz":"食堂","d":"Medium","s":"Leo always bought two full lunch trays, ate from only one, and left with a smile. The second tray always came back empty.","sz":"里奥总买两份满满的午餐，只吃其中一份，离开时还笑着。第二份餐盘还回去时总是空的。","sol":"Leo was buying lunch for the elderly cleaner who was too proud to accept charity. He left the second tray at her table; she ate while he ate, and he cleared both trays so nobody would notice.","solz":"里奥在给一位不愿接受施舍的老清洁工买午餐。他把第二份餐盘放在她的桌上，两人各吃各的，最后他把两个餐盘一起收走，没人会注意到。","q":[["Did Leo eat both trays?","No",1,"People","里奥把两份都吃了吗？"],["Was the second tray for another person?","Yes",1,"People","第二份是给别人的吗？"],["Was that person a student?","No",1,"People","那个人是学生吗？"],["Did Leo want attention?","No",0,"Motive","里奥想引人注意吗？"],["Was the food thrown away?","No",0,"Objects","食物被倒掉了吗？"],["Did he do this every day?","Yes",1,"Time","他每天都这样吗？"],["Did Leo hide the second tray inside his backpack?","No",0,"Objects","里奥把第二份饭偷偷打包进书包了吗？"],["Was he eating twice to save up for a sports match?","No",0,"Motive","他是为了体育比赛增重才吃双份的吗？"],["Did a shy friend meet him inside the cafeteria?","No",0,"People","是有个害羞的朋友在食堂角落等他吗？"],["Was the cafeteria running a buy-one-get-one deal?","Irrelevant",0,"Objects","食堂当时在做买一送一的活动吗？"]]},{"t":"The Lab Coat Pocket","tz":"实验服口袋","p":"Lab","pz":"实验室","d":"Medium","s":"All night, in an empty locked lab, a lab-coat pocket buzzed repeatedly at intervals. By morning, the pocket was empty.","sz":"空无一人的上锁实验室里，一件实验服的口袋整晚断断续续震动。早上，口袋里什么都没有。","sol":"A student's phone had slipped into the coat's torn pocket lining during the day. It vibrated against the metal locker through the lining, then slid out onto the floor behind the locker before morning.","solz":"白天一个学生的手机滑进了实验服破损的口袋内衬里。它隔着内衬贴着金属柜震动，天亮前又滑出来掉到了柜子后面的地上。","q":[["Was a personal electronic device involved?","Yes",1,"Objects","和随身电子设备有关吗？"],["Was someone hiding in the lab?","No",0,"People","有人藏在实验室吗？"],["Was something wrong with the pocket itself?","Yes",1,"Objects","口袋本身有什么问题吗？"],["Was the phone in the pocket in the morning?","No",1,"Time","早上手机还在口袋里吗？"],["Was someone hiding nearby triggering it?","No",0,"People","是有人躲在旁边触发的吗？"],["Did the noise happen without any speaker playing?","Yes",1,"Objects","声音不是外放音乐或铃声吗？"],["Was an experimental timer left running by mistake?","No",0,"Objects","是有个实验计时器忘了关吗？"],["Did a mouse or insect crawl inside the sleeve?","No",0,"People","是有老鼠或虫子钻进袖子里了吗？"],["Was the buzzing actually coming from the wall wiring?","No",0,"Objects","震动声其实是墙里的电线发出的吗？"],["Did someone drop by at midnight to take it out?","No",0,"People","是半夜有人偷偷进实验室拿走的吗？"]]},{"t":"The Fastest Slow Runner","tz":"最快的慢跑者","p":"Track","pz":"操场","d":"Medium","s":"Ana finished dead last race after race — yet her coach called her the fastest runner on the team, and meant every word.","sz":"安娜一场又一场都跑最后一名，可教练却说她是队里最快的跑者——而且是认真的。","sol":"Ana was the team's pacer in training and the fastest over 100 meters, but in races she deliberately ran beside a nervous first-year teammate to keep her from quitting, finishing last together.","solz":"安娜是队里的领跑员，百米最快；但比赛时她故意陪在一位紧张的新生队友身边跑，免得她放弃，两人一起最后冲线。","q":[["Was Ana actually slow?","No",1,"People","安娜真的跑得慢吗？"],["Did she finish last on purpose?","Yes",1,"Motive","她是故意跑最后的吗？"],["Was she helping a teammate?","Yes",1,"People","她在帮队友吗？"],["Did the coach lie?","No",0,"People","教练撒谎了吗？"],["Was she injured?","No",0,"People","她受伤了吗？"],["Could she win if she tried?","Yes",1,"Motive","她认真跑能赢吗？"],["Was Ana disqualified for a false start?","No",0,"Time","安娜是因为抢跑被判最后一名吗？"],["Did she stop halfway to tie her shoelace on purpose?","No",0,"Objects","她是故意停在半路系鞋带的吗？"],["Was her coach joking sarcastically?","No",0,"Motive","教练其实是在反讽她跑得太慢吗？"],["Did Ana run a completely different distance in practice?","Irrelevant",0,"Time","她平时训练跑的和比赛距离完全不同吗？"]]},{"t":"The Club Room Piano","tz":"社团室的钢琴","p":"Club Room","pz":"社团室","d":"Hard","s":"For a week, music drifted from the locked club room at midnight. Every morning, the piano lid lay dusty and untouched.","sz":"一周以来，午夜总有音乐从上锁的社团室传出。每天早上，钢琴盖上灰尘完好，没人动过。","sol":"The 'piano' was a phone left inside the piano's body during repairs, playing a scheduled practice recording through the soundboard. The lid was never opened, so the dust stayed perfect.","solz":"「钢琴声」其实是维修时落在琴身里的一部手机，在定时播放练习录音，声音透过音板传出来。琴盖从没打开过，灰尘自然完好。","q":[["Did anyone play the piano?","No",1,"People","有人弹钢琴吗？"],["Was something hidden inside the piano body?","Yes",1,"Objects","琴身里面藏着什么东西吗？"],["Was the lid opened?","No",1,"Objects","琴盖打开过吗？"],["Was the sound playing automatically without a player?","Yes",1,"Objects","音乐是在没人演奏时自动播出的吗？"],["Was the room really locked?","Yes",0,"Objects","房间真的锁着吗？"],["Was it a prank?","Irrelevant",0,"Motive","是恶作剧吗？"],["Was the piano broken by water?","No",0,"Objects","钢琴进水坏了吗？"],["Did the club keep a pet inside?","No",0,"People","社团在里面养了宠物吗？"],["Was a window cracked open letting wind hit the keys?","No",0,"Objects","是窗缝灌风吹响了琴键吗？"],["Did the music come from the room directly upstairs?","No",0,"Objects","声音其实是从楼上社团传下来的吗？"]]},{"t":"Rooftop Footprints","tz":"天台的脚印","p":"Rooftop","pz":"天台","d":"Hard","s":"After the first snow, a single trail of footprints crossed the locked dorm rooftop in a perfect circle — with no way in and no way out.","sz":"初雪之后，上锁的宿舍天台上出现了一串脚印——只有一串，围成一个完美的圆，没有来路也没有去路。","sol":"A maintenance worker had walked the circle checking the roof drains before the snow fully settled, then left by the hatch. Fresh snow filled his entry path, leaving only the deeper circular prints visible.","solz":"一位维修工在雪还没下实之前绕圈检查天台排水口，然后从检修口离开。之后的新雪填平了他进来的路，只剩下踩得更深的圆形脚印。","q":[["Did someone walk there?","Yes",1,"People","有人在那里走过吗？"],["Did they enter through a hatch?","Yes",1,"Objects","他从检修口进来的吗？"],["Were they checking something?","Yes",1,"Motive","他在检查什么东西吗？"],["Did snow hide part of the trail?","Yes",1,"Time","雪掩盖了部分足迹吗？"],["Was it a student?","No",0,"People","是学生吗？"],["Did they jump from another roof?","No",0,"People","他从别的楼顶跳过来的吗？"],["Was it an animal making the prints?","No",0,"People","是动物踩出的脚印吗？"],["Were they painting a message?","No",0,"Motive","他们是在雪地上画图案吗？"],["Did the walker wear snowshoes backwards to confuse people?","No",0,"Objects","那个人是故意倒穿雪鞋误导大家吗？"],["Were the footprints actually left from the previous winter?","No",0,"Time","那串脚印其实是去年冬天留下的吗？"]]},{"t":"The Parcel With No Name","tz":"没写名字的包裹","p":"Mail Room","pz":"快递站","d":"Easy","s":"Every Friday, a parcel with no name on it arrived. The mail-room staff never opened it, never sent it back — and by Monday it was always gone.","sz":"每周五都有一个没写名字的包裹送到。快递站工作人员从不拆、从不退——而它周一前总会消失。","sol":"It was the weekend snack box a mother sent to the mail-room supervisor herself. She collected it on Saturday; the missing name was a family joke, because everyone in the mail room knew exactly whose it was.","solz":"那是一位母亲寄给快递站主管本人的周末零食箱。她周六就取走了；不写名字是家里的小玩笑，因为快递站所有人都知道那是谁的。","q":[["Was the parcel for staff?","Yes",1,"People","包裹是给工作人员的吗？"],["Was it collected on the weekend?","Yes",1,"Time","它在周末被取走了吗？"],["Did staff know the owner?","Yes",1,"People","工作人员知道主人是谁吗？"],["Was anything illegal inside?","No",0,"Objects","里面有违禁品吗？"],["Was it food?","Yes",1,"Objects","里面是吃的吗？"],["Was the missing name a mistake?","No",0,"Motive","没写名字是失误吗？"],["Did a secret admirer leave it for a student?","No",0,"People","是暗恋者偷偷送给某个学生的吗？"],["Was the shipping label washed off by rain?","No",0,"Objects","是快递面单被雨水打湿糊掉了吗？"],["Did someone steal the box without signing for it?","No",0,"Motive","是有人没签字就把箱子顺走了吗？"],["Was it always the same delivery courier dropping it off?","Irrelevant",0,"People","每周五都是同一个快递员送来的吗？"]]},{"t":"The Whistle at Dawn","tz":"清晨的哨声","p":"Gym","pz":"体育馆","d":"Medium","s":"Every morning at 5:30, a coach's whistle blew twice in the empty gym. Doors locked, lights off — and the basketball team swore nobody was training.","sz":"每天清晨5点半，空无一人的体育馆里都会响起两声教练哨。门锁着、灯关着——篮球队发誓没人在训练。","sol":"The whistle hung by a broken window vent. When the heating kicked in at 5:30, warm air rushed through the vent and across the whistle's mouthpiece, and the whistle chirped twice as gusts pulsed through the vent.","solz":"哨子挂在一个坏掉的通风窗边。5点半暖气启动，热气流冲过通风口，阵风一阵阵掠过哨嘴，哨子短促地响了两声。","q":[["Was a person blowing the whistle?","No",1,"People","是人在吹哨吗？"],["Did an invisible physical force make it sound?","Yes",1,"Objects","是看不见的物理力量让它响的吗？"],["Was it tied to a building system turning on?","Yes",1,"Time","哨声和楼里的设备定时启动有关吗？"],["Was a window or vent broken?","Yes",1,"Objects","窗户或通风口坏了吗？"],["Was the team secretly training?","No",0,"People","球队在偷偷训练吗？"],["Did it happen at night too?","No",0,"Time","晚上也会响吗？"],["Was it a recording?","No",0,"Objects","是录音吗？"],["Did someone want to scare people?","No",0,"Motive","有人想吓人吗？"],["Did a mischievous bird perch near the court?","No",0,"People","是有只调皮的鸟停在球馆里叫吗？"],["Was a forgotten phone playing a referee sound effect?","No",0,"Objects","是落下的手机在播放裁判哨音吗？"]]},{"t":"The Bus That Waited","tz":"等人的公交车","p":"Bus Stop","pz":"公交站","d":"Easy","s":"Every night, the last campus bus stopped at an empty stop and waited a full minute, doors open. Nobody ever got on — yet the driver always smiled before pulling away.","sz":"每晚最后一班校园公交都会在空无一人的站台停下，开着门等整整一分钟。从没人上车——可司机离开前总是笑着。","sol":"The driver's daughter, a night-shift nurse at the campus clinic, waved from the clinic window across the road. The stop was his one minute to wave back and check she was safe before driving home.","solz":"司机的女儿在马路对面的校医院上夜班，会从窗口挥手。这一分钟是他回望、确认女儿平安，再开车回家的时刻。","q":[["Was the driver waiting for a passenger?","No",1,"People","司机在等乘客吗？"],["Could the driver see someone nearby?","Yes",1,"People","司机能看到附近的人吗？"],["Was that person family?","Yes",1,"People","那个人是家人吗？"],["Did the stop have a personal meaning?","Yes",1,"Motive","这一站对司机有私人意义吗？"],["Was the bus broken?","No",0,"Objects","公交车坏了吗？"],["Did anyone board secretly?","No",0,"People","有人偷偷上车吗？"],["Was it the last bus of the night?","Yes",0,"Time","这是当晚最后一班车吗？"],["Was the driver paid extra to wait?","Irrelevant",0,"Motive","司机等这一分钟有额外报酬吗？"],["Was the driver stretching the timetable to rest?","No",0,"Motive","司机是为了凑发车时间顺便歇一分钟吗？"],["Was a stray cat usually fed beside the bench?","No",0,"Objects","是站台长椅边常有一只流浪猫等他喂吗？"]]},{"t":"The Chalk That Wrote Itself","tz":"自己写字的粉笔","p":"Lecture Hall","pz":"阶梯教室","d":"Hard","s":"For a week, the night guard spotted a fresh line of neat handwriting on a locked lecture hall's blackboard every night at 2 a.m. Yet every morning it was gone, the chalk tray stayed clean, and cameras showed nobody entering.","sz":"一周以来，夜班保安每晚凌晨两点都能在锁着的阶梯教室黑板上看到一行工整的字迹。可每天早上字迹又消失不见，粉笔槽干干净净，监控里也没人进来。","sol":"The 'handwriting' was a projected slide: a timer switched on the projector at 2 a.m., beaming a student's saved revision notes onto the board. By morning the projector had cooled and shut off, leaving only the memory of writing.","solz":"所谓「字迹」其实是投影：定时器凌晨2点打开投影仪，把一位学生保存的复习笔记投到黑板上。天亮前投影仪冷却关机，只留下「写过字」的错觉。","q":[["Did a person write on the board?","No",1,"People","是人写在黑板上的吗？"],["Was the writing made of light rather than pigment?","Yes",1,"Objects","字迹其实是光线而不是粉笔灰吗？"],["Did an automatic schedule trigger it?","Yes",1,"Time","是某种自动定时装置触发的吗？"],["Was chalk ever used?","No",1,"Objects","用过粉笔吗？"],["Did cameras miss an intruder?","No",0,"People","监控漏拍了闯入者吗？"],["Was the writing a lesson?","Yes",0,"Objects","写的是课程内容吗？"],["Did it happen at the same time nightly?","Yes",0,"Time","每晚同一时间发生吗？"],["Was it a prank on the professor?","No",0,"Motive","是捉弄教授的恶作剧吗？"],["Was an invisible fluorescent ink reacting to cold air?","No",0,"Objects","是黑板上有低温显现的荧光墨水吗？"],["Did a student memorize the room key code and sneak in?","No",0,"People","是有学生偷记密码半夜溜进来的吗？"]]},{"t":"The Greenhouse Rain","tz":"温室里的雨","p":"Greenhouse","pz":"温室","d":"Medium","s":"Every night, the plants in one corner of the greenhouse were freshly watered — though the sprinklers were off and the soil elsewhere stayed dry. The gardener swore she never came after dark.","sz":"温室一个角落的植物每晚都被浇过水，可喷淋系统关着，其他地方的土都是干的。园丁发誓她天黑后从不来。","sol":"Condensation formed on the cold glass roof above that corner and dripped steadily after midnight, watering exactly the plants beneath the lowest pane. The 'rain' was the greenhouse breathing.","solz":"那个角落上方冰冷的玻璃顶每晚凝结水珠，午夜后稳稳滴落，正好浇在最低那块玻璃下的植物上。所谓「雨」，是温室在呼吸。","q":[["Did a person water the plants?","No",1,"People","是人浇的水吗？"],["Did water drip from above?","Yes",1,"Objects","水是从上面滴下来的吗？"],["Was it caused by temperature difference inside?","Yes",1,"Objects","和室内外温差有关吗？"],["Did it happen after midnight?","Yes",1,"Time","发生在午夜之后吗？"],["Were the sprinklers leaking?","No",0,"Objects","喷淋系统漏水吗？"],["Did the gardener lie?","No",0,"People","园丁撒谎了吗？"],["Were all plants watered?","No",0,"Objects","所有植物都被浇了吗？"],["Was someone stealing plants?","Irrelevant",0,"Motive","有人偷植物吗？"],["Was a student secretly practicing flower watering at night?","No",0,"People","是有学生半夜偷偷溜进来练手浇花吗？"],["Was rainwater leaking straight through a cracked pane?","No",0,"Objects","是屋顶玻璃裂开了直接漏雨吗？"]]},{"t":"Words in the Fog","tz":"镜子上的字","p":"Washroom","pz":"浴室","d":"Medium","spooky":true,"s":"Every night after a hot shower, the words 'BEHIND YOU' surfaced across the fogged washroom mirror — even though nobody had touched the glass all evening.","sz":"每晚洗完热水澡，浴室的镜雾上都会缓缓浮现出「回头看」三个字——可整个晚上根本没人碰过那面镜子。","sol":"A prankster had written the words on the dry mirror earlier in the day with a sliver of clear soap. The marks stayed invisible under normal light until warm steam condensed around the waxy letters at night.","solz":"白天有个恶作剧的同学用透明肥皂角在干镜子上写了字。平时完全看不出来，只有晚上热气散开、水雾绕过蜡质字迹时，字才会慢慢浮出来。","q":[["Did someone enter during the shower?","No",1,"People","洗澡的时候有人进来吗？"],["Was the message already on the glass beforehand?","Yes",1,"Time","字是不是早就留在镜子上了？"],["Was something invisible applied to the mirror?","Yes",1,"Objects","镜面上是不是涂了平时看不见的东西？"],["Did heat or moisture reveal it?","Yes",1,"Objects","是不是热气或水雾让它显现的？"],["Was it a real warning about danger?","No",0,"Motive","是真的在提醒有危险吗？"],["Did the words glow in the dark?","No",0,"Objects","那些字在黑夜里会发光吗？"],["Was it meant to scare students?","Yes",0,"Motive","写字的人是想吓人吗？"],["Was the mirror broken or replaced?","No",0,"Objects","镜子坏过或被换过吗？"],["Did the mirror have a hidden LCD screen behind the glass?","No",0,"Objects","镜子背面藏着一块电子显示屏吗？"],["Was the dorm heater projecting shadows onto the steam?","No",0,"Objects","是暖气口把什么影子投射在雾气上了吗？"]]},{"t":"Three Knocks at 3 a.m.","tz":"凌晨三点的三声敲门","p":"Corridor","pz":"走廊","d":"Hard","spooky":true,"s":"Every night at exactly 3:00 a.m., three sharp knocks rang out against the locked corridor fire door. Yet whenever someone rushed out to check, the hallway was dead empty.","sz":"每晚整整凌晨三点，锁死的走廊防火门都会响起急促的三声敲门。可每次有人冲出去看，走廊里总是空无一人。","sol":"A loose heating pipe inside the wall pressed against the metal door frame. When the campus boiler started its 3 a.m. refill cycle, pressure pulses slammed the pipe three times against the frame, sounding eerily like knuckles on steel.","solz":"墙里一根松动的暖气管紧贴着金属门框。每天凌晨三点学校锅炉开始自动补水，水压冲击管壁，隔着门框震出整整三声闷响，听起来就像有人在敲铁门。","q":[["Was a person knocking on the door?","No",1,"People","是人敲的门吗？"],["Did the sound come from the door frame or wall?","Yes",1,"Objects","声音其实是从门框或墙里传出来的吗？"],["Was a campus utility system involved?","Yes",1,"Objects","和楼里的水电/供暖管道有关吗？"],["Did it happen on a fixed schedule?","Yes",1,"Time","它是按固定时间触发的吗？"],["Was someone hiding in the stairwell?","No",0,"People","有人躲在楼梯间里吗？"],["Did the door actually open?","No",0,"Objects","防火门真的被打开过吗？"],["Was it a loudspeaker prank?","No",0,"Objects","是藏了音箱恶作剧吗？"],["Were the knocks warning of a fire?","Irrelevant",0,"Motive","这声音和火灾报警有关吗？"],["Was a sleepwalking student knocking in the dark?","No",0,"People","是梦游的同学半夜摸黑去敲的门吗？"],["Was a stray branch tapping the outer stairwell window?","No",0,"Objects","是窗外的树枝被风吹得敲在门上吗？"]]},{"t":"The Warm Empty Bunk","tz":"温热的空床","p":"Empty Bunk","pz":"空床","d":"Hard","spooky":true,"s":"The top bunk in Room 404 had stayed empty all semester. Yet every morning, its folded blanket was warm and creased in the shape of a body — and the room stayed locked all night.","sz":"404 寝室的上铺整整一学期都没人住。可每天早上，上面叠好的被子却总是温热的，还压出一个人形的折痕——而寝室门一整晚都反锁着。","sol":"The student who first noticed the creases was the one making them. Under heavy exam stress, she sleepwalked up to the cooler empty bunk every night around 2 a.m., then climbed back down before her morning alarm.","solz":"最先发现这件事的室友，其实就是留下折痕的人。因为期末压力太大，她每晚两点左右都会梦游爬上更凉快的空上铺睡一会儿，天亮闹钟响前又自己爬回下铺，醒来完全不记得。","q":[["Did someone enter from outside?","No",1,"People","有外人进过寝室吗？"],["Was a current roommate leaving the creases?","Yes",1,"People","是寝室里住着的人弄的吗？"],["Did that person remember climbing up?","No",1,"People","她醒来后记得自己爬上去过吗？"],["Was it happening while they were asleep?","Yes",1,"Time","这是在睡着的状态下发生的吗？"],["Was the student pulling a prank on roommates?","No",0,"Motive","她是故意骗室友的吗？"],["Was a pet hiding on the bunk?","No",0,"Objects","是有宠物藏在上面吗？"],["Was there an open window?","No",0,"Objects","窗户开着有人翻进来吗？"],["Did stress play a role?","Yes",0,"Motive","和最近的压力或睡眠状态有关吗？"],["Was an electric heating pad left plugged in by mistake?","No",0,"Objects","是上铺有人忘了拔掉电热毯吗？"],["Did a former tenant sneak back in with a spare key?","No",0,"People","是以前住这儿的学姐配了钥匙溜回来吗？"]]},{"t":"The Drink That Arrived Late","tz":"迟到的饮料","p":"Vending Corner","pz":"售货机角","d":"Easy","s":"Every evening, Ben paid the vending machine and got nothing. At 11:47 p.m., it dropped exactly the drink he had ordered — and Ben was always there, waiting with a smile.","sz":"每天傍晚，本在售货机付了钱，却什么都拿不到。到了晚上11点47分，机器总会掉出他订的那瓶饮料——而本每次都在旁边笑着等。","sol":"The machine was not broken and the drink was not free. The campus payment network went offline every evening, so Ben's payment sat in a queue. When the network reconnected at 11:47 p.m., the machine finally confirmed it and released his drink. Ben had learned the schedule and simply came back for it.","solz":"机器没坏，饮料也不是免费的。校园支付网络每天傍晚都会断线，本的付款一直排队等确认。晚上11点47分网络恢复，机器这才确认付款，把饮料放出来。本早就摸清了这个时间，每次回来取就行。","q":[["Did Ben actually pay for the drink?","Yes",1,"Objects","本真的付过钱吗？"],["Was the drink free?","No",1,"Motive","这瓶饮料是免费的吗？"],["Did a network delay hold up the payment?","Yes",1,"Objects","是网络延迟卡住了付款吗？"],["Did Ben know when to come back?","Yes",1,"Time","本知道该什么时候回来取吗？"],["Did someone load the drink by hand each night?","No",0,"People","是有人每晚手动把饮料放进去的吗？"],["Was the machine giving drinks to everyone?","No",0,"Objects","机器会给所有人免费出饮料吗？"],["Did Ben hack the machine?","No",0,"People","本黑进了售货机吗？"],["Was 11:47 a staff shift change?","No",0,"Time","11点47分是工作人员换班时间吗？"],["Did the drink fall by accident?","No",0,"Objects","饮料是意外掉下来的吗？"],["Was Ben angry at the machine?","No",0,"Motive","本在生售货机的气吗？"]]},{"t":"The Red Sock in Every Load","tz":"每桶都有的红袜子","p":"Laundry Room","pz":"洗衣房","d":"Medium","s":"Whoever used Washer 3, a single red sock always turned up in the finished load — even when nobody in the dorm owned red socks.","sz":"不管谁用3号洗衣机，洗完的衣服里总会出现一只红袜子——可宿舍里根本没人有红袜子。","sol":"It was the same sock every time. Weeks earlier, one red sock had slipped behind the rubber door seal of Washer 3. Each wash cycle loosened it just enough to tumble out with the clean clothes. The next user, assuming it belonged to someone else, always tossed it back on top of the machine — and it kept finding its way in.","solz":"每次都是同一只红袜子。几周前，它滑进了3号洗衣机门边的橡胶密封圈后面。每次洗涤都会把它震松一点，最后跟着干净衣服一起掉出来。下一个人以为它是谁落下的，总是随手把它扔回洗衣机顶上——于是它又一次次钻了回去。","q":[["Was it the same sock every time?","Yes",1,"Objects","每次都是同一只袜子吗？"],["Did the sock come from the clothes being washed?","No",1,"Objects","袜子是从正在洗的衣服里来的吗？"],["Was the sock hidden inside the machine?","Yes",1,"Objects","袜子藏在洗衣机里面吗？"],["Did people keep putting it back near the machine?","Yes",1,"People","大家总把袜子放回洗衣机旁边吗？"],["Did a prankster plant a new sock each time?","No",0,"People","是有人恶作剧，每次放一只新的吗？"],["Did the laundry staff own the sock?","No",0,"People","袜子是洗衣房工作人员的吗？"],["Was the sock dyed red by other clothes?","No",0,"Objects","袜子是被别的衣服染红的吗？"],["Did it only appear on weekends?","No",0,"Time","它只在周末出现吗？"],["Was someone stealing socks?","No",0,"Motive","有人在偷袜子吗？"],["Did the sock belong to a current dorm resident?","No",0,"People","袜子是现在住宿舍的人的吗？"]]},{"t":"The Elevator Knew Her Floor","tz":"电梯知道她的楼层","p":"Dorm Elevator","pz":"宿舍电梯","d":"Medium","s":"Whenever Mei came back late, the dorm elevator was already waiting open on the ground floor — and it always stopped at her floor, though she never pressed a button.","sz":"每当梅晚归，宿舍电梯总已经开着门在一楼等她——而且总会停在她住的那层，可她从没按过按钮。","sol":"Mei had turned on the dorm app's late-night return feature and forgotten about it. When her phone connected to the dorm Wi-Fi at the gate, the app called the elevator and selected her floor for her. The elevator was not guessing; her phone had been asking on her behalf every night.","solz":"梅开过宿舍应用里的「晚归模式」，后来自己忘了。她的手机一在校门口连上宿舍 Wi-Fi，应用就会替她叫电梯，并选好她住的楼层。电梯不是在猜，是她的手机每晚都在替她按按钮。","q":[["Did Mei press a button herself?","No",1,"People","梅自己按过按钮吗？"],["Did her phone trigger the elevator?","Yes",1,"Objects","是她的手机触发了电梯吗？"],["Had Mei turned on a setting earlier?","Yes",1,"Motive","梅以前开过某个设置吗？"],["Did the elevator know her floor from her account?","Yes",1,"Objects","电梯是从她的账号知道楼层的吗？"],["Was the night guard sending the elevator for her?","No",0,"People","是夜班保安替她叫的电梯吗？"],["Did a roommate press the button upstairs?","No",0,"People","是室友在楼上按的按钮吗？"],["Was the elevator broken?","No",0,"Objects","电梯坏了吗？"],["Did it happen for every student?","No",0,"People","每个学生回来都会这样吗？"],["Was Mei using a special key card?","No",0,"Objects","梅用了特殊的门禁卡吗？"],["Did the elevator read her mind?","Irrelevant",0,"Motive","电梯能读懂她的心思吗？"]]},{"t":"The Occupied Empty Room","tz":"被占用的空自习室","p":"Study Room","pz":"自习室","d":"Hard","s":"From 2 to 4 a.m., the booking screen showed Study Room 6 as occupied. The door stood open, the lights were off, and the room was empty — except for one warm chair.","sz":"凌晨2点到4点，预约屏上总显示6号自习室有人。门开着，灯关着，房间里空无一人——只有一把椅子是温的。","sol":"The room's occupancy sensor was telling the truth; it just was not detecting a student. The library cat slipped in through a loose vent cover each night, curled up on the warmest chair, and left before dawn. The booking system marked the room occupied whenever she settled in for her nap.","solz":"房间里的人体感应器没有说谎，只是它感应到的不是学生。图书馆的猫每晚从松动的通风口盖钻进来，蜷在最暖和的那把椅子上睡觉，天亮前再离开。只要她躺下打盹，预约系统就会把房间标成有人。","q":[["Was a student in the room?","No",1,"People","房间里有学生吗？"],["Was something alive in the room?","Yes",1,"People","房间里有活物吗？"],["Did it enter without using the door?","Yes",1,"Objects","它不是从门进来的吗？"],["Did the sensor detect it correctly?","Yes",1,"Objects","感应器其实感应对了吗？"],["Did someone book the room as a prank?","No",0,"Motive","是有人恶作剧预约了房间吗？"],["Was the booking screen broken?","No",0,"Objects","预约屏坏了吗？"],["Did a cleaner nap in the room?","No",0,"People","是保洁在房间里打盹吗？"],["Was the chair warm from the heating?","No",0,"Objects","椅子是被暖气烘热的吗？"],["Did it stay until morning classes?","No",0,"Time","它一直待到早上上课吗？"],["Was the room locked all night?","No",0,"Objects","房间整晚都锁着吗？"]]},{"t":"The Star That Blinked Back","tz":"眨眼回应的星星","p":"Observatory","pz":"天文台","d":"Hard","hidden":true,"s":"On the observatory roof, a student flashed a flashlight at the brightest star three times — and something flashed back three times, every clear night that month.","sz":"天文台楼顶上，一名学生朝最亮的星星闪了三下手电——有什么东西也闪回三下，那个月每个晴夜都是如此。","sol":"The 'star' was a weather balloon's beacon drifting in a slow circuit, and its light sensor answered bright flashes by blinking its own lamp. The student had been politely signaling a balloon all month.","solz":"那颗「星星」其实是气象气球的信标灯，在缓慢绕圈漂移，它的光传感器会对强光闪烁作出回应、闪动自己的灯。那名学生礼貌地跟一个气球打了一个月招呼。","q":[["Was it really a star?","No",1,"Objects","那真的是星星吗？"],["Was the object man-made?","Yes",1,"Objects","那个物体是人造的吗？"],["Did it respond to light?","Yes",1,"Objects","它会对光作出回应吗？"],["Did it move slowly across nights?","Yes",1,"Time","它在夜里缓慢移动吗？"],["Was another student signaling?","No",0,"People","是另一个学生在打信号吗？"],["Was it an airplane?","No",0,"Objects","是飞机吗？"],["Did it only appear on clear nights?","Yes",0,"Time","它只在晴夜出现吗？"],["Was it trying to communicate?","No",0,"Motive","它在试图交流吗？"],["Was it a reflection of the flashlight off a high cloud?","No",0,"Objects","是手电光打在高空云层上反射回来的吗？"],["Was the student seeing flashes from a distant lighthouse?","No",0,"Objects","是学生误把远处的灯塔闪光当成星星了吗？"]]}];
 const L={
-en:{tag:"🌙 One phone · 2–4 friends",sub:"Lights out. One strange campus story. Ask only yes-or-no questions, find the key clues, and crack what really happened — together.",mode:"Mode",players:"Players",party:"Party",solo:"Solo",host:"Host",how:"How to play: tap a question chip or type your own. <b>Yes / No / Irrelevant</b> is all you get. Golden answers are key clues. Reveal the truth whenever your team is ready. Host mode: one host reads the truth and judges friends' spoken questions.",daily:"📅 Daily Case",dailySub:"one shared case for everyone today. Reveal the truth to complete it.",streak:"🔥 Streak",days:"days",doneToday:"✅ Completed today",playToday:"Play today's case",playAgain:"Play again",achTag:"Achievements",achTitle:"🏆 Trophy Shelf",unlocked:"unlocked — progress is saved on this phone.",back:"← All cases",ask:"Ask",freePh:"Ask a yes/no question…",hint:"Hint (+2 questions)",reveal:"Reveal the truth",log:"Question log",turn:"Player {n}'s turn",questions:"Questions",alreadyAsked:"Already asked — answer: ",keyClues:"Key clues",keyFound:"✦ Key clue found!",allKeys:"✦ All key clues found — reveal the truth!",noHint:"No key clues left — you have them all.",hintPre:"Hint: ",truth:"The truth: ",another:"Play another case",locked:"🔒 Hidden case",lockedSub:"Finish all 19 main cases to unlock this one.",hidden:"Hidden case",hostIntro:"You are the host. Read the setup aloud, keep the truth secret, judge spoken questions, and tick each key clue when your friends find it.",hostSolShow:"👁 Show truth (host only)",hostSolHide:"🙈 Hide truth",hostKeys:"Key clues — tick when found",hostJudge:"Judge the question",irr:"Irrelevant",poster:"🎨 Make share poster",posterDl:"⬇ Download PNG",soundOn:"Sound on",soundOff:"Sound off",langBtn:"中文",achUnlock:"🏆 Achievement unlocked: ",groups:{People:"People",Objects:"Objects",Time:"Time",Motive:"Motive"},diffs:{Easy:"Easy",Medium:"Medium",Hard:"Hard"},ans:{Yes:"Yes",No:"No",Irrelevant:"Irrelevant"},footer:"Built for Cosmo Hacks 2026 · Tech for Student & Community Life · College/University",player:"Player",kc:"key clue",kcs:"key clues",posterSub:"One phone · 2–4 friends · Yes / No / Irrelevant",scan:"Scan to play",start:"▶ Start playing",startDaily:"▶ Start today's case",howBtn:"How to play",obTitle:"🌙 How to play",obSub:"Thirty seconds and you're in.",ob1t:"Read the strange story",ob1:"One short campus mystery. Something doesn't add up — that's the point.",ob2t:"Ask only yes / no questions",ob2:"Tap a question chip or type your own. You only ever hear Yes, No, or Irrelevant. Golden answers are key clues.",ob3t:"Find the key clues, reveal the truth",ob3:"Collect every key clue, then reveal what really happened. Fewer questions, more stars.",obStart:"Got it — let's play",obSkip:"Skip",share:"📤 Share",iosHint:"On iPhone, if download does nothing, long-press the poster image to save it.",starHint:"Find every key clue before revealing to earn ★★★."},
-zh:{tag:"🌙 一部手机 · 2–4 位朋友",sub:"熄灯之后，一个奇怪的校园故事。只能问是或否的问题，找到关键线索，一起猜出真相。",mode:"模式",players:"人数",party:"派对",solo:"单人",host:"主持人",how:"玩法：点问题卡片或自己打字提问，你只会得到<b>是 / 否 / 无关</b>。金色答案是关键线索。准备好了就揭晓真相。主持人模式：主持人看汤底，判定朋友口头提的问题。",daily:"📅 每日一题",dailySub:"今天大家共同的一道题，揭晓真相即完成。",streak:"🔥 连打",days:"天",doneToday:"✅ 今日已完成",playToday:"玩今日题目",playAgain:"再玩一次",achTag:"成就",achTitle:"🏆 成就陈列柜",unlocked:"已解锁 — 进度保存在这部手机上。",back:"← 全部题目",ask:"提问",freePh:"输入是/否问题…",hint:"提示（+2 问）",reveal:"揭晓真相",log:"提问记录",turn:"轮到玩家 {n}",questions:"已问",alreadyAsked:"这题已经问过了，答案：",keyClues:"关键线索",keyFound:"✦ 找到关键线索！",allKeys:"✦ 关键线索找齐了 — 揭晓真相吧！",noHint:"没有剩余关键线索了，你已找齐。",hintPre:"提示：",truth:"真相：",another:"再玩一道",locked:"🔒 隐藏题",lockedSub:"完成全部 19 道正题后解锁。",hidden:"隐藏题",hostIntro:"你是主持人。把题面读给大家，守住汤底，判定口头提问，朋友找到关键线索时勾选标记。",hostSolShow:"👁 查看汤底（仅主持人）",hostSolHide:"🙈 隐藏汤底",hostKeys:"关键线索 — 找到时勾选",hostJudge:"判定这个问题",irr:"无关",poster:"🎨 生成分享海报",posterDl:"⬇ 下载 PNG",soundOn:"音效开",soundOff:"音效关",langBtn:"English",achUnlock:"🏆 成就解锁：",groups:{People:"人物",Objects:"物品",Time:"时间",Motive:"动机"},diffs:{Easy:"简单",Medium:"中等",Hard:"困难"},ans:{Yes:"是",No:"否",Irrelevant:"无关"},footer:"为 Cosmo Hacks 2026 打造 · 校园与社区生活科技 · 高校组",player:"玩家",kc:"条关键线索",kcs:"条关键线索",posterSub:"一部手机 · 2–4 位朋友 · 是 / 否 / 无关",scan:"扫码来玩",start:"▶ 开始游戏",startDaily:"▶ 开始今日题目",howBtn:"玩法说明",obTitle:"🌙 玩法说明",obSub:"三十秒看懂，马上开玩。",ob1t:"读一个奇怪的故事",ob1:"一个短短的校园谜题，哪里不对劲，哪里就是线索。",ob2t:"只问是或否的问题",ob2:"点问题卡片或自己打字提问，你只会听到是、否或无关。金色答案是关键线索。",ob3t:"找齐关键线索，揭晓真相",ob3:"集齐全部关键线索后揭晓真相，问得越少，星星越多。",obStart:"懂了，开始玩",obSkip:"跳过",share:"📤 分享",iosHint:"iPhone 上若下载无反应，长按海报图片即可保存。",starHint:"揭晓前找齐全部关键线索，才能拿到 ★★★。"}};
+en:{tag:"🌙 One phone · 2–4 friends",sub:"Lights out. One strange campus story. Ask only yes-or-no questions, find the key clues, and crack what really happened — together.",mode:"Mode",players:"Players",party:"Party",solo:"Solo",host:"Host",how:"How to play: tap a question chip or type your own. <b>Yes / No / Irrelevant</b> is all you get. Golden answers are key clues. Reveal the truth whenever your team is ready. Host mode: one host reads the truth and judges friends' spoken questions.",daily:"📅 Daily Case",dailySub:"one shared case for everyone today. Reveal the truth to complete it.",streak:"🔥 Streak",days:"days",doneToday:"✅ Completed today",playToday:"Play today's case",playAgain:"Play again",achTag:"Achievements",achTitle:"🏆 Trophy Shelf",unlocked:"unlocked — progress is saved on this phone.",back:"← All cases",ask:"Ask",freePh:"Ask a yes/no question…",hint:"Hint (+2 counted)",reveal:"Reveal the truth",log:"Question log",turn:"Player {n}'s turn",questions:"Questions",alreadyAsked:"Already asked — answer: ",keyClues:"Key clues",keyFound:"✦ Key clue found!",allKeys:"✦ All key clues found — reveal the truth!",noHint:"No key clues left — you have them all.",hintPre:"Hint: ",truth:"The truth: ",another:"Play another case",locked:"🔒 Hidden case",lockedSub:"Finish all 19 main cases to unlock this one.",hidden:"Hidden case",hostIntro:"You are the host. Read the setup aloud, keep the truth secret, judge spoken questions, and tick each key clue when your friends find it.",hostSolShow:"👁 Show truth (host only)",hostSolHide:"🙈 Hide truth",hostKeys:"Key clues — tick when found",hostJudge:"Judge the question",irr:"Irrelevant",poster:"🎨 Make share poster",posterDl:"⬇ Download PNG",soundOn:"Sound on",soundOff:"Sound off",langBtn:"中文",achUnlock:"🏆 Achievement unlocked: ",groups:{People:"People",Objects:"Objects",Time:"Time",Motive:"Motive"},diffs:{Easy:"Easy",Medium:"Medium",Hard:"Hard"},ans:{Yes:"Yes",No:"No",Irrelevant:"Irrelevant"},footer:"Built for Cosmo Hacks 2026 · Tech for Student & Community Life · College/University",player:"Player",kc:"key clue",kcs:"key clues",posterSub:"One phone · 2–4 friends · Yes / No / Irrelevant",scan:"Scan to play",start:"▶ Start playing",startDaily:"▶ Start today's case",howBtn:"How to play",obTitle:"🌙 How to play",obSub:"Thirty seconds and you're in.",ob1t:"Read the strange story",ob1:"One short campus mystery. Something doesn't add up — that's the point.",ob2t:"Ask only yes / no questions",ob2:"Tap a question chip or type your own. You only ever hear Yes, No, or Irrelevant. Golden answers are key clues.",ob3t:"Find the key clues, reveal the truth",ob3:"Collect all key clues, then reveal. Each hint adds +2 counted questions.",obStart:"Got it — let's play",obSkip:"Skip",share:"📤 Share",iosHint:"On iPhone, if download does nothing, long-press the poster image to save it.",starHint:"Find every key clue before revealing to earn ★★★. Counted questions include hint penalties."},
+zh:{tag:"🌙 一部手机 · 2–4 位朋友",sub:"熄灯之后，一个奇怪的校园故事。只能问是或否的问题，找到关键线索，一起猜出真相。",mode:"模式",players:"人数",party:"派对",solo:"单人",host:"主持人",how:"玩法：点问题卡片或自己打字提问，你只会得到<b>是 / 否 / 无关</b>。金色答案是关键线索。准备好了就揭晓真相。主持人模式：主持人看汤底，判定朋友口头提的问题。",daily:"📅 每日一题",dailySub:"今天大家共同的一道题，揭晓真相即完成。",streak:"🔥 连打",days:"天",doneToday:"✅ 今日已完成",playToday:"玩今日题目",playAgain:"再玩一次",achTag:"成就",achTitle:"🏆 成就陈列柜",unlocked:"已解锁 — 进度保存在这部手机上。",back:"← 全部题目",ask:"提问",freePh:"输入是/否问题…",hint:"提示（计 +2 问）",reveal:"揭晓真相",log:"提问记录",turn:"轮到玩家 {n}",questions:"已问",alreadyAsked:"这题已经问过了，答案：",keyClues:"关键线索",keyFound:"✦ 找到关键线索！",allKeys:"✦ 关键线索找齐了 — 揭晓真相吧！",noHint:"没有剩余关键线索了，你已找齐。",hintPre:"提示：",truth:"真相：",another:"再玩一道",locked:"🔒 隐藏题",lockedSub:"完成全部 19 道正题后解锁。",hidden:"隐藏题",hostIntro:"你是主持人。把题面读给大家，守住汤底，判定口头提问，朋友找到关键线索时勾选标记。",hostSolShow:"👁 查看汤底（仅主持人）",hostSolHide:"🙈 隐藏汤底",hostKeys:"关键线索 — 找到时勾选",hostJudge:"判定这个问题",irr:"无关",poster:"🎨 生成分享海报",posterDl:"⬇ 下载 PNG",soundOn:"音效开",soundOff:"音效关",langBtn:"English",achUnlock:"🏆 成就解锁：",groups:{People:"人物",Objects:"物品",Time:"时间",Motive:"动机"},diffs:{Easy:"简单",Medium:"中等",Hard:"困难"},ans:{Yes:"是",No:"否",Irrelevant:"无关"},footer:"为 Cosmo Hacks 2026 打造 · 校园与社区生活科技 · 高校组",player:"玩家",kc:"条关键线索",kcs:"条关键线索",posterSub:"一部手机 · 2–4 位朋友 · 是 / 否 / 无关",scan:"扫码来玩",start:"▶ 开始游戏",startDaily:"▶ 开始今日题目",howBtn:"玩法说明",obTitle:"🌙 玩法说明",obSub:"三十秒看懂，马上开玩。",ob1t:"读一个奇怪的故事",ob1:"一个短短的校园谜题，哪里不对劲，哪里就是线索。",ob2t:"只问是或否的问题",ob2:"点问题卡片或自己打字提问，你只会听到是、否或无关。金色答案是关键线索。",ob3t:"找齐关键线索，揭晓真相",ob3:"找齐全部关键线索后揭晓。每次提示计 +2 问。",obStart:"懂了，开始玩",obSkip:"跳过",share:"📤 分享",iosHint:"iPhone 上若下载无反应，长按海报图片即可保存。",starHint:"揭晓前找齐全部关键线索，才能拿到 ★★★。计问包含提示罚问。"}};
 const ACH=[
 {id:"first_truth",icon:"🌙",name:"First Truth",namez:"初见真相",desc:"Reveal the truth in any case.",descz:"揭晓任意一题的真相。"},
 {id:"key_hunter",icon:"🗝️",name:"Key Hunter",namez:"线索猎手",desc:"Find every key clue in one case.",descz:"在一题里找齐全部关键线索。"},
@@ -948,7 +1179,7 @@ if(DEMO)store={ach:{},completed:{},best:{},daily:{last:"",streak:0,done:{}},lang
 function save(){if(DEMO)return;try{localStorage.setItem("dormNightTales.v1",JSON.stringify(store))}catch(e){}}
 const $=id=>document.getElementById(id);
 const t=()=>L[store.lang];
-let cur=null,curIdx=-1,turn=0,scores=[],asked=0,found=0,used=new Set(),chipAns={},chipOrder=[],isDaily=false,hintUsed=false,revealed=false,hostMode=false,hostFound=new Set(),caseFilter="all";
+let cur=null,curIdx=-1,turn=0,scores=[],asked=0,hintPenalty=0,found=0,used=new Set(),chipAns={},chipOrder=[],isDaily=false,hintUsed=false,revealed=false,hostMode=false,hostFound=new Set(),caseFilter="all";
 function mainDone(){let n=0;for(let i=0;i<MAIN;i++)if(store.completed[i])n++;return n}
 function hiddenUnlocked(){return !DEMO&&mainDone()>=MAIN}
 function caseTitle(c){return store.lang==="zh"?c.tz:c.t}
@@ -1103,7 +1334,7 @@ for(let i=0;i<MAIN;i++)if(!store.completed[i]){start(i);return}
 start(dailyIndex(),true)}
 /* ---- onboarding: first visit only, skippable, reopenable via ? ---- */
 let obPrevFocus=null,pendingStart=null;
-function showOnboard(manual){if(!manual&&store.onboarded)return;obPrevFocus=document.activeElement;$("onboard").classList.remove("hidden");const b=$("obStart");if(b)b.focus()}
+function showOnboard(manual){if(!manual&&store.onboarded)return;obPrevFocus=document.activeElement;$("onboard").classList.remove("hidden");const b=$("obStart");if(b){try{b.focus({preventScroll:true})}catch(e){b.focus()}}}
 function closeOnboard(){store.onboarded=true;save();$("onboard").classList.add("hidden");if(obPrevFocus&&obPrevFocus.focus)obPrevFocus.focus();if(pendingStart){const p=pendingStart;pendingStart=null;start(p[0],p[1])}}
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("onboard").classList.contains("hidden")){closeOnboard();return}if(!$("dntModal").classList.contains("hidden"))$("dntModalCancel").click()});
 /* ---- achievements / daily ---- */
@@ -1130,10 +1361,10 @@ store.daily.last=k;store.daily.done[k]=true;save();renderDaily();unlock("daily_d
 if(store.daily.streak>=3)unlock("streak_3")}
 /* ---- rendering ---- */
 function heroCopy(x){const zh=store.lang==="zh",narrow=window.innerWidth<=360,compact=window.innerWidth<=480;
-const tag=narrow?((DEMO?"🧪 ":"🌙 ")+(zh?"2–4 人":"2–4 friends")):((DEMO?"🧪 DEMO · fresh state · ":"")+x.tag);
-const kick=compact?(zh?"✦ 20 宗档案 · 3 宗怪谈 ✦":"✦ 20 Files · 3 Spooky ✦"):(zh?"✦ 20 宗深夜校园档案 · 含 3 宗怪谈 ✦":"✦ 20 Campus Night Files · 3 Spooky ✦");
+const tag=(DEMO&&compact)?(zh?"🧪 演示 · 2–4 人":"🧪 DEMO · 2–4 friends"):(narrow?((DEMO?"🧪 ":"🌙 ")+(zh?"2–4 人":"2–4 friends")):((DEMO?"🧪 DEMO · fresh state · ":"")+x.tag));
+const kick=`<span class="heroBadgeNum">20</span><span class="heroBadgeDiv" aria-hidden="true"></span><span class="heroBadgeCopy"><b>${zh?"宗夜档案":"CASE FILES"}</b><small>${zh?"含 3 宗怪谈":"3 SPOOKY"}</small></span>`;
 return {tag,kick}}
-function syncHeroCopy(x){const c=heroCopy(x||t()),tag=$("tagline"),kick=$("heroKicker");if(tag)tag.textContent=c.tag;if(kick)kick.textContent=c.kick}
+function syncHeroCopy(x){const c=heroCopy(x||t()),tag=$("tagline"),kick=$("heroKicker");if(tag)tag.textContent=c.tag;if(kick){kick.innerHTML=c.kick;kick.setAttribute("aria-label",store.lang==="zh"?"20 宗夜档案，含 3 宗怪谈":"20 case files, 3 spooky")}}
 function renderChrome(){const x=t();document.documentElement.lang=store.lang==="zh"?"zh-CN":"en";
 $("subtitle").textContent=x.sub;syncHeroCopy(x);$("langBtn").textContent=x.langBtn;if($("obLangBtn"))$("obLangBtn").textContent=x.langBtn;
 $("soundBtn").innerHTML=(store.sound?SVG_IC.soundOn:SVG_IC.soundOff)+"<span>"+(store.sound?x.soundOn:x.soundOff)+"</span>";if($("miniSoundBtn"))$("miniSoundBtn").innerHTML=store.sound?SVG_IC.soundOn:SVG_IC.soundOff;
@@ -1177,8 +1408,9 @@ function renderCases(){const cards=C.map((c,i)=>{
 if(!matchFilter(c,i))return"";
 if(c.hidden&&!hiddenUnlocked())return `<div class="card case locked hiddenCase"><div class="tag">${t().locked}</div><h3>${t().hidden}</h3><p class="sub">${t().lockedSub} (${mainDone()}/${MAIN})</p></div>`;
 const sc=sceneOf(c),solved=!DEMO&&!!store.completed[i],bRec=!DEMO&&store.best[i],bSt=bRec?bRec.stars:0,doneTxt=store.lang==="zh"?"✓ 已通关":"✓ Done";
-return `<div class="card case${c.hidden?" hiddenCase":""}${solved?" solved":""}" role="button" tabindex="0" onclick="start(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();start(${i})}"><div class="scene${SCENE_IMG[c.p]?" hasPhoto":""}" data-place="${c.p}" style="background:${sc[1]}">${SCENE_IMG[c.p]?`<img class="scenePhoto" src="${SCENE_IMG[c.p]}" alt="${casePlace(c)}" loading="lazy">`:""}<span class="glare" aria-hidden="true"></span>${!c.hidden?`<span class="cardCaseTag">CASE ${String(i+1).padStart(2,"0")} · ${(CASE_META[c.t]&&CASE_META[c.t][store.lang==="zh"?1:0])||""}</span>`:`<span class="cardCaseTag">CASE X</span>`}${solved?`<span class="solvedBadge${bSt===3?" perfect":""}">${bRec?`${bSt===3?"★ ":""}${starsOf(bSt)}`:doneTxt}</span>`:""}<span class="sceneIcon">${sc[0]}</span></div><div class="tag">${c.hidden?"🔓 "+t().hidden+" · ":""}${casePlace(c)} ${diffBadge(c.d,c.spooky)}</div><h3>${caseTitle(c)}</h3><p class="sub">${caseSetup(c)}</p></div>`}).filter(Boolean);
-$("cases").innerHTML=cards.length?cards.join(""):`<div class="filterEmpty">${store.lang==="zh"?"🎉 这一分类已全部通关，换个筛选试试！":"🎉 All cases in this filter are cleared!"}</div>`}
+return `<div class="card case${c.hidden?" hiddenCase":""}${solved?" solved":""}" role="button" tabindex="0" onclick="start(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();start(${i})}"><div class="scene${SCENE_IMG[c.p]?" hasPhoto":""}" data-place="${c.p}" style="background:${sc[1]}">${SCENE_IMG[c.p]?`<span class="sceneSkel" aria-hidden="true"></span><img class="scenePhoto" src="${SCENE_IMG[c.p]}" alt="${casePlace(c)}" loading="lazy" decoding="async">`:""}<span class="glare" aria-hidden="true"></span><span class="sceneIcon">${sc[0]}</span></div><div class="caseRail">${!c.hidden?`<span class="cardCaseTag">CASE ${String(i+1).padStart(2,"0")} · ${(CASE_META[c.t]&&CASE_META[c.t][store.lang==="zh"?1:0])||""}</span>`:`<span class="cardCaseTag">CASE X</span>`}${solved?`<span class="solvedBadge${bSt===3?" perfect":""}">${bRec?`${bSt===3?"★ ":""}${starsOf(bSt)}`:doneTxt}</span>`:""}</div><div class="tag">${c.hidden?"🔓 "+t().hidden+" · ":""}${casePlace(c)} ${diffBadge(c.d,c.spooky)}</div><h3>${caseTitle(c)}</h3><p class="sub">${caseSetup(c)}</p></div>`}).filter(Boolean);
+$("cases").innerHTML=cards.length?cards.join(""):`<div class="filterEmpty">${store.lang==="zh"?"🎉 这一分类已全部通关，换个筛选试试！":"🎉 All cases in this filter are cleared!"}</div>`;markSceneImages($("cases"));$("cases").setAttribute("aria-busy","false")}
+function markSceneImages(root){(root||document).querySelectorAll(".scenePhoto").forEach(img=>{const sc=img.closest(".scene");if(!sc)return;if(img.complete&&img.naturalWidth){img.classList.add("is-loaded");sc.classList.remove("imgFailed");sc.classList.add("imgLoaded")}})}
 function renderProgress(){const n=DEMO?0:mainDone();$("progFill").style.width=(n/MAIN*100)+"%";
 $("progText").textContent=(store.lang==="zh"?"主线进度 ":"Main cases ")+n+" / "+MAIN}
 
@@ -1216,7 +1448,9 @@ card.style.transform=`perspective(1050px) rotateX(${rx.toFixed(2)}deg) rotateY($
 card.style.setProperty("--gx",(px*100).toFixed(1)+"%");card.style.setProperty("--gy",(py*100).toFixed(1)+"%")});
 const reset3d=()=>{card.style.transform="";card.style.setProperty("--gx","50%");card.style.setProperty("--gy","50%")};
 card.addEventListener("pointerleave",reset3d);card.addEventListener("pointercancel",reset3d)})}
-function renderHome(){renderChrome();renderProgress();renderDaily();renderFilterBar();renderCases();renderAch();watchFx();bind3DTilt()}
+function renderHomeChrome(){renderChrome();renderProgress();renderDaily();renderFilterBar();renderAch()}
+function renderHomeCards(){renderCases();watchFx();bind3DTilt()}
+function renderHome(){renderHomeChrome();renderHomeCards()}
 function groupedChips(){const groups=["People","Objects","Time","Motive"];
 const ord=chipOrder.length===cur.q.length?chipOrder:Array.from({length:cur.q.length},(_,idx)=>idx);
 return groups.map(g=>{const items=ord.map(j=>[cur.q[j],j]).filter(([x])=>x[3]===g);
@@ -1232,7 +1466,7 @@ $("sceneTime").textContent=zh?(cm[1]||""):(cm[0]||"");
 $("obsLabel").textContent=zh?"现场观察笔记":"FIELD NOTE";
 $("obsText").textContent=zh?(cm[3]||""):(cm[2]||"");if($("peekSum"))$("peekSum").textContent=zh?"▸ 回看题面细节":"▸ Quick recap";if($("peekText"))$("peekText").textContent=caseSetup(cur);if($("storyPeek"))$("storyPeek").open=false;
 $("meta").innerHTML=(isDaily?t().daily+" · ":"")+(hostMode?t().host+" · ":"")+casePlace(cur)+" "+diffBadge(cur.d,cur.spooky);
-const gsc=sceneOf(cur);$("gameScene").dataset.place=cur.p;fillFx($("gameScene"),cur.p);$("gameScene").style.background=gsc[1];$("gameSceneIcon").textContent=gsc[0];const _gp=$("gameScenePhoto"),_src=SCENE_IMG[cur.p]||"";$("gameScene").classList.toggle("hasPhoto",!!_src);if(_gp){_gp.src=_src;_gp.alt=casePlace(cur);_gp.style.display=_src?"block":"none";_gp.classList.remove("sceneFade");void _gp.offsetWidth;if(_src)_gp.classList.add("sceneFade");}$("title").textContent=caseTitle(cur);$("setup").textContent=caseSetup(cur);
+const gsc=sceneOf(cur);const _gs=$("gameScene");_gs.dataset.place=cur.p;fillFx(_gs,cur.p);_gs.style.background=gsc[1];$("gameSceneIcon").textContent=gsc[0];const _gp=$("gameScenePhoto"),_src=SCENE_IMG[cur.p]||"";_gs.classList.remove("imgLoaded","imgFailed");_gs.classList.toggle("hasPhoto",!!_src);if(_gp){_gp.classList.remove("is-loaded");_gp.src=_src;_gp.alt=casePlace(cur);_gp.style.display=_src?"block":"none";_gp.classList.remove("sceneFade");void _gp.offsetWidth;if(_src)_gp.classList.add("sceneFade");markSceneImages(_gs)}$("title").textContent=caseTitle(cur);$("setup").textContent=caseSetup(cur);
 $("chips").innerHTML=groupedChips();
 $("hostSol").textContent=t().truth+caseSol(cur);
 $("hostSolBtn").textContent=$("hostSol").classList.contains("hidden")?t().hostSolShow:t().hostSolHide;
@@ -1241,7 +1475,7 @@ if(revealed)renderSolutionBox()}
 function renderHostKeys(){const keys=cur.q.map((x,j)=>[x,j]).filter(([x])=>x[2]);
 $("hostKeys").innerHTML=keys.map(([x,j])=>`<label><input type="checkbox" ${hostFound.has(j)?"checked":""} onchange="hostMarkKey(${j},this.checked)"><span>${chipText(x)}</span></label>`).join("")}
 function start(i,daily){if(C[i].hidden&&!hiddenUnlocked())return;
-cur=C[i];curIdx=i;isDaily=!!daily;hostMode=$("mode").value==="host";hintUsed=false;revealed=false;turn=0;asked=0;found=0;used=new Set();hinted=new Set();hinted2=new Set();logEntries=[];logFilter="all";clueHitAt={};chipAns={};hostFound=new Set();chipOrder=Array.from({length:cur.q.length},(_,idx)=>idx);for(let k=chipOrder.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[chipOrder[k],chipOrder[r]]=[chipOrder[r],chipOrder[k]]}
+cur=C[i];curIdx=i;isDaily=!!daily;hostMode=$("mode").value==="host";hintUsed=false;revealed=false;turn=0;asked=0;hintPenalty=0;found=0;used=new Set();hinted=new Set();hinted2=new Set();logEntries=[];logFilter="all";clueHitAt={};chipAns={};hostFound=new Set();chipOrder=Array.from({length:cur.q.length},(_,idx)=>idx);for(let k=chipOrder.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[chipOrder[k],chipOrder[r]]=[chipOrder[r],chipOrder[k]]}
 const n=$("mode").value==="party"?+$("players").value:1;scores=Array(n).fill(0);
 document.querySelector(".hero").classList.add("hidden");$("home").classList.add("hidden");$("game").classList.remove("hidden");
 $("playArea").classList.toggle("hidden",hostMode);$("hostArea").classList.toggle("hidden",!hostMode);$("askDock").classList.toggle("hidden",hostMode);document.body.classList.add("inGame");$("gameScroll").scrollTop=0;
@@ -1250,9 +1484,9 @@ $("stamp").textContent="";$("stamp").className="";$("toast").textContent="";$("p
 document.body.classList.toggle("spookyTheme",!!cur.spooky);setAmbMode(cur.spooky?"spooky":"warm",cur.p);openCaseSound();renderGameText();bind3DTilt();playCaseIntro(cur,curIdx);window.scrollTo({top:0})}
 function updateTurn(){if(!cur)return;const total=cur.q.filter(x=>x[2]).length;
 const dots=Array.from({length:total},(_,i)=>`<span class="clueDot${i<found?" lit":""}" aria-hidden="true">${i<found?"✦":""}</span>`).join("");
-const left=scores.length>1?`<span class="turnBadge">${t().turn.replace("{n}",turn+1)} · ${t().questions}: ${asked}</span>`:`<span class="turnBadge">${t().questions}: ${asked}</span>`;
+const left=scores.length>1?`<span class="turnBadge">${t().turn.replace("{n}",turn+1)} · ${questionCountLabel()}</span>`:`<span class="turnBadge">${questionCountLabel()}</span>`;
 $("turn").innerHTML=`${left}<span class="clueSlots">${t().keyClues} ${dots} <b>${found}/${total}</b></span>`;
-const sl=$("starLive");if(sl){if(revealed||hostMode){sl.classList.add("hidden")}else{sl.classList.remove("hidden","capped","ready");sl.textContent=starHintText();if(found>=total&&asked<=8)sl.classList.add("ready");else if(asked>8)sl.classList.add("capped")}}}
+const sl=$("starLive");if(sl){if(revealed||hostMode){sl.classList.add("hidden")}else{sl.classList.remove("hidden","capped","ready");sl.textContent=starHintText();if(found>=total&&scoreAsked()<=8)sl.classList.add("ready");else if(scoreAsked()>8)sl.classList.add("capped")}}}
 function stamp(a,key){const el=$("stamp");el.textContent=ansLabel(a).toUpperCase();
 el.className=a==="Yes"?"yes":(a==="No"?"no":"irr");if(key)el.classList.add("key");
 void el.offsetWidth;el.classList.add("pop");
@@ -1308,51 +1542,117 @@ const b=document.createElement("b");b.textContent=ansLabel(e.a);li.appendChild(b
 if(e.key){const sp=document.createElement("span");sp.className="key";sp.textContent=" ✦";li.appendChild(sp)}
 box.appendChild(li)});box.scrollTop=box.scrollHeight}
 function addLog(prefix,a,key,meta){meta=meta||{};logEntries.push({rawQ:prefix.replace(/ → $/,""),a,key:!!key,qNum:meta.qNum||asked,player:meta.player||null,chipIdx:typeof meta.chipIdx==="number"?meta.chipIdx:null});renderLog()}
-function answer(q,a,key,free,chipIdx){asked++;if(key&&free)unlock("free_thinker");stamp(a,key);judgeSound(a,key);
-if(key){found++;scores[turn]++;if(typeof chipIdx==="number"&&!clueHitAt[chipIdx])clueHitAt[chipIdx]=asked;haptic(12);$("toast").textContent=t().keyFound;checkKeyAch()}else $("toast").textContent="";
-addLog(q,a,key,{qNum:asked,player:scores.length>1?(turn+1):null,chipIdx});
-turn=(turn+1)%scores.length;updateTurn();if(key){const totalK=cur.q.filter(x=>x[2]).length;const el=typeof chipIdx==="number"?$("chip"+chipIdx):$("stamp");pulseKeyFeedback(el,found>=totalK)}}
+function scoreAsked(){return asked+hintPenalty}
+function questionCountLabel(){const zh=store.lang==="zh";if(!hintPenalty)return `${t().questions}: ${asked}`;return zh?`已问 ${asked} 问 · 提示 +${hintPenalty} · 计 ${scoreAsked()} 问`:`Questions: ${asked} · Hint +${hintPenalty} · Counted: ${scoreAsked()}`}
+function countedPhrase(){const zh=store.lang==="zh";if(!hintPenalty)return zh?`已问 ${asked} 问`:`${asked} ${asked===1?"Question":"Questions"}`;return zh?`已问 ${asked} 问 + 提示罚问 ${hintPenalty} 问 = 计 ${scoreAsked()} 问`:`${asked} asked + ${hintPenalty} hint = ${scoreAsked()} counted`}
+function shortCountPhrase(){const zh=store.lang==="zh";if(!hintPenalty)return zh?`已问 ${asked} 问`:`${asked} ${asked===1?"Question":"Questions"}`;return zh?`计 ${scoreAsked()} 问（含提示 +${hintPenalty}）`:`${scoreAsked()} counted (incl. +${hintPenalty} hint)`}
+function answer(q,a,key,free,chipIdx,creditKey){const isKey=!!key,isNewKey=isKey&&(creditKey===undefined?true:!!creditKey);asked++;
+if(isNewKey&&free)unlock("free_thinker");stamp(a,isKey);judgeSound(a,isNewKey);
+if(isNewKey){found++;scores[turn]++;if(typeof chipIdx==="number"&&!clueHitAt[chipIdx])clueHitAt[chipIdx]=asked;haptic(12);$("toast").textContent=t().keyFound;checkKeyAch()}
+else if(isKey)$("toast").textContent=store.lang==="zh"?"这条关键线索已经找到了。":"That key clue is already in your file.";
+else $("toast").textContent="";
+addLog(q,a,isKey,{qNum:asked,player:scores.length>1?(turn+1):null,chipIdx});
+turn=(turn+1)%scores.length;updateTurn();if(isNewKey){const totalK=cur.q.filter(x=>x[2]).length;const el=typeof chipIdx==="number"?$("chip"+chipIdx):$("stamp");pulseKeyFeedback(el,found>=totalK)}}
 function askChip(j){if(aiBusy||used.has(j))return;used.add(j);const x=cur.q[j];chipAns[j]=x[1];markChipUI(j,x[1],x[2]);answer(chipText(x),x[1],x[2],false,j)}
 function markChipUI(j,a,key){const b=$("chip"+j);if(!b)return;b.disabled=true;b.classList.add(a==="Yes"?"ans-yes":a==="No"?"ans-no":"ans-irr");if(key){b.classList.add("ans-key");b.classList.remove("ans-key-hit");void b.offsetWidth;b.classList.add("ans-key-hit");}const sym=a==="Yes"?"✓ ":a==="No"?"✗ ":"– ";if(!b.textContent.startsWith(sym))b.textContent=sym+b.textContent}
 
 /* synonym expansion for free-text judging */
-const SYN={phone:["mobile","cellphone","cell","smartphone"],umbrella:["parasol"],roommate:["flatmate","dormmate"],librarian:["library staff"],staff:["worker","employee","attendant"],cleaner:["janitor","custodian"],coach:["trainer"],piano:["keyboard"],recording:["recorded","audio","tape"],snow:["snowfall","frost"],parcel:["package","box","delivery"],food:["snack","snacks","meal","lunch"],whistle:["whistling"],heating:["heater","radiator","warm air"],driver:["bus driver"],daughter:["child","kid"],family:["relative","related"],projector:["projection","slide","slides"],timer:["scheduled","automatic","automatically"],chalk:["blackboard","board"],condensation:["condense","dew","moisture","drips","dripping"],sprinkler:["sprinklers","watering system"],gardener:["gardener","caretaker"],star:["planet","light in the sky"],balloon:["weather balloon"],torch:["flashlight"],hatch:["trapdoor","roof door"],maintenance:["repair","repairman","worker"],ghost:["spirit","haunted","supernatural"],secret:["hiding","hidden"],broken:["damaged","torn","hole"],hole:["torn","tear","rip"],pocket:["lining"],vibration:["vibrate","vibrating","buzz","buzzing","buzzed"],teammate:["friend","partner"],injured:["injury","hurt"],prank:["joke","trick"],night:["midnight","evening","dark"],morning:["dawn","early"],rain:["raining","downpour","wet"],dry:["dried"],outside:["outdoors","out"],inside:["indoors","in the dorm"],helping:["help","support","protect"],purpose:["deliberately","intentionally","on purpose"],lie:["lying","lied","dishonest"],scare:["scared","frighten","spooky"],illegal:["contraband","drugs"],mistake:["accident","error"],vent:["window","air vent"],air:["wind","breeze","draft"],passenger:["rider"],clinic:["hospital","nurse"],nurse:["clinic","hospital"],wave:["waving","waved"],signal:["signalling","signaling","flash","flashed","blink","blinking"],communicate:["communication","talk","message"],aeroplane:["airplane","plane","aircraft"],manmade:["man-made","artificial","human-made"]};
-const ZH_SYN={"伞":"umbrella","别人":"someone else another person","室友":"roommate","宿舍":"dorm inside","雨":"rain wet","干":"dry","湿":"wet","图书馆":"library","座位":"seat","笔记本":"notebook","工作人员":"staff librarian","食堂":"cafeteria","餐盘":"tray","清洁工":"cleaner","实验":"lab","口袋":"pocket","手机":"phone","操场":"track","跑":"runner race","钢琴":"piano","录音":"recording","天台":"rooftop","雪":"snow","脚印":"footprints","包裹":"parcel package","名字":"name","哨子":"whistle","公交":"bus","司机":"driver","粉笔":"chalk","黑板":"board","温室":"greenhouse","浇水":"sprinkler watering","镜子":"mirror","肥皂":"soap","敲门":"knock door","管道":"heating pipe","床":"bunk bed","梦游":"sleepwalking asleep","星星":"star","气球":"balloon","秘密":"secret","幽灵":"ghost","早上":"morning","晚上":"night","中午":"noon","每天":"every day","学生":"student","老师":"teacher professor","朋友":"friend","家人":"family","女儿":"daughter","儿子":"son","钥匙":"key","门":"door locked","窗":"window","灯":"light","电":"electricity power","水":"water","火":"fire","声音":"sound noise","照片":"photo","信":"letter mail","钱":"money","礼物":"gift","生日":"birthday","考试":"exam test","迟到":"late","早":"early","晚":"late night","里面":"inside indoors","外面":"outside outdoors","之前":"before","之后":"after","开":"open","关":"closed locked"};
-function expandWords(text){const low=text.toLowerCase();let out=low;for(const k in SYN){if(low.includes(k))out+=" "+SYN[k].join(" ");for(const v of SYN[k])if(low.includes(v))out+=" "+k}for(const k in ZH_SYN){if(low.includes(k))out+=" "+ZH_SYN[k];for(const w of ZH_SYN[k].split(" "))if(new RegExp("\\b"+w+"\\b").test(low))out+=" "+k}return out}
+const SYN={phone:["mobile","cellphone","cell","smartphone"],footprints:["footprint","prints","tracks"],doorway:["door","entrance"],pairs:["pair","sets"],used:["use","using","uses","borrow","borrowed","borrowing","took","take","taken","carry","carried","carries"],someone:["somebody","another person","other person","different person","a different person"],else:["another person","other person","different person","somebody else"],stay:["stays","stayed","staying","remain","remained","remains","remaining"],returned:["return","returns","returning","came back","come back","comes back","get back","gets back","got back","getting back"],stop:["stopped","stopping","end","ended","cease","ceased"],wet:["dripping","dripped","damp","soaked","soggy","moist","watery"],opened:["open","opens","opening"],lid:["cover"],smile:["smiled","smiling"],umbrella:["parasol"],roommate:["flatmate","dormmate"],librarian:["library staff"],staff:["worker","employee","attendant"],cleaner:["janitor","custodian"],coach:["trainer"],piano:["keyboard"],recording:["recorded","audio","tape"],snow:["snowfall","frost"],parcel:["package","box","delivery"],food:["snack","snacks","meal","lunch"],whistle:["whistling"],heating:["heater","radiator","warm air"],driver:["bus driver"],daughter:["child","kid"],family:["relative","related"],projector:["projection","slide","slides"],timer:["scheduled","automatic","automatically"],chalk:["blackboard","board"],condensation:["condense","dew","moisture","drips","dripping"],sprinkler:["sprinklers","watering system"],gardener:["gardener","caretaker"],star:["planet","light in the sky"],balloon:["weather balloon"],torch:["flashlight"],hatch:["trapdoor","roof door"],maintenance:["repair","repairman","worker"],ghost:["spirit","haunted","supernatural"],secret:["hiding","hidden"],broken:["damaged","torn","hole"],hole:["torn","tear","rip"],pocket:["lining"],vibration:["vibrate","vibrating","buzz","buzzing","buzzed"],teammate:["friend","partner"],injured:["injury","hurt"],prank:["joke","trick"],night:["midnight","evening","dark"],morning:["dawn","early"],rain:["raining","downpour","wet"],dry:["dried"],outside:["outdoors","out","outward","leave","leaves","leaving","left","exit","exits","exited","depart","departs","departed","go out","going out","went out"],inside:["indoors","in the dorm"],helping:["help","support","protect"],purpose:["deliberately","intentionally","on purpose"],lie:["lying","lied","dishonest"],scare:["scared","frighten","spooky"],illegal:["contraband","drugs"],mistake:["accident","error"],vent:["window","air vent"],air:["wind","breeze","draft"],passenger:["rider"],clinic:["hospital","nurse"],nurse:["clinic","hospital"],wave:["waving","waved"],signal:["signalling","signaling","flash","flashed","blink","blinking"],communicate:["communication","talk","message"],aeroplane:["airplane","plane","aircraft"],manmade:["man-made","artificial","human-made"]};
+const ZH_SYN={"用":"use used using","借":"borrow borrowed","伞":"umbrella","别人":"someone else another person","室友":"roommate","宿舍":"dorm inside","雨":"rain wet","干":"dry","湿":"wet","图书馆":"library","座位":"seat","笔记本":"notebook","工作人员":"staff librarian","食堂":"cafeteria","餐盘":"tray","清洁工":"cleaner","实验":"lab","口袋":"pocket","手机":"phone","操场":"track","跑":"runner race","钢琴":"piano","录音":"recording","天台":"rooftop","雪":"snow","脚印":"footprints","包裹":"parcel package","名字":"name","哨子":"whistle","公交":"bus","司机":"driver","粉笔":"chalk","黑板":"board","温室":"greenhouse","浇水":"sprinkler watering","镜子":"mirror","肥皂":"soap","敲门":"knock door","管道":"heating pipe","床":"bunk bed","梦游":"sleepwalking asleep","星星":"star","气球":"balloon","秘密":"secret","幽灵":"ghost","早上":"morning","晚上":"night","中午":"noon","每天":"every day","学生":"student","老师":"teacher professor","朋友":"friend","家人":"family","女儿":"daughter","儿子":"son","钥匙":"key","门":"door locked","窗":"window","灯":"light","电":"electricity power","水":"water","火":"fire","声音":"sound noise","照片":"photo","信":"letter mail","钱":"money","礼物":"gift","生日":"birthday","考试":"exam test","迟到":"late","早":"early","晚":"late night","里面":"inside indoors","外面":"outside outdoors","之前":"before","之后":"after","开":"open","关":"closed locked"};
+const CASE_SYN={"The Dry Roommate":{"室友":["someone else","another person","roommate"],"用":["use","used","using"],"借":["borrow","borrowed","use","used"],"拿":["take","took","use","used"]}};
+const DETAIL_FACTS={"The Dry Roommate":[["Is there a dark wet puddle beneath the umbrella stand?","伞架下面有一滩深色的水吗？","Yes"],["Are there wet footprints by the doorway?","门口有湿脚印吗？","Yes"],["Is there only one pair of damp footprints by the doorway?","门口只有一对湿脚印吗？","Yes",1],["Are there two pairs of damp footprints by the doorway?","门口有两对湿脚印吗？","No",2],["Did Mia leave the wet footprints?","门口的湿脚印是米娅留下的吗？","No"],["Did the roommate leave the wet footprints?","门口的湿脚印是室友留下的吗？","Yes"],["Did someone else leave the wet footprints?","门口的湿脚印是别人留下的吗？","Yes"],["Is the floor by the doorway dry?","门口的地板是干的吗？","No"],["Was Mia dry?","米娅身上是干的吗？","Yes"],["Was Mia wet?","米娅身上是湿的吗？","No"],["Was the umbrella dripping wet?","那把伞在滴水吗？","Yes"],["Did Mia's roommate come in wet?","米娅的室友是湿着进门的吗？","Yes"],["Did it rain all evening?","整晚都在下雨吗？","Yes"],["Was Mia smiling?","米娅在笑吗？","Yes"],["Was the dorm door opened?","宿舍门被推开了吗？","Yes"],["Did the roommate get caught in the downpour?","室友被大雨淋湿了吗？","Yes"],["Did Mia watch her roommate come in?","米娅看着室友进了门吗？","Yes"],["Was Mia amused?","米娅觉得好笑吗？","Yes"],["Did Mia stay dry?","米娅一直没淋湿吗？","Yes"]],"The Silent Library Seat":[["Is the desk lamp off?","台灯是关着的吗？","Yes"],["Is the chair pushed in neatly?","椅子推整齐了吗？","Yes"],["Is the notebook in the center of the desk?","笔记本在桌子正中央吗？","Yes"],["Did staff cleaning rounds move the notebook?","保洁打扫时挪动过笔记本吗？","No"],["Did the owner leave the notebook before 7:30?","主人是在7:30上课前把笔记本留下的吗？","Yes"]],"Two Trays, One Student":[["Do both trays have the same food?","两份餐盘里是同一种菜吗？","Yes"],["Is the second fork wiped and stacked?","第二把叉子是擦净叠好的吗？","Yes"],["Did Leo eat the second tray?","里奥吃了第二份餐盘吗？","No"]],"The Lab Coat Pocket":[["Is the lab coat hanging against the locker?","实验服贴在储物柜上挂着吗？","Yes"],["Does the metal panel rattle?","金属柜门会轻颤吗？","Yes"],["Was the lab locked?","实验室锁着吗？","Yes"],["Was the phone still in the coat in the morning?","早上手机还在实验服里吗？","No"]],"The Fastest Slow Runner":[["Were her practice split times the fastest on the team?","她平时训练的分段成绩是全队最快的吗？","Yes"],["Was she the team's pacer?","她是队里的领跑员吗？","Yes"],["Did she finish last alone?","她是独自最后一名吗？","No"],["Did she run beside a nervous teammate?","比赛时她陪着紧张的队友一起跑了吗？","Yes"]],"The Club Room Piano":[["Are there fingerprints on the piano lid?","钢琴盖上有指纹吗？","No"],["Is the piano lid dusty?","钢琴盖上有一层灰吗？","Yes"],["Does the sound come from the piano cabinet?","声音是从钢琴共鸣箱里传出来的吗？","Yes"],["Was the piano lid opened?","钢琴盖打开过吗？","No"]],"Rooftop Footprints":[["Is the snow inside the circle smooth?","圆圈里面的雪面光滑吗？","Yes"],["Are the footprints pressed deep?","那串脚印压得很深吗？","Yes"],["Did fresh snow fill the entry path?","新雪填平了进来的路吗？","Yes"],["Could you see a path leading to the circle?","能看到通往圆圈的路吗？","No"]],"The Parcel With No Name":[["Does the box smell of cookies?","纸箱闻起来有点心香吗？","Yes"],["Is the parcel taped with a double fold?","包裹是工整的双折胶带封着的吗？","Yes"],["Was the missing name a mistake?","没写名字是失误吗？","No"]],"The Whistle at Dawn":[["Is the lanyard hanging on a wall hook?","挂绳挂在墙上挂钩上吗？","Yes"],["Is the metal grille dusty?","金属通风口积灰了吗？","Yes"],["Were the gym doors locked?","体育馆的门锁着吗？","Yes"],["Were the gym lights off?","体育馆的灯关着吗？","Yes"]],"The Bus That Waited":[["Is it raining at the bus stop?","公交站那边在下雨吗？","Yes"],["Is an upper-floor window lit across the road?","马路对面二楼有一扇窗亮着吗？","Yes"],["Is the bus shelter empty?","候车亭空着吗？","Yes"],["Was the driver's daughter a nurse?","司机的女儿是护士吗？","Yes"]],"The Chalk That Wrote Itself":[["Is the chalk tray untouched?","粉笔槽没被动过吗？","Yes"],["Does the air smell of warm electronics?","空气里有发热电器的味道吗？","Yes"],["Was chalk used on the board?","黑板上用过粉笔吗？","No"],["Was the projector near the ceiling?","投影仪在天花板附近吗？","Yes"]],"The Greenhouse Rain":[["Are only the pots under the lowest pane wet?","只有最低那块玻璃下面的花盆湿了吗？","Yes"],["Are the neighboring beds dry?","旁边几排的土是干的吗？","Yes"],["Was the sprinkler on?","喷淋系统开着吗？","No"],["Did condensation drip from the glass roof?","玻璃顶上的水珠滴下来了吗？","Yes"]],"Words in the Fog":[["Do the letters smear vertically?","那些字会往下晕开吗？","No"],["Does the damp haze settle evenly along the hidden strokes?","水雾会均匀地盖在隐藏的笔画上吗？","No"],["Was the message written with clear soap?","字是用透明肥皂写的吗？","Yes"],["Could the words be seen under normal light?","正常情况下能看到那些字吗？","No"]],"Three Knocks at 3 a.m.":[["Does the hallway motion sensor trigger?","走廊的感应灯亮过吗？","No"],["Does the metallic echo have the same rhythm?","金属回声的节奏每次都一样吗？","Yes"],["Was the fire door locked?","防火门锁着吗？","Yes"],["Did the hallway stay empty?","走廊里一直空无一人吗？","Yes"]],"The Warm Empty Bunk":[["Is the security chain on the inside untouched?","门内侧的链锁没被动过吗？","Yes"],["Does the mattress smell of the roommate's lotion?","床垫上有室友护手霜的味道吗？","Yes"],["Was the room locked all night?","寝室整晚都锁着吗？","Yes"],["Was the top bunk normally occupied?","上铺平时有人住吗？","No"]],"The Drink That Arrived Late":[["Does the screen still show yesterday's failed payment?","屏幕上还显示昨天的付款失败提示吗？","Yes"],["Does the delivery flap click at the same minute every night?","取货口每晚都在同一分钟咔哒打开吗？","Yes"],["Was the vending machine broken?","售货机坏了吗？","No"],["Was the drink free?","饮料是免费的吗？","No"]],"The Red Sock in Every Load":[["Is the sock always damp?","那只袜子总是潮的吗？","Yes"],["Does the sock smell soapy?","那只袜子有洗衣液的香味吗？","No"],["Does the rubber seal of Washer 3 bulge?","3号洗衣机的橡胶圈鼓起来了吗？","Yes"],["Was the sock bought by the laundry staff?","袜子是洗衣房工作人员买的吗？","No"]],"The Elevator Knew Her Floor":[["Does her phone light up at the gate?","她到校门口时手机亮起来了吗？","Yes"],["Does the elevator chime seconds later?","几秒后电梯响了吗？","Yes"],["Did Mei press the elevator button?","梅按过电梯按钮吗？","No"]],"The Occupied Empty Room":[["Do pale hairs cling to the warm chair?","温热的椅子上沾着浅色毛发吗？","Yes"],["Is the vent cover crooked?","角落的通风口盖歪着吗？","Yes"],["Was the door locked?","房门锁着吗？","No"],["Was the chair warm?","椅子是热的吗？","Yes"]],"The Star That Blinked Back":[["Does the bright point drift against the constellations?","那颗亮点会相对星座缓慢移动吗？","Yes"],["Was the object a weather balloon?","那个物体是气象气球吗？","Yes"],["Was the bright point a star?","那颗亮点真的是星星吗？","No"],["Was the object man-made?","那个物体是人造的吗？","Yes"]]};
+function escRe(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function hasTerm(hay,term){if(!term)return false;const t=String(term).toLowerCase();if(/[\u4e00-\u9fff]/.test(t))return hay.includes(t);if(t.includes(" "))return (" "+hay+" ").includes(" "+t+" ");return new RegExp("(^|[^a-z0-9])"+escRe(t)+"([^a-z0-9]|$)").test(hay)}
+function hasWordForm(hay,w){w=String(w).toLowerCase();if(hasTerm(hay,w))return true;if(w.length>4&&w.endsWith("s")&&hasTerm(hay,w.slice(0,-1)))return true;if(w.length>3&&hasTerm(hay,w+"s"))return true;return false}
+function expandWords(text){const low=text.toLowerCase();let out=low;for(const k in SYN){if(hasWordForm(low,k))out+=" "+k+" "+SYN[k].join(" ");else{for(const v of SYN[k])if(hasTerm(low,v)||hasWordForm(low,v)){out+=" "+k+" "+SYN[k].join(" ");break}}}if(/[\u4e00-\u9fff]/.test(low)){for(const k in ZH_SYN)if(low.includes(k))out+=" "+ZH_SYN[k];const cs=CASE_SYN[cur&&cur.t];if(cs)for(const k in cs)if(low.includes(k))out+=" "+cs[k].join(" ")}return out}
 /* Qwen1 guards: negation / direction / agent mismatch must not inherit a chip answer.
    Conservative failure = Irrelevant (sea-turtle-soup convention), never a wrong Yes/No. */
 const NEG_CORE=/\b(not|never|no|isn't|wasn't|weren't|didn't|doesn't|don't|aren't|can't|cannot|without)\b|不是|不会|不能|没法|没有|不曾|从未|并非/;
 const NEG_MEI=/(?:^|[^\u4e00-\u9fff])没/;
 function hasNeg(s){const low=(s||"").toLowerCase();return NEG_CORE.test(low)||NEG_MEI.test(low)}
-const DIR=[["inside","outside"],["indoors","outdoors"],["before","after"],["early","late"],["open","closed"],["locked","unlocked"],["wet","dry"],["awake","asleep"],["alive","dead"],["里面","外面"],["室内","室外"],["之前","之后"],["开门","关门"],["上锁","未锁"],["湿的","干的"]];
+const DIR=[["inside","outside"],["indoors","outdoors"],["before","after"],["early","late"],["open","closed"],["locked","unlocked"],["wet","dry"],["awake","asleep"],["alive","dead"],["on","off"],["locked","open"],["locked","opened"],["leave","stay"],["leave","remain"],["depart","stay"],["come","go"],["entered","left"],["inside","out"],["里面","外面"],["室内","室外"],["之前","之后"],["开门","关门"],["上锁","未锁"],["湿的","干的"],["离开","留下"],["进入","离开"]];
 function dirConflict(a,b){a=" "+a.toLowerCase()+" ";b=" "+b.toLowerCase()+" ";
 for(const[p,q]of DIR){const has=(t,w)=>/[a-z]/.test(w[0])?new RegExp("\\b"+w+"\\b").test(t):t.includes(w);
 if((has(a,p)&&has(b,q))||(has(a,q)&&has(b,p)))return true}return false}
-function agentClash(v,chipEn){const names=(v.match(/\b[A-Z][a-z]{2,}\b/g)||[]).filter(n=>!["Was","Did","Is","The","Are","Were","Does","Do","Can","Could","Would","Has","Have","Had"].includes(n));
-if(!names.length)return false;
-if(/someone else|another person|somebody else/i.test(chipEn))return names.some(n=>!chipEn.includes(n));
+function agentClash(v,chipEn){const qNames=(v.match(/\b[A-Z][a-z]{2,}\b/g)||[]).filter(n=>!["Was","Did","Is","The","Are","Were","Does","Do","Can","Could","Would","Has","Have","Had","What","When","Where","Why","How","Which","Who","Whom","Whose"].includes(n));
+const cNames=(chipEn.match(/\b[A-Z][a-z]{2,}\b/g)||[]).filter(n=>!["Was","Did","Is","The","Are","Were","Does","Do","Can","Could","Would","Has","Have","Had","What","When","Where","Why","How","Which","Who","Whom","Whose"].includes(n));
+const qOther=/\b(someone else|somebody else|another person|other person|a different person)\b/i.test(v);
+const qRoommate=/\b(roommate|flatmate|dormmate)\b/i.test(v);
+if(cNames.length){
+ if(qOther)return true;
+ if(qRoommate)return true;
+ const others=qNames.filter(n=>!cNames.some(c=>chipEn.includes(n))&&!chipEn.includes(n));
+ if(qNames.length&&others.length===qNames.length)return true;
+}
+if(qOther&&cNames.length)return true;
+if(/someone else|another person|somebody else/i.test(chipEn))return qNames.some(n=>!chipEn.includes(n));
 return false}
 let aiBusy=false;
 function normQ(s){return (String(s||"").toLowerCase().match(/[a-z0-9\u4e00-\u9fff]+/g)||[]).join("")}
 function chipIdxOfText(v){const n=normQ(v);if(!n)return -1;return cur.q.findIndex(x=>normQ(x[0])===n||normQ(x[4])===n)}
 function askedEntry(v){const n=normQ(v);if(!n)return null;for(let i=logEntries.length-1;i>=0;i--)if(normQ(logEntries[i].rawQ)===n)return logEntries[i];return null}
 function alreadyToast(a){duplicateSound();const el=$("toast");if(el)el.textContent=t().alreadyAsked+ansLabel(a)}
-function keywordJudge(v){const low=expandWords(v);
-let best=null,bs=0;cur.q.forEach((x,j)=>{if(used.has(j))return;
-let s=x[0].toLowerCase().split(/\W+/).filter(w=>w.length>3&&low.includes(w)).length;
-const zhWords=x[4].replace(/[？?，。]/g,"").match(/[\u4e00-\u9fff]{2,}/g)||[];
-zhWords.forEach(w=>{for(let k=0;k+2<=w.length;k++)if(low.includes(w.slice(k,k+2)))s++});
-if(s>bs){bs=s;best=j}});
-const chip=best!==null?cur.q[best]:null;
-const blocked=chip&&(hasNeg(v)!==hasNeg(chip[0])
-||dirConflict(v,chip[0])||dirConflict(v,chip[4])||agentClash(v,chip[0]));
-return{chip,best,bs,blocked}}
-function settleFree(v,a,aiKeyIdx){const{chip,best,bs,blocked}=keywordJudge(v);
-if(typeof aiKeyIdx==="number"&&cur.q[aiKeyIdx]&&used.has(aiKeyIdx)){alreadyToast(chipAns[aiKeyIdx]||cur.q[aiKeyIdx][1]);return}
-if(typeof aiKeyIdx==="number"&&cur.q[aiKeyIdx]&&cur.q[aiKeyIdx][2]&&!used.has(aiKeyIdx)&&cur.q[aiKeyIdx][1]===a){used.add(aiKeyIdx);chipAns[aiKeyIdx]=cur.q[aiKeyIdx][1];markChipUI(aiKeyIdx,cur.q[aiKeyIdx][1],1);answer(v,a,1,true,aiKeyIdx)}
-else if(chip&&bs>=2&&!blocked&&chip[1]===a){used.add(best);chipAns[best]=chip[1];markChipUI(best,chip[1],chip[2]);answer(v,a,chip[2],true,best)}
-else{answer(v,a,0,true);
-if(a==="Irrelevant")$("toast").textContent=store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle"}}
+const FACT_STOP=new Set("is are was were be been being am do does did can could would should has have had will shall may might must the a an of in on at to for from by with and or but if it he she they them her his their this that these those there here what when where who why how you your not no".split(" "));
+const NUM_WORDS={one:"1",single:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10"};
+function numberSet(txt){const out=new Set();const raw=String(txt||"");const ws=raw.toLowerCase().match(/[a-z]+/g)||[];ws.forEach(w=>{if(NUM_WORDS[w])out.add(NUM_WORDS[w])});const cn={一:"1",二:"2",两:"2",三:"3",四:"4",五:"5",六:"6",七:"7",八:"8",九:"9",十:"10"};(raw.match(/([0-9]+|[一二两三四五六七八九十]+)\s*[对双]/g)||[]).forEach(x=>{const n=x.match(/[0-9]+|[一二两三四五六七八九十]+/)[0];out.add(/^\d+$/.test(n)?String(Number(n)):(cn[n]||n))});return out}
+function zhGdata(q){const words=q.replace(/[？?，。！!,.]/g,"").match(/[\u4e00-\u9fff]{2,}/g)||[];const grams=[];words.forEach(w=>{for(let k=0;k+2<=w.length;k++)grams.push(w.slice(k,k+2))});return grams}
+function matchEvidence(low,x){const words=x[0].toLowerCase().split(/\W+/).filter(w=>w.length>3);let en=0;words.forEach(w=>{if(hasWordForm(low,w))en++});
+const grams=zhGdata(x[4]);let zh=0;grams.forEach(g=>{if(low.includes(g))zh++});
+return{en,zh,bs:Math.max(en,zh),btotal:words.length,zhTotal:grams.length,coverage:Math.max(words.length?en/words.length:0,grams.length?zh/grams.length:0),cjk:/[\u4e00-\u9fff]/.test(low)}}
+function chipBlocked(v,chip){return hasNeg(v)!==hasNeg(chip[0])||dirConflict(v,chip[0])||dirConflict(v,chip[4])||agentClash(v,chip[0])}
+function strongChip(ev,isKey){if(!ev||!ev.chip||ev.bs<1)return false;if(ev.bs>=2){if(ev.btotal<=1)return true;if(ev.cjk)return true;return ev.coverage>=(isKey?0.5:0.6)}return !ev.cjk&&ev.btotal<=1}
+function keywordJudge(v,mode){const low=expandWords(v);let best=-1,bs=0,bt=0,cov=0,cjk=false;
+cur.q.forEach((x,j)=>{if(mode==="key"&&!x[2])return;if(mode==="nonkey"&&x[2])return;
+const m=matchEvidence(low,x);if(m.bs>bs||(m.bs===bs&&m.coverage>cov)){bs=m.bs;bt=m.btotal;cov=m.coverage;cjk=m.cjk;best=j}});
+const chip=best>=0?cur.q[best]:null;const blocked=chip?chipBlocked(v,chip):false;
+return{chip,best,bs,btotal:bt,coverage:cov,cjk,blocked,low}}
+function evidenceForIndex(v,j,low){const x=cur.q[j];if(!x)return null;const m=matchEvidence(low||expandWords(v),x);return{chip:x,best:j,bs:m.bs,btotal:m.btotal,coverage:m.coverage,cjk:m.cjk,blocked:chipBlocked(v,x)}}
+function factTokens(q){const ws=q.toLowerCase().match(/[a-z0-9]+/g)||[];return Array.from(new Set(ws.filter(w=>w.length>=3&&!FACT_STOP.has(w))))}
+function bestFact(v,low){const qNums=numberSet(v);let best=null;const list=(typeof DETAIL_FACTS!=="undefined"&&DETAIL_FACTS[cur.t])||[];
+list.forEach(f=>{
+const num=f.length>3?f[3]:undefined;
+if(num!==undefined){if(qNums.size!==1||!qNums.has(String(num)))return}
+else if(qNums.size)return;
+if(hasNeg(v)!==hasNeg(f[0])||dirConflict(v,f[0])||dirConflict(v,f[1]))return;
+const toks=factTokens(f[0]);let en=0;toks.forEach(t=>{if(hasWordForm(low,t))en++});
+const grams=zhGdata(f[1]);let zh=0;grams.forEach(g=>{if(low.includes(g))zh++});
+const score=Math.max(en,zh);const total=toks.length;const cov=Math.max(total?en/total:0,grams.length?zh/grams.length:0);
+if(total<=1?score<1:score<2)return;
+if(cov<0.5)return;
+if(!best||score>best.score||(score===best.score&&cov>best.coverage))best={q:f[0],zh:f[1],a:f[2],score,total,coverage:cov,mode:en>=zh?"en":"zh"};
+});
+return best}
+function judgeLocal(v){const low=expandWords(v);const km=keywordJudge(v,"key"),fm=bestFact(v,low),cm=keywordJudge(v,"nonkey");
+return{low,km,fm,cm,keyOk:km.chip&&!km.blocked&&strongChip(km,true),chipOk:cm.chip&&!cm.blocked&&strongChip(cm,false)}}
+function hardFact(fact){return !!(fact&&/footprint|puddle|脚印|水洼/i.test((fact.q||"")+" "+(fact.zh||"")))}
+function factAddsDetail(v,fact,keyQ){const low=expandWords(v),keyLow=expandWords(keyQ[0]);return factTokens(fact.q).some(t=>hasWordForm(low,t)&&!hasWordForm(keyLow,t))}
+function footprintQuestion(v,low){return /footprint|puddle|脚印|水洼/i.test(v)||/footprint|puddle|脚印|水洼/i.test(low||"")}
+function settleFree(v,a,aiKeyIdx,offline){const L=judgeLocal(v);
+let fact=L.fm;
+if(fact&&hardFact(fact)&&!footprintQuestion(v,L.low))fact=null;
+const factWins=!!(fact&&(!L.keyOk||(L.km.chip&&factAddsDetail(v,fact,L.km.chip))));
+let keyIdx=null,keyViaAi=false;
+if(L.keyOk&&!factWins)keyIdx=L.km.best;
+const aiCandidates=Array.isArray(aiKeyIdx)?aiKeyIdx:(typeof aiKeyIdx==="number"?[aiKeyIdx]:[]);
+/* Backend AI mapping is semantic (paraphrase/negation aware); trust it over
+   local keyword evidence, which cannot judge reworded questions. */
+if(keyIdx===null&&!(factWins&&hardFact(fact))&&aiCandidates.length&&(a==="Yes"||a==="No")){
+const pick=aiCandidates.find(j=>cur.q[j]&&cur.q[j][2]);
+if(pick!==undefined){keyIdx=pick;keyViaAi=true}
+}
+if(keyIdx!==null){
+const kq=cur.q[keyIdx],isNew=!used.has(keyIdx);
+if(isNew){used.add(keyIdx);chipAns[keyIdx]=kq[1];markChipUI(keyIdx,kq[1],1)}
+answer(v,keyViaAi?a:kq[1],1,true,keyIdx,isNew);
+if(!isNew){$("toast").textContent=store.lang==="zh"?"这条关键线索已经找到，问题已记录。":"This key clue is already in your file — question recorded."}
+return;
+}
+if(factWins){answer(v,fact.a,0,true);return}
+if(L.chipOk){const cq=L.cm.chip,isNew=!used.has(L.cm.best);
+if(isNew){used.add(L.cm.best);chipAns[L.cm.best]=cq[1];markChipUI(L.cm.best,cq[1],cq[2])}
+answer(v,cq[1],0,true,L.cm.best);return}
+answer(v,a||"Irrelevant",0,true);
+if((a||"Irrelevant")==="Irrelevant")$("toast").textContent=store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle"}
 async function askFree(){const v=$("free").value.trim();if(!v||aiBusy)return;
 const _ci=chipIdxOfText(v);
 if(_ci>=0){const _cx=cur.q[_ci];$("free").value="";if(used.has(_ci)){alreadyToast(chipAns[_ci]||_cx[1]);return}askSound();used.add(_ci);chipAns[_ci]=_cx[1];markChipUI(_ci,_cx[1],_cx[2]);answer(v,_cx[1],_cx[2],true,_ci);return}
@@ -1370,21 +1670,15 @@ bar.classList.add("thinking");status.classList.remove("hidden");
 $("game").classList.add("aiBusy");
 const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rot=reduced?null:setInterval(()=>{pi=(pi+1)%phrases.length;statusText.textContent=phrases[pi]},1500);
-let a=null,aiKeyIdx=null;const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);
+let a=null,aiKeyIdxs=[];const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);
 try{const res=await fetch("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},
 body:JSON.stringify({case:askCase,question:v}),signal:ctrl.signal});
-if(res.ok){const d=await res.json();if(["Yes","No","Irrelevant"].includes(d.answer)){a=d.answer;if(typeof d.key==="string"){const _j=askCur.q.findIndex(x=>x[0]===d.key);if(_j>=0)aiKeyIdx=_j}if(aiKeyIdx===null&&typeof d.keyIndex==="number"&&d.keyIndex>=0){const _kq=[];askCur.q.forEach((x,j)=>{if(x[2])_kq.push(j)});if(d.keyIndex<_kq.length)aiKeyIdx=_kq[d.keyIndex]}}}}catch(e){}
+if(res.ok){const d=await res.json();if(["Yes","No","Irrelevant"].includes(d.answer)){a=d.answer;if(typeof d.key==="string"){const _j=askCur.q.findIndex(x=>x[0]===d.key);if(_j>=0)aiKeyIdxs.push(_j)}if(typeof d.keyIndex==="number"&&d.keyIndex>=0){const _kq=[];askCur.q.forEach((x,j)=>{if(x[2])_kq.push(j)});if(d.keyIndex<_kq.length)aiKeyIdxs.push(_kq[d.keyIndex]);if(d.keyIndex<askCur.q.length&&askCur.q[d.keyIndex][2])aiKeyIdxs.push(d.keyIndex)}aiKeyIdxs=[...new Set(aiKeyIdxs)]}}}catch(e){}
 finally{clearTimeout(timer);if(rot)clearInterval(rot)}
 aiBusy=false;btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=t().ask;
 bar.classList.remove("thinking");status.classList.add("hidden");$("game").classList.remove("aiBusy");
 if(curIdx!==askCase||$("game").classList.contains("hidden"))return;
-if(a){settleFree(v,a,aiKeyIdx);return}
-/* AI unavailable -> original keyword judging, game never breaks */
-const{chip,best,bs,blocked}=keywordJudge(v);
-if(chip&&bs>=2&&!blocked){used.add(best);chipAns[best]=chip[1];markChipUI(best,chip[1],chip[2]);answer(v,chip[1],chip[2],true,best)}
-else{answer(v,"Irrelevant",0,true);
-const warm=chip&&chip[2]&&(bs>=1||blocked);
-$("toast").textContent=warm?(store.lang==="zh"?"方向很接近了，换个更具体的问法试试！":"Getting warm — try rephrasing more specifically!"):(store.lang==="zh"?"这条线索不在本题里，换个方向试试":"That thread isn't in this story — try another angle")}}
+settleFree(v,a||null,a?aiKeyIdxs:[],!a)}
 function hint(){if(aiBusy)return;
 const unusedKeys=cur.q.map((x,i)=>x[2]&&!used.has(i)?i:-1).filter(i=>i>=0);
 if(!unusedKeys.length){$("toast").textContent=t().noHint;return}
@@ -1392,12 +1686,14 @@ hintSound();
 const zh=store.lang==="zh";
 const dir={People:zh?"想想人物关系——谁在场、谁不在场":"Think about the people — who was (or wasn't) there",Objects:zh?"想想某个关键物品的来历":"Think about where a key object came from",Time:zh?"想想时间顺序——先发生了什么":"Think about timing — what happened first",Motive:zh?"想想动机——谁想让别人这样以为":"Think about motive — who wanted it to look this way"};
 const t1=unusedKeys.find(i=>!hinted.has(i));
-if(t1!==undefined){hinted.add(t1);asked+=2;hintUsed=true;const g=cur.q[t1][3];
-$("toast").textContent=(zh?"提示（方向）：":"Hint (direction): ")+(dir[g]||dir.People);updateTurn();return}
+if(t1!==undefined){hinted.add(t1);hintPenalty+=2;hintUsed=true;const g=cur.q[t1][3];
+const cost=zh?` · 提示罚问 +2，当前计数 ${scoreAsked()} 问`:` · +2 counted questions (now ${scoreAsked()})`;
+$("toast").textContent=(zh?"提示（方向）：":"Hint (direction): ")+(dir[g]||dir.People)+cost;updateTurn();return}
 const t2=unusedKeys.find(i=>!hinted2.has(i));
-if(t2!==undefined){hinted2.add(t2);asked+=2;hintUsed=true;const btn=$("chip"+t2);if(btn){btn.classList.add("hintGlow");try{btn.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}}
+if(t2!==undefined){hinted2.add(t2);hintPenalty+=2;hintUsed=true;const btn=$("chip"+t2);if(btn){btn.classList.add("hintGlow");try{btn.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}}
+const cost=zh?` · 提示罚问 +2，当前计数 ${scoreAsked()} 问`:` · +2 counted questions (now ${scoreAsked()})`;
 const txt=chipText(cur.q[t2]);
-$("toast").textContent=(zh?"进阶提示：关注问题「":"Stronger hint: check \"")+txt+(zh?"」":"\"");updateTurn();return}
+$("toast").textContent=(zh?"进阶提示：关注问题「":"Stronger hint: check \"")+txt+(zh?"」":"\"")+cost;updateTurn();return}
 $("toast").textContent=zh?"剩余关键线索已全部提示过，不再重复扣问。":"All remaining key clues are already hinted — no extra questions charged."}
 /* ---- host mode ---- */
 function toggleHostSol(){$("hostSol").classList.toggle("hidden");renderGameText()}
@@ -1408,14 +1704,14 @@ function hostMarkKey(j,on){if(on&&!hostFound.has(j)){hostFound.add(j);found=host
 else if(!on){hostFound.delete(j);found=hostFound.size;$("toast").textContent=""}updateTurn()}
 function askedPhrase(n){return store.lang==="zh"?`已问 ${n} 问`:`${n} ${n===1?"Question":"Questions"}`}
 function starCount(){const total=cur.q.filter(x=>x[2]).length,all=found>=total;
-return all?(asked<=8?3:asked<=13?2:1):(found>0?1:0)}
+return all?(scoreAsked()<=8?3:scoreAsked()<=13?2:1):(found>0?1:0)}
 function starsOf(n){return "★".repeat(n)+"☆".repeat(Math.max(0,3-n))}
 function starStr(){return starsOf(starCount())}
-function starHintText(){const zh=store.lang==="zh",total=cur.q.filter(x=>x[2]).length,all=found>=total;
-if(all&&asked<=8)return zh?"★★★ 达成：线索找齐，问数也够少！":"★★★ earned: every key clue, few questions!";
-if(all)return zh?`线索已找齐（${found}/${total}），但用了 ${asked} 问——★★★ 需要 8 问以内揭晓。`:`Every key clue found (${found}/${total}), but ${asked} questions used — ★★★ needs revealing within 8 questions.`;
-if(asked>8)return zh?`还差 ${total-found} 条关键线索，且已用 ${asked} 问——本局最高 ★★，先找齐线索吧。`:`${total-found} key clue(s) still missing and ${asked} questions used — ★★ is the ceiling now; find the rest.`;
-return zh?`还差 ${total-found} 条关键线索；找齐并在 8 问以内揭晓可得 ★★★（已用 ${asked} 问）。`:`${total-found} key clue(s) to go; find them all and reveal within 8 questions for ★★★ (${asked} used).`}
+function starHintText(){const zh=store.lang==="zh",total=cur.q.filter(x=>x[2]).length,all=found>=total,used=scoreAsked(),pen=hintPenalty?(zh?`；提示罚问 +${hintPenalty} 问`:`; hint penalty +${hintPenalty}`):"";
+if(all&&used<=8)return zh?"★★★ 达成：线索找齐，计问也够少！":"★★★ earned: every key clue, few counted questions!";
+if(all)return zh?`线索已找齐（${found}/${total}），但计了 ${used} 问${pen}——★★★ 需要 8 计问以内揭晓。`:`Every key clue found (${found}/${total}), but ${used} counted questions${pen} — ★★★ needs revealing within 8 counted questions.`;
+if(used>8)return zh?`还差 ${total-found} 条关键线索，且已计 ${used} 问${pen}——本局最高 ★★，先找齐线索吧。`:`${total-found} key clue(s) still missing and ${used} counted questions used${pen} — ★★ is the ceiling now; find the rest.`;
+return zh?`还差 ${total-found} 条关键线索；找齐并在 8 计问以内揭晓可得 ★★★（已计 ${used} 问${pen}）。`:`${total-found} key clue(s) to go; find them all and reveal within 8 counted questions for ★★★ (${used} counted${pen}).`}
 function caseUrl(idx){const base=(location.protocol==="http:"||location.protocol==="https:")?(location.origin+location.pathname):QR_URL;return base+"?case="+(idx+1)}
 function openModal({title,body,okText,cancelText,inputVal,onOk}){
 const m=$("dntModal"),inp=$("dntModalInput"),ok=$("dntModalOk"),ca=$("dntModalCancel");
@@ -1433,10 +1729,10 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 else fallback()}
 function doReveal(){revealed=true;revealSound();store.completed[curIdx]=true;
 const sc=starCount(),prev=store.best[curIdx];haptic(sc>=2?[12,40,20]:12);starTones(sc);
-if(!prev||sc>prev.stars||(sc===prev.stars&&asked<prev.bestQ)){store.best[curIdx]={stars:sc,bestQ:asked,noHint:!hintUsed&&!hostMode}}
+if(!prev||sc>prev.stars||(sc===prev.stars&&scoreAsked()<prev.bestQ)){store.best[curIdx]={stars:sc,bestQ:scoreAsked(),noHint:!hintUsed&&!hostMode}}
 save();unlock("first_truth");
 const totalK=cur.q.filter(x=>x[2]).length;
-if(found>=totalK&&asked<=8)unlock("sharp_mind");if(scores.length>1&&!hostMode)unlock("party_starter");
+if(found>=totalK&&scoreAsked()<=8)unlock("sharp_mind");if(scores.length>1&&!hostMode)unlock("party_starter");
 if(mainDone()>=4)unlock("case_collector");
 if(C.filter((c,i)=>c.spooky&&store.completed[i]).length>=3)unlock("spooky_trio");if(mainDone()>=MAIN)unlock("completionist");if(isDaily)completeDaily();
 $("playArea").classList.add("hidden");$("hostArea").classList.add("hidden");$("askDock").classList.add("hidden");$("turnSticky").classList.add("hidden");$("toast").textContent="";$("toast").classList.remove("keyHit");renderSolutionBox();$("solution").classList.remove("hidden");const sl=$("starLive");if(sl)sl.classList.add("hidden");setTimeout(()=>{try{$("solution").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},60);
@@ -1469,8 +1765,8 @@ let mvpHtml="";
 if(scores.length>1){const mx=Math.max(...scores);if(mx>0){const winners=scores.map((s,i)=>s===mx?`${t().player} ${i+1}`:null).filter(Boolean);
 mvpHtml=`<div class="mvpBanner">${winners.length>1?(zh?`🤝 并列侦探王：${winners.join("、")}（各 ${mx} 条线索）`:`🤝 Tie for Top Detective: ${winners.join(" & ")} (${mx} ${mx===1?"clue":"clues"})`):(zh?`👑 本局侦探王：${winners[0]}（${mx} 条关键线索）`:`👑 Top Detective: ${winners[0]} (${mx} ${mx===1?"key clue":"key clues"})`)}</div>`}}
 const bRec=!DEMO&&store.best[curIdx];
-const bestLine=bRec?`<p class="bestRec">${zh?`历史最佳：${starsOf(bRec.stars)} · 最少 ${bRec.bestQ} 问`:`Best record: ${starsOf(bRec.stars)} · ${bRec.bestQ} ${bRec.bestQ===1?"question":"questions"}`}</p>`:"";
-$("board").innerHTML=`<p><b class="settleStars" role="img" aria-label="${stars}">${[0,1,2].map(i=>`<span class="settleStar ${i<starCount()?"on":"off"}" style="animation-delay:${.15+i*.18}s">${i<starCount()?"★":"☆"}</span>`).join("")}</b> · ${askedPhrase(asked)} · ${found}/${total} ${t().keyClues}</p>`+
+const bestLine=bRec?`<p class="bestRec">${zh?`历史最佳：${starsOf(bRec.stars)} · 最少 ${bRec.bestQ} 计问`:`Best record: ${starsOf(bRec.stars)} · ${bRec.bestQ} counted ${bRec.bestQ===1?"question":"questions"}`}</p>`:"";
+$("board").innerHTML=`<p><b class="settleStars" role="img" aria-label="${stars}">${[0,1,2].map(i=>`<span class="settleStar ${i<starCount()?"on":"off"}" style="animation-delay:${.15+i*.18}s">${i<starCount()?"★":"☆"}</span>`).join("")}</b> · ${countedPhrase()} · ${found}/${total} ${t().keyClues}</p>`+
 bestLine+mvpHtml+
 (scores.length>1?"<p>"+scores.map((s,i)=>`${t().player} ${i+1}: ${s} ${s===1?t().kc:t().kcs}`).join(" · ")+"</p>":"")+
 `<p class="sub" style="font-size:13px">${starHintText()}</p>`+
@@ -1515,7 +1811,7 @@ ctx.fillStyle="rgba(255,255,255,.05)";ctx.beginPath();if(ctx.roundRect)ctx.round
 ctx.strokeStyle="rgba(186,220,255,.18)";ctx.lineWidth=1.5;ctx.stroke();
 ctx.font="600 30px system-ui,sans-serif";ctx.fillStyle="#cfe2f6";
 const total=cur.q.filter(x=>x[2]).length;
-ctx.fillText(`${askedPhrase(asked)} · ${found}/${total} ${t().keyClues}`,450,730);
+ctx.fillText(`${shortCountPhrase()} · ${found}/${total} ${t().keyClues}`,450,730);
 drawQR(ctx,340,796,220);
 ctx.fillStyle="#eaf4ff";ctx.font="700 26px system-ui,sans-serif";ctx.fillText(t().scan,450,1066);
 ctx.fillStyle="#7dd3fc";ctx.font="400 22px system-ui,sans-serif";ctx.fillText(QR_URL,450,1106);
@@ -1536,7 +1832,14 @@ document.addEventListener("visibilitychange",()=>{document.body.classList.toggle
 $("free").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();askFree()}});
 if(["party","solo","host"].includes(store.mode))$("mode").value=store.mode;if(["2","3","4"].includes(String(store.players)))$("players").value=String(store.players);
 let _heroSyncFrame=0;window.addEventListener("resize",()=>{cancelAnimationFrame(_heroSyncFrame);_heroSyncFrame=requestAnimationFrame(()=>syncHeroCopy())},{passive:true});
-renderHome();
+/* cover art only becomes visible after decode; the skeleton behind it keeps loading calm */
+document.addEventListener("load",e=>{const img=e.target;if(img&&img.classList&&img.classList.contains("scenePhoto"))markSceneImages(img.parentElement)},true);
+document.addEventListener("error",e=>{const img=e.target;if(!img||!img.classList||!img.classList.contains("scenePhoto"))return;const sc=img.closest(".scene");if(sc){sc.classList.remove("imgLoaded");sc.classList.add("imgFailed")}img.classList.remove("is-loaded")},true);
+/* immediate press feedback that also works where :active is flaky (iOS Safari) */
+(()=>{let held=null;const clearPress=()=>{if(held){held.removeAttribute("data-pressed");held=null}};document.addEventListener("pointerdown",e=>{if(e.button>0)return;const btn=e.target&&e.target.closest?e.target.closest("button"):null;if(!btn||btn.disabled)return;clearPress();held=btn;btn.setAttribute("data-pressed","true")},{passive:true,capture:true});document.addEventListener("pointerup",clearPress,true);document.addEventListener("pointercancel",clearPress,true);window.addEventListener("blur",clearPress)})();
+/* paint the hero + skeleton once, then decode the 20 case dossiers */
+renderHomeChrome();
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!$("home").classList.contains("hidden"))renderHomeCards()}));
 const _cp=new URLSearchParams(location.search).get("case");
 const _ci=_cp?parseInt(_cp,10)-1:-1;
 if(_ci>=0&&_ci<C.length&&!(C[_ci].hidden&&!hiddenUnlocked())){if(!store.onboarded){pendingStart=[_ci,false];showOnboard(true)}else{start(_ci,false)}}else{showOnboard(false)}
